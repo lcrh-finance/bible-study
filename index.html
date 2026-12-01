@@ -171,6 +171,29 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 .vlinks{font-size:14px;color:var(--mute);margin:-10px 0 18px}.vlinks a{color:var(--gilt);font-weight:600}
 .st-sw{font:italic 17px/1.5 "EB Garamond",serif;opacity:.88;margin:-6px 0 10px}
 .st-links{font-size:13px;margin:0 0 12px;opacity:.92}.st-links a{color:inherit;font-weight:600}
+.ss-card{background:var(--cover);color:var(--cover-ink);border-radius:16px;padding:22px}
+.ss-card .muted{color:var(--cover-ink);opacity:.8}
+.ss-h{font:600 clamp(26px,4vw,36px)/1.1 "EB Garamond",serif;margin:4px 0 6px;text-wrap:balance}
+.ss-card .btn{display:inline-flex;align-items:center;text-decoration:none}
+.ss-card .btn:not(.pri){background:rgba(255,255,255,.14);border-color:transparent;color:inherit}
+.ss-card .btn.pri{background:var(--gilt);border-color:var(--gilt);color:#fff}
+.ssd{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.ssd.today{background:var(--panel);border-radius:10px;padding:10px}
+.ssd b{font-weight:700}.ssd span{color:var(--mute);font-size:14px}
+.ssd .lk{display:flex;gap:10px;font-size:14px;font-weight:600}.ssd .lk a{color:var(--gilt)}
+.lgrp h3{font:600 22px "EB Garamond",serif;margin:22px 0 4px}
+.lbk{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;min-height:44px}
+.lbk:hover{background:var(--panel)}.lbk span{color:var(--mute);font-size:13px;white-space:nowrap}
+#lib-text{font:19px/1.65 "EB Garamond",serif;max-width:70ch}
+#lib-text p{margin:0 0 14px}
+#lib-text .ref{font:700 12px "Source Sans 3",sans-serif;color:var(--gilt);margin-right:6px}
+#lib-text h4{font:600 24px "EB Garamond",serif;margin:26px 0 10px}
+.lpg{border-top:1px solid var(--line);padding-top:6px;margin-top:18px;font:600 13px "Source Sans 3",sans-serif;color:var(--mute);display:flex;gap:12px}
+.lpg a{color:var(--gilt)}
+#lib-text mark,#lib-res mark{background:var(--h1);color:inherit}
+#lib-res .res div{font-size:16px}
+#lib-cont .btn{margin-bottom:8px}
+@media(max-width:600px){.ssd{grid-template-columns:minmax(0,1fr) auto}.ssd span{grid-column:1}}
 .credit{font-size:12px;color:var(--mute);margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr)}.wrow .og,.wrow .num{text-align:start}.st-top h3{font-size:24px}}
 @media(max-width:600px){.page h2{font-size:32px}#text{font-size:19px}details.bk summary{grid-template-columns:7em minmax(0,1fr) 4em}}
@@ -183,7 +206,7 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
   <h1>Bible Study</h1>
   <p>King James Version · notes, highlights, SOAP journal, memory verses, reading plan · <span id="sync">Saved on this phone</span></p>
   <nav id="tabs">
-    <a href="#read">Read</a><a href="#search">Search</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a><a href="#plan">Reading plan</a>
+    <a href="#read">Read</a><a href="#search">Search</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a><a href="#plan">Reading plan</a><a href="#ss">Sabbath School</a><a href="#egw">EGW Library</a>
   </nav>
 </header>
 <main>
@@ -264,11 +287,47 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
   <div class="stats" id="stats"></div>
   <div class="bar"><button class="btn pri" id="cont">Continue reading</button><label class="muted" for="pstart">One-year plan started</label><input type="date" id="pstart"></div>
   <div class="cols"><div><h3 style="font:600 24px 'EB Garamond',serif">Old Testament</h3><div id="ot"></div></div><div><h3 style="font:600 24px 'EB Garamond',serif">New Testament</h3><div id="nt"></div></div></div>
-  <div class="card" style="margin-top:28px"><h3>Offline use</h3><p class="muted">The Bible text works offline already. Save all word studies, commentaries and Ellen G. White passages for offline use too (about 120 MB, best on Wi-Fi).</p><div class="row" style="justify-content:flex-start"><button class="btn" id="offall">Save everything for offline</button></div><p class="muted" id="offmsg"></p></div>
+  <div class="card" style="margin-top:28px"><h3>Offline use</h3><p class="muted">The Bible text works offline already. Save all word studies, commentaries, Ellen G. White passages and the EGW Library for offline use too (about 160 MB, best on Wi-Fi).</p><div class="row" style="justify-content:flex-start"><button class="btn" id="offall">Save everything for offline</button></div><p class="muted" id="offmsg"></p></div>
   <div class="card"><h3>Backup</h3><p class="muted">Your notes, highlights, journal, verses and progress are kept on this phone. Copy a backup now and then and keep it somewhere safe (e.g. email it to yourself); paste it here to restore.</p>
     <div class="row" style="justify-content:flex-start"><button class="btn" id="bcopy">Copy backup</button></div>
     <textarea id="bpaste" placeholder="Paste a backup here" aria-label="Paste backup"></textarea>
     <div class="row"><button class="btn" id="brestore">Restore from pasted backup</button></div></div>
+</section>
+<section class="view" id="v-ss" hidden>
+  <div class="ss-card">
+    <p class="muted" id="ss-q" style="margin:0"></p>
+    <h2 id="ss-title" class="ss-h"></h2>
+    <p id="ss-sub" class="muted" style="margin:0 0 14px"></p>
+    <div class="row" style="justify-content:flex-start">
+      <a class="btn pri ss-a" id="ss-en" target="_blank" rel="noopener">Read today’s lesson</a>
+      <a class="btn ss-a" id="ss-sw" target="_blank" rel="noopener">Soma somo la leo (Kiswahili)</a>
+      <a class="btn ghost ss-a" id="ss-net" target="_blank" rel="noopener">Whole week on Sabbath School Net</a>
+    </div>
+  </div>
+  <div class="bar" style="margin-top:18px"><button class="btn" id="ss-prev">← Previous week</button><button class="btn" id="ss-today">This week</button><button class="btn" id="ss-next">Next week →</button></div>
+  <div id="ss-days"></div>
+  <p class="credit">The Adult Sabbath School Bible Study Guide is © General Conference of Seventh-day Adventists and may not be reproduced, so it opens in the official Sabbath School reader (Adventech, the General Conference’s app partner), which includes the Ellen G. White notes for each day, and on Sabbath School Net. Lesson numbers are worked out from the date: quarters begin on the Sabbath on or before 1 January, April, July and October.</p>
+</section>
+
+<section class="view" id="v-egw" hidden>
+  <div id="lib-list">
+    <div class="bar"><input type="search" id="lib-filter" placeholder="Find a book, e.g. Desire of Ages, Testimonies" aria-label="Find a book" style="flex:1 1 260px"></div>
+    <div id="lib-cont"></div>
+    <div id="lib-books"></div>
+    <p class="credit">Ellen G. White’s works published before 1931 (public domain). The nine main books (marked “standard references”) are proofread texts with the page.paragraph references used in Adventist citation. The rest are OCR text from scans of the original editions on Internet Archive and Project Gutenberg and may contain recognition errors; each page links to its scan. Works first published after her death (Selected Messages, Evangelism, Last Day Events, the SDA Bible Commentary comments and others) are still under copyright: open them on <a href="https://egwwritings.org/" target="_blank" rel="noopener">EGW Writings</a>.</p>
+  </div>
+  <div id="lib-book" hidden>
+    <div class="bar"><button class="btn" id="lib-back">← All books</button><span class="muted" id="lib-meta"></span></div>
+    <h2 class="ss-h" id="lib-title"></h2>
+    <div class="bar">
+      <select id="lib-ch" aria-label="Chapter"></select>
+      <form id="lib-goform" style="display:flex;gap:8px"><input type="text" id="lib-go" placeholder="Page" aria-label="Go to page" style="width:7em"><button class="btn">Go</button></form>
+      <form id="lib-sform" style="display:flex;gap:8px;flex:1 1 220px"><input type="search" id="lib-q" placeholder="Search in this book" aria-label="Search in this book" style="flex:1"><button class="btn">Search</button></form>
+    </div>
+    <div id="lib-res"></div>
+    <div id="lib-text"></div>
+    <div class="pager" style="max-width:none"><button class="btn" id="lib-prev">← Previous</button><button class="btn" id="lib-next">Next →</button></div>
+  </div>
 </section>
 </main>
 
@@ -511,7 +570,7 @@ function egwQuery(t,verse){const vn=' '+ntok(verse).replace(/[^a-z]+/g,' ')+' ';
   for(let i=0;i+8<=w.length;i++){const win=w.slice(i,i+8);if(!win.every(x=>/^[A-Za-z][a-z’']*[,;:.!?]?$/.test(x)))continue;const n=' '+ntok(win.join(' ')).replace(/[^a-z]+/g,' ').trim()+' ';if(vn.includes(n))continue;return win.join(' ').replace(/[,;:.!?]$/,'')}
   return w.slice(0,8).join(' ')}
 const verseQuery=t=>t.replace(/[^A-Za-z’' ]+/g,' ').trim().split(/\s+/).slice(0,10).join(' ');
-const egwCite=(BK,p)=>{const bk=BK[p[0]]||[p[0],'',''];return `${bk[0]}${bk[1]?` (${bk[1]})`:''}, ${p[1]===p[2]?'p. '+p[1]:'pp. '+p[1]+'–'+p[2]}`};
+const egwCite=(BK,p)=>{const bk=BK[p[0]]||[p[0],'',''];if(bk[2]==='clean')return `${bk[0]}, ${p[0]} ${p[1]}`;return `${bk[0]}${bk[1]?` (${bk[1]})`:''}, ${p[1]===p[2]?'p. '+p[1]:'pp. '+p[1]+'–'+p[2]}`};
 async function renderEGW(){const{b,c,v}=st,body=$('#st-body');body.innerHTML='<p class="muted">Loading Ellen G. White…</p>';
   try{const[d,BK]=await Promise.all([getJ(`egw/${b}.json`),getJ('egw/books.json')]);if(st.b!==b||st.c!==c||st.v!==v||st.tab!=='egw')return;
   const k=`${c}:${v}`,ids=d.v[k]||[],n=d.n[k]||0,verse=B[b][1][c-1][v-1];
@@ -521,7 +580,7 @@ async function renderEGW(){const{b,c,v}=st,body=$('#st-body');body.innerHTML='<p
   else{h+=`<p class="muted" style="margin-top:0">Ellen White quotes this verse in ${n} passage${n===1?'':'s'}${n>ids.length?`; the ${ids.length} most relevant are shown, main books first`:''}. Her quotation of the verse is highlighted.</p>`;
     EGWFULL.length=0;
     h+=ids.map((id,i)=>{const p=d.p[id];if(!p)return'';const x=egwHTML(p[3],verse);EGWFULL[i]=x.full;const bk=BK[p[0]]||[];
-      return `<div class="eg"><h4><span>${esc(egwCite(BK,p))}</span>${bk[2]==='ocr'?'<span class="tag">OCR</span>':''}${/^https:\/\//.test(p[4]||'')?`<a href="${esc(p[4])}" target="_blank" rel="noopener">View page scan</a>`:''}<a href="${esc(EGWW(egwQuery(p[3],verse)))}" target="_blank" rel="noopener">Find on EGW Writings</a></h4><div class="egt" data-i="${i}">${x.short}</div>${x.full?`<button class="btn ghost egmore" data-i="${i}">Show the whole paragraph</button>`:''}</div>`}).join('')}
+      return `<div class="eg"><h4><span>${esc(egwCite(BK,p))}</span>${bk[2]==='ocr'?'<span class="tag">OCR</span>':''}<a href="#egw" data-lib="${esc(p[0])}|${esc(p[1])}">Read in library</a>${/^https:\/\//.test(p[4]||'')?`<a href="${esc(p[4])}" target="_blank" rel="noopener">View page scan</a>`:''}<a href="${esc(EGWW(egwQuery(p[3],verse)))}" target="_blank" rel="noopener">Find on EGW Writings</a></h4><div class="egt" data-i="${i}">${x.short}</div>${x.full?`<button class="btn ghost egmore" data-i="${i}">Show the whole paragraph</button>`:''}</div>`}).join('')}
   h+=`<p class="credit">Ellen G. White’s works published before 1931 (public domain), from scans of the original editions on Internet Archive and Project Gutenberg. OCR text can contain recognition errors; check quotes against the page scan, or use “Find on EGW Writings” to see the passage there with its standard reference and context, before citing. Page numbers are those of the edition shown, which can differ from standard references (notably The Desire of Ages, 1898). Passages were found by matching her quotations of the KJV wording. Later compilations and the SDA Bible Commentary’s Ellen G. White Comments are still under copyright and are not included.</p>`;
   body.innerHTML=h}catch(e){fail(e)}}
 const EGWFULL=[];
@@ -562,7 +621,8 @@ Keep it under 700 words. If something is uncertain, say so.`;
   if(ctrl)ctrl.abort();ctrl=new AbortController();out.innerHTML='<p class="muted">Thinking…</p>';
   const r=await sample(prompt,{signal:ctrl.signal,modelTier:'complex',onText:({text})=>{out.innerHTML=md(text)}});aiText=r.text;aiRef=ref;out.innerHTML=md(r.text)+(r.truncated?'<p class="muted">Cut short.</p>':'');$('#ai-act').hidden=false}
   catch(e){if(e&&e.name==='AbortError')return;out.innerHTML=`<p class="muted">${e&&e.code==='rate_limited'?'Too many requests just now. Wait a minute and try again.':e&&e.code==='not_granted'?'The study helper isn’t permitted in this view.':'Couldn’t write the notes this time. Try again.'}</p>`}}
-$('#st-body').addEventListener('click',e=>{const t=e.target.closest('button,a[data-r]');if(!t)return;
+$('#st-body').addEventListener('click',e=>{const t=e.target.closest('button,a[data-r],a[data-lib]');if(!t)return;
+  if(t.dataset.lib){e.preventDefault();const[cd,rf]=t.dataset.lib.split('|');closeStudy();openLibBook(cd,rf);return}
   if(t.dataset.il!==undefined){st.il=t.dataset.il==='1';renderWords();return}
   if(t.classList.contains('wrow')){const box=t.nextElementSibling,open=t.getAttribute('aria-expanded')==='true';document.querySelectorAll('.wrow[aria-expanded=true]').forEach(x=>{x.setAttribute('aria-expanded','false');x.nextElementSibling.hidden=true});
     if(!open){t.setAttribute('aria-expanded','true');wordDetail(box,t.dataset.n,t.dataset.f)}return}
@@ -654,16 +714,83 @@ $('#brestore').onclick=()=>{const t=$('#brestore');try{const d=JSON.parse($('#bp
   if(!t.dataset.arm){t.dataset.arm=1;t.textContent='This replaces current data. Tap again to restore';return}
   KEYS.forEach(k=>{if(d[k]!==undefined){S[k]=k==='prefs'?{...S.prefs,...d[k]}:d[k];save(k)}});delete t.dataset.arm;t.textContent='Restored';$('#bpaste').value='';renderAll()}catch(e){t.textContent='That isn’t a valid backup'}setTimeout(()=>{if(!t.dataset.arm)t.textContent='Restore from pasted backup'},2500)};
 
+/* ---------- Sabbath School ---------- */
+let ssOff=0;
+const dmid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const sabOnBefore=d=>{const x=dmid(d);x.setDate(x.getDate()-((x.getDay()+1)%7));return x};
+function ssInfo(d){d=dmid(d);const qs=[];for(let y=d.getFullYear()-1;y<=d.getFullYear()+1;y++)for(let q=0;q<4;q++)qs.push({y,q:q+1,start:sabOnBefore(new Date(y,q*3,1))});
+  qs.sort((a,z)=>a.start-z.start);let i=qs.findIndex((x,j)=>x.start<=d&&(!qs[j+1]||qs[j+1].start>d));const cur=qs[i],nx=qs[i+1];
+  const days=Math.round((d-cur.start)/864e5);return{y:cur.y,q:cur.q,start:cur.start,lesson:Math.floor(days/7)+1,day:days%7+1,weeks:Math.round((nx.start-cur.start)/(7*864e5))}}
+const pad=n=>String(n).padStart(2,'0');
+const SSURL=(lang,i,day)=>`https://sabbath-school.adventech.io/${lang}/${i.y}-${pad(i.q)}/${pad(i.lesson)}/${pad(day)}`;
+const SSNET=i=>`https://ssnet.org/lessons/${String(i.y).slice(2)}${'abcd'[i.q-1]}/less${pad(i.lesson)}.html`;
+const DAYS=['Sabbath','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],SWD=['Sabato','Jumapili','Jumatatu','Jumanne','Jumatano','Alhamisi','Ijumaa'];
+const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function renderSS(){const now=new Date(),ref=new Date(dmid(now).getTime()+ssOff*7*864e5),i=ssInfo(ref),ti=ssInfo(now);
+  const wk=new Date(i.start.getTime()+(i.lesson-1)*7*864e5),isNow=ssOff===0,day=isNow?ti.day:1;
+  $('#ss-q').textContent=`${['1st','2nd','3rd','4th'][i.q-1]} quarter ${i.y} · ${i.weeks} lessons`;
+  $('#ss-title').textContent=`Lesson ${i.lesson}${isNow?` · ${DAYS[day-1]}`:''}`;
+  $('#ss-sub').textContent=`Week of ${fmtD(wk)} – ${fmtD(new Date(wk.getTime()+6*864e5))}, studied for Sabbath ${fmtD(new Date(wk.getTime()+7*864e5))}`;
+  $('#ss-en').href=SSURL('en',i,day);$('#ss-sw').href=SSURL('sw',i,day);$('#ss-net').href=SSNET(i);
+  $('#ss-en').textContent=isNow?'Read today’s lesson':'Read this lesson';$('#ss-sw').textContent=isNow?'Soma somo la leo (Kiswahili)':'Soma somo hili (Kiswahili)';
+  $('#ss-days').innerHTML=DAYS.map((n,k)=>{const dt=new Date(wk.getTime()+k*864e5),today=isNow&&k+1===day;
+    return `<div class="ssd${today?' today':''}"><b>${n}${today?' · today':''}</b><span>${fmtD(dt)} · ${SWD[k]}</span><div class="lk"><a href="${esc(SSURL('en',i,k+1))}" target="_blank" rel="noopener">English</a><a href="${esc(SSURL('sw',i,k+1))}" target="_blank" rel="noopener">Kiswahili</a></div></div>`}).join('')}
+$('#ss-prev').onclick=()=>{ssOff--;renderSS()};$('#ss-next').onclick=()=>{ssOff++;renderSS()};$('#ss-today').onclick=()=>{ssOff=0;renderSS()};
+
+/* ---------- EGW library ---------- */
+let LIB=null,LB=null,lpos=0,lq='';const LCH=8;
+const libKey=()=>S.prefs.lib||(S.prefs.lib={});
+const GROUPS=[['Main books, standard references',x=>x[3]==='clean'],['Testimonies, Spirit of Prophecy and Spiritual Gifts',x=>/^(\d?T\d*|T\d+|\d?a?b?SG|\dSP|SpT|TBC|TM|TPh|TMW|TIR|1T55|2T56|T4n|BZR|TEPD)/.test(x[0])],['Periodical articles',x=>/^(RH|HR)/.test(x[0])],['Other books and pamphlets',()=>true]];
+async function renderLib(){if(!$('#lib-book').hidden)return;
+  try{LIB=LIB||await getJ('egwlib/index.json')}catch(e){$('#lib-books').innerHTML='<p class="muted">The library list couldn’t load. Check your connection.</p>';return}
+  const f=$('#lib-filter').value.toLowerCase(),seen=new Set(),pos=libKey();
+  const last=pos._last&&LIB.find(x=>x[0]===pos._last);
+  $('#lib-cont').innerHTML=last?`<button class="btn pri" data-open="${esc(last[0])}">Continue: ${esc(last[1])}</button>`:'';
+  $('#lib-books').innerHTML=GROUPS.map(([g,fn])=>{const items=LIB.filter(x=>!seen.has(x[0])&&fn(x));items.forEach(x=>seen.add(x[0]));const vis=items.filter(x=>!f||(x[1]+' '+x[0]).toLowerCase().includes(f));
+    return vis.length?`<div class="lgrp"><h3>${g}</h3>${vis.map(x=>`<button class="lbk" data-open="${esc(x[0])}"><b>${esc(x[1])}</b><span>${esc(x[2])}${x[3]==='clean'?' · standard refs':' · scan'}</span></button>`).join('')}</div>`:''}).join('')||'<p class="empty">No book matches.</p>'}
+$('#lib-filter').oninput=renderLib;
+document.querySelector('#v-egw').addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-lp]');if(!t)return;if(t.dataset.open)openLibBook(t.dataset.open);if(t.dataset.lp!==undefined){libShow(+t.dataset.lp,lq)}});
+async function openLibBook(code,ref){if(location.hash!=='#egw')location.hash='egw';$('#lib-list').hidden=true;$('#lib-book').hidden=false;$('#lib-text').innerHTML='<p class="muted">Opening the book…</p>';$('#lib-res').innerHTML='';
+  try{LB=await getJ(`egwlib/${code}.json`);LB.code=code}catch(e){$('#lib-text').innerHTML='<p class="muted">This book couldn’t load. Check your connection.</p>';return}
+  $('#lib-title').textContent=LB.t;$('#lib-meta').textContent=`${code} · ${LB.y} · ${LB.q==='clean'?'proofread text, standard references':'scanned edition (OCR)'}`;
+  const cl=LB.q==='clean';$('#lib-ch').hidden=!cl;$('#lib-go').placeholder=cl?'Page, e.g. 493':'Page';
+  if(cl)$('#lib-ch').innerHTML=LB.ch.map((c,i)=>`<option value="${i}">${i+1}. ${esc(c[0])}</option>`).join('');
+  let i=libKey()[code]||0;if(ref){const k=LB.p.findIndex(x=>x[0]===ref||(!cl&&x[0]===String(ref).split('.')[0]));if(k>=0)i=k}
+  lq='';libShow(i,'',ref)}
+function chOf(i){let c=0;LB.ch.forEach((x,k)=>{if(x[1]<=i)c=k});return c}
+function libShow(i,q,mark){const cl=LB.q==='clean';i=Math.max(0,Math.min(i,LB.p.length-1));let a,z;
+  if(cl){const c=chOf(i);a=LB.ch[c][1];z=c+1<LB.ch.length?LB.ch[c+1][1]:LB.p.length;$('#lib-ch').value=c}else{a=Math.floor(i/LCH)*LCH;z=Math.min(LB.p.length,a+LCH)}
+  lpos=a;const pos=libKey();pos[LB.code]=i;pos._last=LB.code;save('prefs');
+  const hl=t=>{let h=esc(t);if(q){const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(re,'<mark>$1</mark>')}return h};
+  if(cl)$('#lib-text').innerHTML=`<h4>${esc(LB.ch[chOf(i)][0])}</h4>`+LB.p.slice(a,z).map((x,k)=>`<p id="lp${a+k}"><span class="ref">${esc(LB.code)} ${esc(x[0])}</span>${hl(x[1])}</p>`).join('');
+  else $('#lib-text').innerHTML=LB.p.slice(a,z).map((x,k)=>`<div class="lpg" id="lp${a+k}"><span>Page ${esc(/^leaf/.test(x[0])?'(front matter)':x[0])}</span>${/^https:\/\//.test(x[2]||'')?`<a href="${esc(x[2])}" target="_blank" rel="noopener">View scan</a>`:''}</div>`+x[1].split(/\n\n+/).map(pp=>`<p>${hl(pp).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('')).join('');
+  $('#lib-prev').disabled=a===0;$('#lib-next').disabled=z>=LB.p.length;
+  const el=document.getElementById('lp'+i);if(el&&(i!==a||mark))el.scrollIntoView({block:'start'});else $('#lib-book').scrollIntoView({block:'start'});
+  if(mark&&el){el.style.background='var(--panel)';el.style.borderRadius='8px'}}
+$('#lib-prev').onclick=()=>{const cl=LB.q==='clean';if(cl){const c=chOf(lpos);if(c>0)libShow(LB.ch[c-1][1],lq)}else libShow(lpos-LCH,lq)};
+$('#lib-next').onclick=()=>{const cl=LB.q==='clean';if(cl){const c=chOf(lpos);if(c+1<LB.ch.length)libShow(LB.ch[c+1][1],lq)}else libShow(lpos+LCH,lq)};
+$('#lib-ch').onchange=e=>libShow(LB.ch[+e.target.value][1],lq);
+$('#lib-back').onclick=()=>{$('#lib-book').hidden=true;$('#lib-list').hidden=false;renderLib()};
+$('#lib-goform').onsubmit=e=>{e.preventDefault();const g=$('#lib-go').value.trim();if(!g||!LB)return;const cl=LB.q==='clean';
+  let k=cl?LB.p.findIndex(x=>x[0]===g||(!g.includes('.')&&x[0].split('.')[0]===g)):LB.p.findIndex(x=>x[0]===g);
+  if(k<0){$('#lib-go').setCustomValidity('That page isn’t in this book');$('#lib-go').reportValidity();return}$('#lib-go').setCustomValidity('');$('#lib-go').value='';libShow(k,lq,true)};
+$('#lib-go').oninput=()=>$('#lib-go').setCustomValidity('');
+$('#lib-sform').onsubmit=e=>{e.preventDefault();const q=$('#lib-q').value.trim();lq=q;if(q.length<3){$('#lib-res').innerHTML='<p class="muted">Type at least three letters.</p>';return}
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),hits=[];LB.p.forEach((x,i)=>{const m=x[1].search(re);if(m>=0)hits.push([i,m])});
+  const cl=LB.q==='clean';
+  $('#lib-res').innerHTML=`<p class="muted">${hits.length} ${cl?'paragraph':'page'}${hits.length===1?'':'s'} contain “${esc(q)}”${hits.length>100?' — showing the first 100':''}.</p>`+hits.slice(0,100).map(([i,m])=>{const x=LB.p[i],s0=Math.max(0,m-90),sn=x[1].slice(s0,m+q.length+120).replace(/\s+/g,' ');
+    return `<div class="res" data-lp="${i}" tabindex="0" role="button"><b>${cl?esc(LB.code)+' '+esc(x[0]):'Page '+esc(x[0])}</b><div>${s0?'… ':''}${esc(sn).replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<mark>$1</mark>')} …</div></div>`}).join('')};
+
 /* ---------- routing ---------- */
-const VIEWS=['read','search','journal','memory','plan'];
+const VIEWS=['read','search','journal','memory','plan','ss','egw'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'read';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='memory')renderMemory();if(v==='plan')renderPlan()}
+  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='egw')renderLib()}
 function renderAll(){renderRead();route()}
 addEventListener('hashchange',route);
 $('#jdate').value=today();route();
 $('#offall').onclick=async()=>{const t=$('#offall'),m=$('#offmsg');if(t.disabled)return;t.disabled=true;
-  const files=[];for(let b=0;b<66;b++){files.push(`w/${b}.json`,`egw/${b}.json`,`c/jfb/${b}.json`,`c/clarke/${b}.json`,`c/mhc/${b}.json`)}
+  const files=['egwlib/index.json'];for(let b=0;b<66;b++){files.push(`w/${b}.json`,`egw/${b}.json`,`c/jfb/${b}.json`,`c/clarke/${b}.json`,`c/mhc/${b}.json`)}try{(await getJ('egwlib/index.json')).forEach(x=>files.push(`egwlib/${x[0]}.json`))}catch(e){}
   let done=0,bad=0;for(const f of files){try{const r=await fetch(f);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){bad++}done++;m.textContent=`Saving… ${done} of ${files.length} files`}
   m.textContent=bad?`Saved ${done-bad} of ${files.length} files. ${bad} failed: tap again on a better connection.`:'Everything is saved for offline use.';t.disabled=false};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
