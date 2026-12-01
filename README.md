@@ -1,0 +1,20 @@
+# Bible Study
+
+A personal Bible study web app: KJV and Kiswahili text, word-by-word Hebrew/Greek study, historic commentaries, Ellen G. White passages, a SOAP journal, memory verses and a reading plan. It installs on a phone from the browser (Add to Home Screen) and works offline.
+
+## Sources and licences
+
+| Content | Source | Licence |
+|---|---|---|
+| King James Version, with Strong's numbers | KJV with Strong's (Bible SuperSearch module) | Public domain |
+| Kiswahili text | Biblica® Toleo Wazi Neno: Bibilia Takatifu™ (Open Kiswahili Contemporary Version) © 2015 Biblica, Inc., via Bible Aquifer | CC BY-SA 4.0 |
+| Hebrew and Greek lexicons | Strong's dictionaries, Open Scriptures | CC BY-SA |
+| Interlinear word order and expanded definitions | bible-app-data | CC0 |
+| Commentaries: Jamieson-Fausset-Brown, Adam Clarke, Matthew Henry | CrossWire SWORD modules, via SOTW Historical Commentaries | Public domain |
+| Ellen G. White passages | Her works published before 1931, from Internet Archive and Project Gutenberg scans (ellen-white-library collection) | Public domain |
+
+The CC BY-SA licences require that this attribution stays with the content and that adapted versions of those texts are shared under the same licence.
+
+Ellen G. White passages were matched to verses by finding where she quotes the KJV wording; this is not the Ellen G. White Estate's Scripture Index. OCR text may contain recognition errors; check quotations against the page scans or egwwritings.org before citing.
+
+New King James Version, Good News Translation, Swahili Union Version, Biblia Habari Njema and the Swahili Revised Union Version are copyrighted and are not included; the app links to them on BibleGateway and bible.com.
