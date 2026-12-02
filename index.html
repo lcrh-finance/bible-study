@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <title>Bible Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;600&display=swap">
 <style>
 /* VOICE: quiet, reverent study desk; few hues, fine detail, air.
    IDEA: a leather-bound study Bible — oxblood cover band, white page, gilt ribbon marker, margin notes.
@@ -26,12 +26,12 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
 .cover{background:var(--cover);color:var(--cover-ink);padding:max(18px,env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 0 max(5vw,16px,env(safe-area-inset-left));position:relative}
-.cover h1{font:600 30px/1.05 "EB Garamond",serif;margin:0 0 4px;letter-spacing:.01em;padding-right:40px}
+.cover h1{font:600 30px/1.05 Arial,Helvetica,sans-serif;margin:0 0 4px;letter-spacing:.01em;padding-right:40px}
 .cover>p{padding-right:40px}
 .cover p{margin:0 0 14px;opacity:.82;font-size:15px}
 .ribbon{position:absolute;right:max(5vw,16px);top:0;display:none;width:22px;height:64px}
@@ -49,19 +49,19 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.5}
 .btn[aria-pressed=true]{background:var(--gilt);border-color:var(--gilt);color:#fff}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 @media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 340px}}
-.page h2{font:600 40px/1.05 "EB Garamond",serif;margin:0 0 4px;text-wrap:balance}
+.page h2{font:600 40px/1.05 Arial,Helvetica,sans-serif;margin:0 0 4px;text-wrap:balance}
 .page .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
-#text{font:21px/1.75 "EB Garamond",serif;max-width:68ch}
+#text{font:21px/1.75 Arial,Helvetica,sans-serif;max-width:68ch}
 #text.lines .v{display:block;margin-bottom:6px}
 .v{cursor:pointer;border-radius:3px;padding:1px 0;transition:background .15s}
 .v:hover{background:var(--panel)}
-.v sup{font:700 11px "Source Sans 3",sans-serif;color:var(--gilt);margin:0 3px 0 2px;vertical-align:4px}
+.v sup{font:700 11px Arial,Helvetica,sans-serif;color:var(--gilt);margin:0 3px 0 2px;vertical-align:4px}
 .v.h-1{background:var(--h1)}.v.h-2{background:var(--h2)}.v.h-3{background:var(--h3)}.v.h-4{background:var(--h4)}
 .v.sel{outline:2px dashed var(--gilt);outline-offset:1px}
 .nm{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cover);margin-left:3px;vertical-align:2px}
 .pager{display:flex;justify-content:space-between;gap:8px;margin-top:28px;max-width:68ch}
 aside .card,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
-.card h3{margin:0 0 10px;font:600 22px/1.1 "EB Garamond",serif}
+.card h3{margin:0 0 10px;font:600 22px/1.1 Arial,Helvetica,sans-serif}
 .muted{color:var(--mute);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chips .btn{min-height:38px;padding:0 11px;font-size:14px}
@@ -78,25 +78,25 @@ aside .card,.card{background:var(--panel);border:1px solid var(--line);border-ra
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}
 .modal[hidden]{display:none}
 .modal .box{background:var(--bg);border-radius:14px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}
-.modal h3{margin:0 0 6px;font:600 24px "EB Garamond",serif}
-.modal .q{font:17px/1.55 "EB Garamond",serif;color:var(--mute);margin:0 0 12px}
+.modal h3{margin:0 0 6px;font:600 24px Arial,Helvetica,sans-serif}
+.modal .q{font:17px/1.55 Arial,Helvetica,sans-serif;color:var(--mute);margin:0 0 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
 .res{border-top:1px solid var(--line);padding:12px 0;cursor:pointer}
-.res b{color:var(--gilt);font-size:14px}.res div{font:18px/1.55 "EB Garamond",serif}
+.res b{color:var(--gilt);font-size:14px}.res div{font:18px/1.55 Arial,Helvetica,sans-serif}
 mark{background:var(--h1);color:inherit;border-radius:2px}
 .soap label{display:block;font-weight:700;margin:12px 0 4px}
 .soap label span{color:var(--mute);font-weight:400;font-size:14px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .fields input{width:100%}
 .entry{border-top:1px solid var(--line);padding:14px 0}
-.entry h4{margin:0;font:600 21px "EB Garamond",serif}
+.entry h4{margin:0;font:600 21px Arial,Helvetica,sans-serif}
 .entry dl{margin:6px 0 0}.entry dt{font-weight:700;font-size:13px;color:var(--gilt);margin-top:6px}.entry dd{margin:0;white-space:pre-wrap}
 .flash{min-height:260px;display:grid;place-items:center;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:14px}
-.flash .ref{font:600 34px/1.1 "EB Garamond",serif}
-.flash .txt{font:21px/1.6 "EB Garamond",serif;max-width:60ch;margin-top:12px}
+.flash .ref{font:600 34px/1.1 Arial,Helvetica,sans-serif}
+.flash .txt{font:21px/1.6 Arial,Helvetica,sans-serif;max-width:60ch;margin-top:12px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.stat b{display:block;font:600 clamp(28px,4vw,38px)/1.05 "EB Garamond",serif}
+.stat b{display:block;font:600 clamp(28px,4vw,38px)/1.05 Arial,Helvetica,sans-serif}
 .meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--gilt)}
 details.bk{border-top:1px solid var(--line)}
 details.bk summary{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:10px 0;cursor:pointer;min-height:44px}
@@ -111,9 +111,9 @@ details.bk summary span:last-child{text-align:right;font-size:14px;color:var(--m
 #study[hidden]{display:none}
 .st-head{background:var(--cover);color:var(--cover-ink);padding:max(14px,env(safe-area-inset-top)) 16px 0}
 .st-top{display:flex;align-items:center;gap:6px}
-.st-top h3{margin:0 auto 0 0;font:600 28px/1.1 "EB Garamond",serif}
+.st-top h3{margin:0 auto 0 0;font:600 28px/1.1 Arial,Helvetica,sans-serif}
 .st-top button{min-width:44px;min-height:44px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:inherit;font-weight:700}
-.st-verse{font:20px/1.55 "EB Garamond",serif;margin:10px 0 12px}
+.st-verse{font:20px/1.55 Arial,Helvetica,sans-serif;margin:10px 0 12px}
 .st-acts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .st-acts button{min-height:36px;border:0;border-radius:7px;padding:0 10px;background:rgba(255,255,255,.14);color:inherit;font-weight:600;font-size:13px}
 .st-acts .sw{width:36px;padding:0}
@@ -126,47 +126,47 @@ details.bk summary span:last-child{text-align:right;font-size:14px;color:var(--m
 .seg button[aria-pressed=true]{background:var(--cover);color:var(--cover-ink)}
 .wrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2px 12px;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;min-height:44px}
 .wrow:hover,.wrow[aria-expanded=true]{background:var(--panel)}
-.wrow .en{font:600 18px/1.3 "EB Garamond",serif}
-.wrow .og{font:22px/1.3 "EB Garamond","Noto Serif Hebrew",serif;text-align:end}
+.wrow .en{font:600 18px/1.3 Arial,Helvetica,sans-serif}
+.wrow .og{font:22px/1.3 "Noto Serif Hebrew",Arial,Helvetica,sans-serif;text-align:end}
 .wrow .tr{color:var(--mute);font-size:13px}
 .wrow .num{color:var(--gilt);font-size:13px;font-weight:700;text-align:end}
 .wrow .df{grid-column:1/-1;font-size:14px;color:var(--mute)}
 .wrow.dim .en{font-weight:400;color:var(--mute)}
-.og,.ilw b,[lang=he]{font-family:"Noto Serif Hebrew","EB Garamond",serif}
+.og,.ilw b,[lang=he]{font-family:"Noto Serif Hebrew",Arial,Helvetica,sans-serif}
 .wdet{background:var(--panel);border-radius:0 0 10px 10px;padding:4px 14px 14px;font-size:15px;margin-bottom:6px}
 .wdet h4{margin:12px 0 2px;font-size:13px;color:var(--gilt)}
 .wdet p{margin:2px 0}.wdet ul{margin:2px 0;padding-left:20px}
-.wdet .big{font:30px/1.2 "EB Garamond","Noto Serif Hebrew",serif;margin-top:10px}
+.wdet .big{font:30px/1.2 "Noto Serif Hebrew",Arial,Helvetica,sans-serif;margin-top:10px}
 .occ{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .occ button{min-height:34px;border:1px solid var(--line);background:var(--bg);border-radius:7px;font-size:13px;padding:0 9px}
 .il{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .il.rtl{direction:rtl}
 .ilw{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.ilw b{font:400 24px/1.2 "EB Garamond","Noto Serif Hebrew",serif}
+.ilw b{font:400 24px/1.2 "Noto Serif Hebrew",Arial,Helvetica,sans-serif}
 .ilw span{font-size:13px;direction:ltr}.ilw i{font-style:normal;color:var(--gilt);font-size:12px;font-weight:700;direction:ltr}
 .ilw[aria-pressed=true]{border-color:var(--gilt);background:var(--panel)}
 .cm{border-top:1px solid var(--line);padding:10px 0}
-.cmb{font:17px/1.6 "EB Garamond",serif}
-.cmb p{margin:0 0 10px}.cmb h5{font:700 15px "Source Sans 3",sans-serif;margin:12px 0 6px}
+.cmb{font:17px/1.6 Arial,Helvetica,sans-serif}
+.cmb p{margin:0 0 10px}.cmb h5{font:700 15px Arial,Helvetica,sans-serif;margin:12px 0 6px}
 .cmb a{color:var(--cover);text-decoration:underline;cursor:pointer}
 .cmb.clip{max-height:460px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent)}
 details.intro{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}
 details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 .studying main{margin-right:0}@media(min-width:1100px){.studying main{margin-right:600px;margin-left:0}.studying .grid{grid-template-columns:minmax(0,1fr)}.studying aside{display:none}}
 .eg{border-top:1px solid var(--line);padding:12px 0}
-.eg h4{margin:0 0 6px;font:600 16px/1.3 "Source Sans 3",sans-serif;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.eg h4{margin:0 0 6px;font:600 16px/1.3 Arial,Helvetica,sans-serif;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .eg h4 a{font-weight:600;font-size:13px;color:var(--gilt)}
 .eg .tag{font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 5px}
-.egt{font:17px/1.6 "EB Garamond",serif}
+.egt{font:17px/1.6 Arial,Helvetica,sans-serif}
 .egt mark{background:var(--h1)}
-.pm{font:600 11px "Source Sans 3",sans-serif;color:var(--mute)}
+.pm{font:600 11px Arial,Helvetica,sans-serif;color:var(--mute)}
 .swv{display:block;color:var(--mute);font-style:italic;font-size:.93em;margin:2px 0 6px}
 .vlinks{font-size:14px;color:var(--mute);margin:-10px 0 18px}.vlinks a{color:var(--gilt);font-weight:600}
-.st-sw{font:italic 17px/1.5 "EB Garamond",serif;opacity:.88;margin:-6px 0 10px}
+.st-sw{font:italic 17px/1.5 Arial,Helvetica,sans-serif;opacity:.88;margin:-6px 0 10px}
 .st-links{font-size:13px;margin:0 0 12px;opacity:.92}.st-links a{color:inherit;font-weight:600}
 .ss-card{background:var(--cover);color:var(--cover-ink);border-radius:16px;padding:22px}
 .ss-card .muted{color:var(--cover-ink);opacity:.8}
-.ss-h{font:600 clamp(26px,4vw,36px)/1.1 "EB Garamond",serif;margin:4px 0 6px;text-wrap:balance}
+.ss-h{font:600 clamp(26px,4vw,36px)/1.1 Arial,Helvetica,sans-serif;margin:4px 0 6px;text-wrap:balance}
 .ss-card .btn{display:inline-flex;align-items:center;text-decoration:none}
 .ss-card .btn:not(.pri){background:rgba(255,255,255,.14);border-color:transparent;color:inherit}
 .ss-card .btn.pri{background:var(--gilt);border-color:var(--gilt);color:#fff}
@@ -174,14 +174,14 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 .ssd.today{background:var(--panel);border-radius:10px;padding:10px}
 .ssd b{font-weight:700}.ssd span{color:var(--mute);font-size:14px}
 .ssd .lk{display:flex;gap:10px;font-size:14px;font-weight:600}.ssd .lk a{color:var(--gilt)}
-.lgrp h3{font:600 22px "EB Garamond",serif;margin:22px 0 4px}
+.lgrp h3{font:600 22px Arial,Helvetica,sans-serif;margin:22px 0 4px}
 .lbk{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;min-height:44px}
 .lbk:hover{background:var(--panel)}.lbk span{color:var(--mute);font-size:13px;white-space:nowrap}
-#lib-text{font:19px/1.65 "EB Garamond",serif;max-width:70ch}
+#lib-text{font:19px/1.65 Arial,Helvetica,sans-serif;max-width:70ch}
 #lib-text p{margin:0 0 14px}
-#lib-text .ref{font:700 12px "Source Sans 3",sans-serif;color:var(--gilt);margin-right:6px}
-#lib-text h4{font:600 24px "EB Garamond",serif;margin:26px 0 10px}
-.lpg{border-top:1px solid var(--line);padding-top:6px;margin-top:18px;font:600 13px "Source Sans 3",sans-serif;color:var(--mute);display:flex;gap:12px}
+#lib-text .ref{font:700 12px Arial,Helvetica,sans-serif;color:var(--gilt);margin-right:6px}
+#lib-text h4{font:600 24px Arial,Helvetica,sans-serif;margin:26px 0 10px}
+.lpg{border-top:1px solid var(--line);padding-top:6px;margin-top:18px;font:600 13px Arial,Helvetica,sans-serif;color:var(--mute);display:flex;gap:12px}
 .lpg a{color:var(--gilt)}
 #lib-text mark,#lib-res mark{background:var(--h1);color:inherit}
 #lib-res .res div{font-size:16px}
@@ -279,7 +279,7 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 <section class="view" id="v-plan" hidden>
   <div class="stats" id="stats"></div>
   <div class="bar"><button class="btn pri" id="cont">Continue reading</button><label class="muted" for="pstart">One-year plan started</label><input type="date" id="pstart"></div>
-  <div class="cols"><div><h3 style="font:600 24px 'EB Garamond',serif">Old Testament</h3><div id="ot"></div></div><div><h3 style="font:600 24px 'EB Garamond',serif">New Testament</h3><div id="nt"></div></div></div>
+  <div class="cols"><div><h3 style="font:600 24px Arial,Helvetica,sans-serif">Old Testament</h3><div id="ot"></div></div><div><h3 style="font:600 24px Arial,Helvetica,sans-serif">New Testament</h3><div id="nt"></div></div></div>
   <div class="card" style="margin-top:28px"><h3>Offline use</h3><p class="muted">The Bible text works offline already. Save all word studies, commentaries, Ellen G. White passages and the EGW Library for offline use too (about 160 MB, best on Wi-Fi).</p><div class="row" style="justify-content:flex-start"><button class="btn" id="offall">Save everything for offline</button></div><p class="muted" id="offmsg"></p></div>
   <div class="card"><h3>Backup</h3><p class="muted">Your notes, highlights, journal, verses and progress are kept on this phone. Copy a backup now and then and keep it somewhere safe (e.g. email it to yourself); paste it here to restore.</p>
     <div class="row" style="justify-content:flex-start"><button class="btn" id="bcopy">Copy backup</button></div>
