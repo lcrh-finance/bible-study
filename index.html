@@ -212,6 +212,7 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 #fb-body .eg-r a b{color:var(--gilt)}
 #offbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:15px}
 #offbar .ob{display:flex;gap:8px}
+.kl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}.kl .card{margin:0}.kl h3{margin:0 0 2px;font-size:19px}.kl .age{color:var(--mute);font-size:14px;margin:0 0 10px}.kl .lk{display:flex;flex-direction:column;gap:6px}.kl .lk a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;min-height:44px}.kl .lk a:hover{background:var(--bg)}.kl .soon{color:var(--mute);font-size:14px}.kwk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
 .credit{font-size:12px;color:var(--mute);margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr)}.wrow .og,.wrow .num{text-align:start}.st-top h3{font-size:24px}}
 @media(max-width:600px){.page h2{font-size:32px}#text{font-size:19px}details.bk summary{grid-template-columns:7em minmax(0,1fr) 4em}}
@@ -224,7 +225,7 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
   <h1>Bible Study</h1>
   <p>King James Version · notes, highlights, SOAP journal, memory verses, reading plan · <span id="sync">Saved on this phone</span></p>
   <nav id="tabs">
-    <a href="#read">Read</a><a href="#search">Search</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a><a href="#plan">Reading plan</a><a href="#ss">Sabbath School</a><a href="#fb">Beliefs</a><a href="#egw">EGW Library</a>
+    <a href="#read">Read</a><a href="#search">Search</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a><a href="#plan">Reading plan</a><a href="#ss">Sabbath School</a><a href="#kids">Children</a><a href="#fb">Beliefs</a><a href="#egw">EGW Library</a>
   </nav>
 </header>
 <div id="offbar" hidden><span id="offbar-t">Download the whole app for offline use: library, word studies and commentaries (about 160 MB, best on Wi-Fi).</span><span class="ob"><button class="btn pri" id="offbar-go">Download</button><button class="btn ghost" id="offbar-later">Later</button></span></div>
@@ -329,7 +330,22 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
   <div class="card" id="ss-ask" hidden style="margin-top:20px"><h3>Ask about a lesson question</h3><p class="muted">Paste a question from the lesson (or type your own). Claude answers from the Bible texts.</p>
     <textarea id="ss-askq" placeholder="e.g. Read Joel 2:28-32. What does God promise to do in the last days?"></textarea>
     <div class="row"><button class="btn pri" id="ss-askgo">Answer</button></div><div class="out" id="ss-askout" style="max-height:none"></div></div>
+  <p class="muted" style="margin-top:18px">Teaching the children’s or youth class? See the <a href="#kids">Children</a> tab for the Alive in Jesus lessons.</p>
   <p class="credit">The Adult Sabbath School Bible Study Guide is © General Conference of Seventh-day Adventists and may not be reproduced, so it opens in the official Sabbath School reader (Adventech, the General Conference’s app partner), which includes the Ellen G. White notes for each day, and on Sabbath School Net. Lesson numbers are worked out from the date: quarters begin on the Sabbath on or before 1 January, April, July and October.</p>
+</section>
+
+<section class="view" id="v-kids" hidden>
+  <h2 class="ss-h">Alive in Jesus: children’s and youth Sabbath School</h2>
+  <p class="muted">The church’s Sabbath School curriculum for babies through youth. Children and parents read the Bible story a little each day at home, and teachers build Sabbath’s programme on it. Lessons open on the official Alive in Jesus sites.</p>
+  <div class="kwk" id="kids-wk"></div>
+  <div class="kl">
+    <div class="card"><h3>Babies</h3><p class="age">Birth to 12 months</p><div class="lk"><a href="https://babies.aliveinjesus.info/#/parents" target="_blank" rel="noopener">For parents</a><a href="https://babies.aliveinjesus.info/#/teachers" target="_blank" rel="noopener">For teachers</a></div></div>
+    <div class="card"><h3>Beginner</h3><p class="age">1 to 3 years</p><div class="lk"><a href="https://beginner.aliveinjesus.info/students" target="_blank" rel="noopener">For children and parents</a><a href="https://beginner.aliveinjesus.info/teachers" target="_blank" rel="noopener">For teachers</a></div></div>
+    <div class="card"><h3>Kindergarten</h3><p class="age">4 to 6 years</p><div class="lk"><a href="https://kindergarten.aliveinjesus.info/students" target="_blank" rel="noopener">For children and parents</a><a href="https://kindergarten.aliveinjesus.info/teachers" target="_blank" rel="noopener">For teachers</a></div></div>
+    <div class="card"><h3>Primary</h3><p class="age">7 to 9 years</p><div class="lk"><a href="https://primary.aliveinjesus.info/students" target="_blank" rel="noopener">For children and parents</a><a href="https://primary.aliveinjesus.info/teachers" target="_blank" rel="noopener">For teachers</a></div></div>
+    <div class="card"><h3>Junior, Teen and Youth</h3><p class="age">10 to 18 years</p><p class="soon">These levels are still being rolled out. Until they arrive, use the guides your church already has for these classes.</p><div class="lk"><a href="https://aliveinjesus.info/" target="_blank" rel="noopener">Alive in Jesus home and release news</a><a href="https://www.gracelink.net/" target="_blank" rel="noopener">GraceLink (the earlier children’s lessons, still online)</a></div></div>
+  </div>
+  <p class="credit">Alive in Jesus is © General Conference of Seventh-day Adventists and may not be reproduced, so this tab links to the official sites rather than copying lessons. The lesson-week count assumes the children’s quarter follows the same calendar as the adult quarter; if a quarterly’s dates differ, follow the quarterly. On the site, open your level, then Students (or Teachers), the quarter, and the week; tap “Read” to see Days 1 to 7.</p>
 </section>
 
 <section class="view" id="v-fb" hidden>
@@ -841,6 +857,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-open-ref]'
 /* ---------- Fundamental Beliefs ---------- */
 let FBD=null,fbCur=0;
 const FBG=['God','Humanity','Salvation','Church','Daily Living','Restoration'];
+function renderKids(){const i=ssInfo(new Date());$('#kids-wk').innerHTML=`<b>This week:</b> Quarter ${i.q}, Week ${i.lesson} (${i.y}). Pick the same quarter and week on your child’s level below.`}
 async function renderFB(){if(!$('#fb-one').hidden&&FBD)return;
   try{FBD=FBD||await getJ('fb/beliefs.json')}catch(e){$('#fb-list').innerHTML='<p class="muted">The beliefs study couldn’t load. Check your connection.</p>';return}
   const done=S.prefs.fbDone||{};
@@ -863,10 +880,10 @@ $('#fb-back').onclick=()=>{$('#fb-one').hidden=true;$('#fb-list').hidden=false;r
 $('#fb-prev').onclick=()=>openFB(fbCur-1);$('#fb-next').onclick=()=>openFB(fbCur+1);
 
 /* ---------- routing ---------- */
-const VIEWS=['read','search','journal','memory','plan','ss','fb','egw'];
+const VIEWS=['read','search','journal','memory','plan','ss','kids','fb','egw'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'read';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='egw')renderLib()}
+  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='kids')renderKids();if(v==='egw')renderLib()}
 function renderAll(){renderRead();route()}
 addEventListener('hashchange',route);
 $('#jdate').value=today();route();

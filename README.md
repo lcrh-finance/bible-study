@@ -15,6 +15,7 @@ A personal Bible study web app: KJV and Kiswahili text, word-by-word Hebrew/Gree
 | Ellen G. White, nine main books (DA, GC, PP, PK, AA, COL, SC, MH, Ed) | Proofread texts with standard page.paragraph references | Public domain |
 | Sabbath School lesson | Not included (© General Conference of Seventh-day Adventists); the app links to the official reader and Sabbath School Net | — |
 | Sabbath School possible answers; Fundamental Beliefs study | Written for this app from Scripture; questions are summarised, not quoted; not an official church publication (official statements: adventist.org/beliefs) | — |
+| Alive in Jesus children's and youth curriculum | Not included (© General Conference of Seventh-day Adventists); the Children tab links to the official aliveinjesus.info level sites | — |
 
 The CC BY-SA licences require that this attribution stays with the content and that adapted versions of those texts are shared under the same licence.
 
