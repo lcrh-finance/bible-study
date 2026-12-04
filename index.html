@@ -187,6 +187,31 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 #lib-res .res div{font-size:16px}
 #lib-cont .btn{margin-bottom:8px}
 @media(max-width:600px){.ssd{grid-template-columns:minmax(0,1fr) auto}.ssd span{grid-column:1}}
+.rfs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.rf{min-height:34px;border:1px solid var(--line);background:var(--bg);border-radius:7px;font-size:13px;font-weight:700;color:var(--gilt);padding:0 9px;cursor:pointer}
+.rf[aria-expanded=true]{background:var(--panel);border-color:var(--gilt)}
+.vbox{background:var(--panel);border-radius:10px;padding:10px 12px;margin:4px 0 10px;font-size:16px;line-height:1.55}
+.vbox p{margin:0 0 6px}.vbox sup{color:var(--gilt);font-weight:700;margin-right:3px}.vbox .sw{color:var(--mute);font-style:italic}
+.ans{border-top:1px solid var(--line);padding:12px 0}
+.ans .qq{font-weight:700;margin:0 0 4px}.ans .qq span{font-weight:400;color:var(--mute);font-size:13px}
+.ans .aa{margin:6px 0 0;line-height:1.6}
+.ansbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px;margin:8px 0 14px}
+.ansbox h4{margin:10px 0 2px;font-size:15px}
+.ssd .abtn{grid-column:1/-1;justify-self:start;min-height:36px;font-size:14px}
+.ssd .ansbox{grid-column:1/-1;width:100%}
+.fbg h3{font-size:20px;margin:22px 0 4px}
+.fbi{display:flex;gap:12px;align-items:baseline;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:12px 4px;min-height:44px}
+.fbi:hover{background:var(--panel)}.fbi b{color:var(--gilt);min-width:2.2em}.fbi span{flex:1}.fbi i{font-style:normal;color:var(--mute);font-size:13px}
+#fb-body h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:6px 0 10px}
+#fb-body h3{font-size:19px;margin:22px 0 6px}
+#fb-body .sum{font-size:18px;line-height:1.6;background:var(--panel);border-radius:12px;padding:14px 16px}
+#fb-body p{line-height:1.65}
+#fb-body details{border-top:1px solid var(--line);padding:10px 0}
+#fb-body summary{font-weight:700;cursor:pointer;min-height:32px}
+#fb-body .eg-r a{display:block;padding:8px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+#fb-body .eg-r a b{color:var(--gilt)}
+#offbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:15px}
+#offbar .ob{display:flex;gap:8px}
 .credit{font-size:12px;color:var(--mute);margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr)}.wrow .og,.wrow .num{text-align:start}.st-top h3{font-size:24px}}
 @media(max-width:600px){.page h2{font-size:32px}#text{font-size:19px}details.bk summary{grid-template-columns:7em minmax(0,1fr) 4em}}
@@ -199,9 +224,10 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
   <h1>Bible Study</h1>
   <p>King James Version · notes, highlights, SOAP journal, memory verses, reading plan · <span id="sync">Saved on this phone</span></p>
   <nav id="tabs">
-    <a href="#read">Read</a><a href="#search">Search</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a><a href="#plan">Reading plan</a><a href="#ss">Sabbath School</a><a href="#egw">EGW Library</a>
+    <a href="#read">Read</a><a href="#search">Search</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a><a href="#plan">Reading plan</a><a href="#ss">Sabbath School</a><a href="#fb">Beliefs</a><a href="#egw">EGW Library</a>
   </nav>
 </header>
+<div id="offbar" hidden><span id="offbar-t">Download the whole app for offline use: library, word studies and commentaries (about 160 MB, best on Wi-Fi).</span><span class="ob"><button class="btn pri" id="offbar-go">Download</button><button class="btn ghost" id="offbar-later">Later</button></span></div>
 <main>
 <section class="view" id="v-read">
   <div class="bar">
@@ -298,8 +324,20 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
     </div>
   </div>
   <div class="bar" style="margin-top:18px"><button class="btn" id="ss-prev">← Previous week</button><button class="btn" id="ss-today">This week</button><button class="btn" id="ss-next">Next week →</button></div>
+  <div id="ss-today-ans"></div>
   <div id="ss-days"></div>
+  <div class="card" id="ss-ask" hidden style="margin-top:20px"><h3>Ask about a lesson question</h3><p class="muted">Paste a question from the lesson (or type your own). Claude answers from the Bible texts.</p>
+    <textarea id="ss-askq" placeholder="e.g. Read Joel 2:28-32. What does God promise to do in the last days?"></textarea>
+    <div class="row"><button class="btn pri" id="ss-askgo">Answer</button></div><div class="out" id="ss-askout" style="max-height:none"></div></div>
   <p class="credit">The Adult Sabbath School Bible Study Guide is © General Conference of Seventh-day Adventists and may not be reproduced, so it opens in the official Sabbath School reader (Adventech, the General Conference’s app partner), which includes the Ellen G. White notes for each day, and on Sabbath School Net. Lesson numbers are worked out from the date: quarters begin on the Sabbath on or before 1 January, April, July and October.</p>
+</section>
+
+<section class="view" id="v-fb" hidden>
+  <div id="fb-list"></div>
+  <div id="fb-one" hidden>
+    <div class="bar"><button class="btn" id="fb-back">← All beliefs</button><button class="btn ghost" id="fb-prev">← Previous</button><button class="btn ghost" id="fb-next">Next →</button></div>
+    <div id="fb-body"></div>
+  </div>
 </section>
 
 <section class="view" id="v-egw" hidden>
@@ -727,7 +765,21 @@ function renderSS(){const now=new Date(),ref=new Date(dmid(now).getTime()+ssOff*
   $('#ss-en').href=SSURL('en',i,day);$('#ss-sw').href=SSURL('sw',i,day);$('#ss-net').href=SSNET(i);
   $('#ss-en').textContent=isNow?'Read today’s lesson':'Read this lesson';$('#ss-sw').textContent=isNow?'Soma somo la leo (Kiswahili)':'Soma somo hili (Kiswahili)';
   $('#ss-days').innerHTML=DAYS.map((n,k)=>{const dt=new Date(wk.getTime()+k*864e5),today=isNow&&k+1===day;
-    return `<div class="ssd${today?' today':''}"><b>${n}${today?' · today':''}</b><span>${fmtD(dt)} · ${SWD[k]}</span><div class="lk"><a href="${esc(SSURL('en',i,k+1))}" target="_blank" rel="noopener">English</a><a href="${esc(SSURL('sw',i,k+1))}" target="_blank" rel="noopener">Kiswahili</a></div></div>`}).join('')}
+    const qa=ansFor(i,k+1);
+    return `<div class="ssd${today?' today':''}"><b>${n}${today?' · today':''}</b><span>${fmtD(dt)} · ${SWD[k]}</span><div class="lk"><a href="${esc(SSURL('en',i,k+1))}" target="_blank" rel="noopener">English</a><a href="${esc(SSURL('sw',i,k+1))}" target="_blank" rel="noopener">Kiswahili</a></div>${qa&&!today?`<button class="btn ghost abtn" data-ans="${k+1}">Possible answers (${qa.length})</button><div class="ansbox" id="ans${k+1}" hidden>${ansHTML(qa)}</div>`:''}</div>`}).join('');
+  const tq=isNow?ansFor(ti,ti.day):null,L=lessonData(i);
+  $('#ss-today-ans').innerHTML=(L?`<p class="muted" style="margin:14px 0 0">Lesson ${i.lesson}: <b>${esc(L.title)}</b>${L.memory?` · Memory text: <button class="rf" data-rf="${L.memory.slice(1).join('.')}">${esc(L.memory[0])}</button>`:''}</p>`:'')+
+    (tq?`<div class="ansbox"><h4>Possible answers for today (${DAYS[ti.day-1]})</h4>${ansHTML(tq)}</div>`:'')+
+    (!L?`<p class="muted" style="margin-top:14px">Possible answers are in the app for lessons 10–13 of the 4th quarter 2026 (The Gift of Prophecy). Answers for other weeks can be added on request${sample?'; meanwhile use “Ask about a lesson question” below':''}.</p>`:'');
+  $('#ss-ask').hidden=!sample}
+let SSA=null;getJ('ss/answers.json').then(d=>{SSA=d;if(location.hash==='#ss')renderSS()}).catch(()=>{});
+function lessonData(i){return SSA&&SSA.quarter===`${i.y}-${pad(i.q)}`?SSA.lessons[String(i.lesson)]:null}
+function ansFor(i,day){const L=lessonData(i);return L&&L.days[String(day)]||null}
+function ansHTML(qa){return qa.map(x=>`<div class="ans"><p class="qq">${x.x?'<span>Also from today’s texts · </span>':''}${esc(x.q)}</p>${rfChips(x.r)}<p class="aa">${esc(x.a)}</p></div>`).join('')+'<p class="credit">Questions are summarised in our own words; answers are study suggestions written for this app, not part of the official lesson.</p>'}
+document.querySelector('#v-ss').addEventListener('click',e=>{const t=e.target.closest('[data-ans]');if(!t)return;const b=$('#ans'+t.dataset.ans);b.hidden=!b.hidden;t.textContent=(b.hidden?'Possible answers':'Hide answers')+` (${b.querySelectorAll('.ans').length})`});
+$('#ss-askgo').onclick=async()=>{const q=$('#ss-askq').value.trim(),out=$('#ss-askout');if(!q||!sample)return;out.innerHTML='<p class="muted">Thinking…</p>';
+  try{if(ctrl)ctrl.abort();ctrl=new AbortController();const r=await sample(`You are helping a Seventh-day Adventist Sabbath School teacher prepare. Give a clear, Bible-based possible answer to this lesson question. Quote only KJV Scripture with references, keep to what the texts say, note where application is personal, and do not quote Ellen G. White or the lesson guide. Under 250 words, plain Markdown.\n\nQuestion: ${q}`,{signal:ctrl.signal,onText:({text})=>{out.innerHTML=md(text)}});out.innerHTML=md(r.text)}
+  catch(e){if(e&&e.name==='AbortError')return;out.innerHTML='<p class="muted">Couldn’t answer just now. Try again.</p>'}};
 $('#ss-prev').onclick=()=>{ssOff--;renderSS()};$('#ss-next').onclick=()=>{ssOff++;renderSS()};$('#ss-today').onclick=()=>{ssOff=0;renderSS()};
 
 /* ---------- EGW library ---------- */
@@ -774,18 +826,60 @@ $('#lib-sform').onsubmit=e=>{e.preventDefault();const q=$('#lib-q').value.trim()
   $('#lib-res').innerHTML=`<p class="muted">${hits.length} ${cl?'paragraph':'page'}${hits.length===1?'':'s'} contain “${esc(q)}”${hits.length>100?' — showing the first 100':''}.</p>`+hits.slice(0,100).map(([i,m])=>{const x=LB.p[i],s0=Math.max(0,m-90),sn=x[1].slice(s0,m+q.length+120).replace(/\s+/g,' ');
     return `<div class="res" data-lp="${i}" tabindex="0" role="button"><b>${cl?esc(LB.code)+' '+esc(x[0]):'Page '+esc(x[0])}</b><div>${s0?'… ':''}${esc(sn).replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<mark>$1</mark>')} …</div></div>`}).join('')};
 
+/* ---------- Bible reference chips (work offline) ---------- */
+function rfChips(rs){return rs&&rs.length?`<div class="rfs">${rs.map(r=>`<button class="rf" data-rf="${r.slice(1).join('.')}" aria-expanded="false">${esc(r[0])}</button>`).join('')}</div>`:''}
+document.addEventListener('click',e=>{const t=e.target.closest('.rf');if(!t||!B)return;const[b,c,v,e2]=t.dataset.rf.split('.').map(Number);
+  const grp=t.closest('.rfs')||t.parentElement;let box=grp.nextElementSibling&&grp.nextElementSibling.classList.contains('vbox')?grp.nextElementSibling:null;
+  const open=t.getAttribute('aria-expanded')==='true';grp.querySelectorAll('.rf').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(open){if(box)box.remove();return}
+  t.setAttribute('aria-expanded','true');if(!box){box=document.createElement('div');box.className='vbox';grp.after(box)}
+  const ch=B[b][1][c-1],a=v||1,z=v?Math.min(Math.max(e2||v,v),v+11):Math.min(ch.length,5),sw=SW&&VER()!=='kjv';
+  box.innerHTML=ch.slice(a-1,z).map((x,k)=>`<p><sup>${a+k}</sup>${esc(x)}${sw?`<br><span class="sw">${esc(SW[b][1][c-1][a+k-1])}</span>`:''}</p>`).join('')+(!v&&ch.length>5?'<p class="muted">…</p>':'')+
+   `<button class="btn ghost" data-open-ref="${b}.${c}.${a}">Open ${esc(B[b][0])} ${c} in the Bible</button>`});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open-ref]');if(!t)return;const[b,c,v]=t.dataset.openRef.split('.').map(Number);go(b,c,v)});
+
+/* ---------- Fundamental Beliefs ---------- */
+let FBD=null,fbCur=0;
+const FBG=['God','Humanity','Salvation','Church','Daily Living','Restoration'];
+async function renderFB(){if(!$('#fb-one').hidden&&FBD)return;
+  try{FBD=FBD||await getJ('fb/beliefs.json')}catch(e){$('#fb-list').innerHTML='<p class="muted">The beliefs study couldn’t load. Check your connection.</p>';return}
+  const done=S.prefs.fbDone||{};
+  $('#fb-list').innerHTML=`<h2 class="ss-h">The 28 Fundamental Beliefs</h2><p class="muted">A Bible study of each belief: overview, key texts, study points, questions with answers, and Ellen G. White readings. ${Object.keys(done).length} of 28 marked studied. The official statements are at <a href="https://www.adventist.org/beliefs/" target="_blank" rel="noopener">adventist.org/beliefs</a>.</p>`+
+   FBG.map(g=>`<div class="fbg"><h3>${g}</h3>${FBD.filter(x=>x.g===g).map(x=>`<button class="fbi" data-fb="${x.n}"><b>${x.n}</b><span>${esc(x.t)}</span>${done[x.n]?'<i>studied</i>':''}</button>`).join('')}</div>`).join('')}
+function openFB(n){fbCur=n;const x=FBD.find(y=>y.n===n);if(!x)return;$('#fb-list').hidden=true;$('#fb-one').hidden=false;const done=(S.prefs.fbDone||{})[n];
+  $('#fb-body').innerHTML=`<p class="muted" style="margin:0">Belief ${x.n} of 28 · ${esc(x.g)}</p><h2>${esc(x.t)}</h2><p class="sum">${esc(x.s)}</p>
+   <h3>Key texts</h3>${rfChips(x.k)}
+   ${x.sec.map(([h,t,r])=>`<h3>${esc(h)}</h3><p>${esc(t)}</p>${rfChips(r)}`).join('')}
+   <h3>Questions for study</h3>${x.qa.map(([q,a,r])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p>${rfChips(r)}</details>`).join('')}
+   ${x.egw.length?`<h3>Further reading: Ellen G. White</h3><div class="eg-r">${x.egw.map(([c,ref,bt,ct])=>`<a href="#egw" data-lib="${esc(c)}|${esc(ref)}"><b>${esc(c)}</b> ${esc(bt)}${ct?' — '+esc(ct):''}</a>`).join('')}</div>`:''}
+   <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="btn${done?'':' pri'}" id="fb-done">${done?'Studied ✓ (tap to undo)':'Mark as studied'}</button><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="https://www.adventist.org/beliefs/" target="_blank" rel="noopener">Official statement ↗</a></div>
+   <p class="credit">Study written for this app from Scripture. It is not an official publication of the Seventh-day Adventist Church; the church's official wording of each belief is at adventist.org/beliefs.</p>`;
+  $('#fb-prev').disabled=n===1;$('#fb-next').disabled=n===28;scrollTo(0,0)}
+document.querySelector('#v-fb').addEventListener('click',e=>{const t=e.target.closest('[data-fb],[data-lib],#fb-done');if(!t)return;
+  if(t.dataset.fb)openFB(+t.dataset.fb);
+  if(t.dataset.lib){e.preventDefault();const[cd,rf]=t.dataset.lib.split('|');openLibBook(cd,rf)}
+  if(t.id==='fb-done'){const d=S.prefs.fbDone||(S.prefs.fbDone={});d[fbCur]?delete d[fbCur]:d[fbCur]=today();save('prefs');openFB(fbCur)}});
+$('#fb-back').onclick=()=>{$('#fb-one').hidden=true;$('#fb-list').hidden=false;renderFB()};
+$('#fb-prev').onclick=()=>openFB(fbCur-1);$('#fb-next').onclick=()=>openFB(fbCur+1);
+
 /* ---------- routing ---------- */
-const VIEWS=['read','search','journal','memory','plan','ss','egw'];
+const VIEWS=['read','search','journal','memory','plan','ss','fb','egw'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'read';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='egw')renderLib()}
+  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='egw')renderLib()}
 function renderAll(){renderRead();route()}
 addEventListener('hashchange',route);
 $('#jdate').value=today();route();
-$('#offall').onclick=async()=>{const t=$('#offall'),m=$('#offmsg');if(t.disabled)return;t.disabled=true;
-  const files=['egwlib/index.json'];for(let b=0;b<66;b++){files.push(`w/${b}.json`,`egw/${b}.json`,`c/jfb/${b}.json`,`c/clarke/${b}.json`,`c/mhc/${b}.json`)}try{(await getJ('egwlib/index.json')).forEach(x=>files.push(`egwlib/${x[0]}.json`))}catch(e){}
-  let done=0,bad=0;for(const f of files){try{const r=await fetch(f);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){bad++}done++;m.textContent=`Saving… ${done} of ${files.length} files`}
-  m.textContent=bad?`Saved ${done-bad} of ${files.length} files. ${bad} failed: tap again on a better connection.`:'Everything is saved for offline use.';t.disabled=false};
+let offRun=null;
+async function offlineAll(msg){if(offRun)return offRun;offRun=(async()=>{const files=['egwlib/index.json'];for(let b=0;b<66;b++){files.push(`w/${b}.json`,`egw/${b}.json`,`c/jfb/${b}.json`,`c/clarke/${b}.json`,`c/mhc/${b}.json`)}try{(await getJ('egwlib/index.json')).forEach(x=>files.push(`egwlib/${x[0]}.json`))}catch(e){}
+  let done=0,bad=0;for(const f of files){try{const r=await fetch(f);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){bad++}done++;msg(`Saving for offline… ${done} of ${files.length} files`)}
+  if(!bad)try{localStorage.setItem('bs.offline','done')}catch(e){}
+  msg(bad?`Saved ${done-bad} of ${files.length} files. ${bad} failed: try again on a better connection.`:'Everything is saved. The whole app now works offline.');offRun=null;return!bad})();return offRun}
+$('#offall').onclick=async()=>{const t=$('#offall');t.disabled=true;await offlineAll(x=>$('#offmsg').textContent=x);t.disabled=false};
+{let st='';try{st=localStorage.getItem('bs.offline')||''}catch(e){}
+ const snooze=+(st.startsWith('later:')?st.slice(6):0);if(st!=='done'&&Date.now()>snooze&&'serviceWorker' in navigator)$('#offbar').hidden=false}
+$('#offbar-later').onclick=()=>{$('#offbar').hidden=true;try{localStorage.setItem('bs.offline','later:'+(Date.now()+3*864e5))}catch(e){}};
+$('#offbar-go').onclick=async()=>{$('#offbar-go').disabled=true;$('#offbar-later').hidden=true;const ok=await offlineAll(x=>$('#offbar-t').textContent=x);$('#offbar-go').disabled=false;if(ok){$('#offbar-go').hidden=true;setTimeout(()=>$('#offbar').hidden=true,4000)}else $('#offbar-go').textContent='Try again'};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('bible.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{B=d;fillSelects();renderAll()}).catch(()=>{$('#title').textContent='The Bible text could not load';$('#subt').textContent='Check your connection and reload the page.'});
 }
