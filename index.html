@@ -895,7 +895,7 @@ async function renderSum(){const now=new Date(),ti=ssInfo(now);if(sumOff===null)
     <div class="mlk" style="margin-top:12px">${ext(SSURL('en',i,1),'Full lesson')}${ext(SSURL('sw',i,1),'Somo kamili (Kiswahili)')}<a href="#ss">Possible answers</a></div></div>`;
   else h+=`<div class="card sumc"><span class="tag2">Lesson ${i.lesson}</span><p class="muted">No summary for this lesson yet. New quarters are added when the official lessons are published.</p><div class="mlk">${ext(SSURL('en',i,1),'Open the lesson')}</div></div>`;
   if(M)h+=`<div class="card sumc"><span class="tag2">Mission story · Sabbath ${fmtD(sab)}</span><h3>${esc(M.title)}</h3><p class="muted" style="margin-top:0">${esc(M.country)}</p>
-    <p>${esc(M.summary)}</p><p class="sumk"><b>The point:</b> ${esc(M.point)}</p>${M.offering?`<p>${esc(M.offering)}</p>`:''}
+    <p>${esc(M.summary)}</p><p class="sumk"><b>The point:</b> ${esc(M.point)}</p>${M.offering?`<p>${esc(M.offering)}</p>`:''}${M.note?`<p class="muted" style="font-size:13px">Note: ${esc(M.note)}</p>`:''}
     <div class="mlk">${ext(MQA+M.slug,'Read the full story')}</div></div>`;
   else{const m=MQ[`${sab.getFullYear()}-${pad(sab.getMonth()+1)}-${pad(sab.getDate())}`];h+=`<div class="card sumc"><span class="tag2">Mission story · Sabbath ${fmtD(sab)}</span>${m?`<h3>${esc(m[1])}</h3><p class="muted" style="margin-top:0">${esc(m[2])}</p>`:''}<p class="muted">No summary for this story yet.</p><div class="mlk">${ext(m?MQA+m[0]:MQP+'youth-and-adult-mission-quarterly',m?'Read the story':'Youth and Adult Mission Quarterly')}</div></div>`}
   $('#sum-body').innerHTML=h}

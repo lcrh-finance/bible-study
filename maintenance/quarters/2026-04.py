@@ -166,20 +166,24 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                            'him: a picture of how a prophet passes on God’s word.'],
                           ['Monday',
                            'The Authority of Jesus',
-                           'Wind, waves, disease and demons obeyed Jesus. His authority was His own, and the evidence '
-                           'was plain, yet many still turned away.'],
+                           'Jesus taught with an authority the scribes lacked, and storm and demons obeyed Him. The '
+                           'Father had given Him that authority, yet when the priests challenged it, He pointed them '
+                           'to John the Baptist’s ministry.'],
                           ['Tuesday',
                            'Biblical Authority',
-                           'God’s spoken word convicts: Nicodemus was confronted with the new birth, and the '
-                           'Philippian jailer was brought to faith in a single night.'],
+                           'God’s spoken word still divides hearers: Zedekiah’s officials wanted Jeremiah silenced, '
+                           'Nicodemus was confronted with the new birth, and the Philippian jailer believed in a '
+                           'single night.'],
                           ['Wednesday',
                            'Organizational Authority',
-                           'Prophetic counsel guided the early church in order and discipline, as Paul’s handling of a '
-                           'case of open sin at Corinth shows.'],
+                           'Prophetic guidance helped the early church organise: caring fairly for members, '
+                           'disciplining open sin at Corinth, answering questions about marriage, and appointing '
+                           'leaders.'],
                           ['Thursday',
                            'Canonical and Non-canonical Prophets',
-                           'Jesus called John the Baptist the greatest of prophets, though John wrote no book. '
-                           'Authority rests on God’s call, not on being in the Bible.']],
+                           'Nathan, Gad, Ahijah and Iddo spoke for God, though their writings are not in the Bible, '
+                           'and Jesus called John the Baptist, who wrote no book, the greatest of prophets. Authority '
+                           'rests on God’s call, not on being in the canon.']],
                  'takeaway': 'Listen to God’s messengers because God sent them, and test every message by the written '
                              'Word.',
                  'discuss': ['Why does God so often choose people who feel unqualified to speak for Him?',
@@ -191,14 +195,15 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                   'title': 'A School That Became a Refuge',
                   'country': 'Poland',
                   'summary': 'Zhanna and Victor Chuprun fled the war in Ukraine with their three children and found '
-                             'shelter on a church campus in Poland that houses the KOMPAS Adventist School. They could '
-                             'not afford the fees, so they worked on the campus while Zhanna kept praying. Help came '
-                             'step by step: ASI paid for their daughter’s year at the school, their eldest son later '
-                             'enrolled, and a teacher quietly covered the girl’s swimming lessons.',
+                             'refuge on a church campus in Poland that includes the young KOMPAS Adventist school. The '
+                             'fees were beyond them, so Zhanna cleaned buildings and Victor helped with maintenance, '
+                             'and Zhanna kept praying. Help came step by step: a request to ASI brought funding for '
+                             'their daughter Sofia’s year at the school, a teacher quietly paid for her swimming '
+                             'lessons, and their eldest son enrolled a few years later.',
                   'point': 'God often answers prayer through the generosity of His people, and an Adventist school can '
                            'become a refuge for a displaced family.',
-                  'offering': 'Expanding the KOMPAS Adventist school in Poland is one of this quarter’s Thirteenth '
-                              'Sabbath projects.'}},
+                  'offering': 'The story closes with an appeal for the Thirteenth Sabbath Offering, one of whose '
+                              'projects this quarter is expanding the KOMPAS school.'}},
  11: {'lesson': {'title': 'Prophetic Manifestation in Crucial Moments',
                  'memory': 'Amos 3:7',
                  'texts': ['2 Peter 2:5',
@@ -228,8 +233,9 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                            'back. Elijah asked them to stop wavering and choose.'],
                           ['Wednesday',
                            'Hope in Exile',
-                           'Sin separates us from God, yet He kept sending prophets for years. His patience is the '
-                           'message that runs through every age.'],
+                           'Israel and Judah rejected prophet after prophet and went into exile under Assyria and '
+                           'Babylon. Even there God sent Ezekiel and Daniel with hope, and renewed His promise of a '
+                           'Redeemer.'],
                           ['Thursday',
                            'A Prophet for the Time of Waiting',
                            'John was given the Revelation for a church waiting for Christ’s return, with a blessing on '
@@ -244,12 +250,12 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                   'slug': 'music-that-opens-doors',
                   'title': 'Music That Opens Doors',
                   'country': 'United Kingdom',
-                  'summary': 'In 2014 Fiona was asked to start a music outreach in East London. She hesitated, then '
-                             'agreed. The East London School of Classical Music opened in 2015 at an Adventist church '
-                             'in Hackney and grew from a handful of pupils into a programme for children, families, '
-                             'refugees and other vulnerable people. It kept going online through the pandemic, gained '
-                             'funding, donated instruments and a royal visit, and now teaches about 150 students while '
-                             'it looks for a bigger home.',
+                  'summary': 'In 2014 Fiona was asked to lead a new music outreach in East London. She hesitated, '
+                             'prayed, then agreed. The East London School of Classical Music opened in 2015 at Clapton '
+                             'Adventist Church in Hackney with a handful of teachers and pupils, and grew into a '
+                             'programme for children, families, refugees and other vulnerable people. It kept going '
+                             'online through the pandemic, gained grants, donated instruments and a royal visit, and '
+                             'now teaches about 150 students while it looks for a bigger home.',
                   'point': 'A talent offered to God, even reluctantly at first, can open doors into a whole community.',
                   'offering': ''}},
  12: {'lesson': {'title': 'End-time Prophetic Revelations',
@@ -272,20 +278,21 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                            'the great day of the Lord.'],
                           ['Monday',
                            'Pentecost',
-                           'Peter told the crowd that Pentecost was Joel’s prophecy coming true. Prophecy explained '
-                           'what they were seeing.'],
+                           'Peter explained Pentecost as Joel’s prophecy coming true, a first fulfilment, and his '
+                           'preaching called the crowd to repentance.'],
                           ['Tuesday',
                            'Gifts of the Spirit',
-                           'Christ gives gifts, prophecy among them, to equip the church, bring it to maturity and '
-                           'guard it against false teaching.'],
+                           'Prophecy appears in every New Testament list of spiritual gifts. Christ gives these gifts '
+                           'to build up the church, and Scripture gives tests for true prophets and warns against '
+                           'false ones.'],
                           ['Wednesday',
                            'The End-time Remnant',
                            'The remnant keeps God’s commandments and has the testimony of Jesus, which Revelation '
                            '19:10 calls the spirit of prophecy.'],
                           ['Thursday',
                            'Modern Manifestations',
-                           'The gift has appeared in recent history. Its purpose is the same as ever: to centre '
-                           'believers on Christ and stir them to share their faith.']],
+                           'Peter’s Pentecost message centred on Jesus, and thousands repented and were baptised. '
+                           'Prophetic messages in the end-time latter rain will bear the same marks.']],
                  'takeaway': 'Spiritual gifts serve God’s mission. Prophecy is given to lead us to Jesus and send us '
                              'out with His message.',
                  'discuss': ['Fulfilled prophecy shows God keeps His word. How should that shape our trust in what is '
@@ -297,14 +304,19 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                   'slug': 'more-than-music',
                   'title': 'More Than Music',
                   'country': 'United Kingdom',
-                  'summary': 'Kieron, a London musician raised partly in Grenada, began the violin as a child and was '
-                             'teaching by his early teens. Back in the UK, his first job was teaching music theory at '
-                             'the East London School of Classical Music, where he is now Assistant Music Director with '
-                             'about 75 students. He sees music as a way to build confidence, discipline and faith, and '
-                             'says his own quick temper as a boy taught him patience with his pupils.',
-                  'point': 'God uses our gifts, and even our struggles, to shape us into people who can serve others.',
-                  'offering': 'Part of this quarter’s Thirteenth Sabbath offering will fund small mental-health hubs '
-                              'for at-risk children in community schools in England.'}},
+                  'summary': 'Kieron was born in London, grew up in Grenada and returned to the UK in 2019. He began '
+                             'the violin at four and was teaching piano and violin by thirteen. Back in London he '
+                             'asked the East London School of Classical Music for work and started as its theory '
+                             'teacher; he is now Assistant Music Director, with about 75 students. He sees music '
+                             'building confidence, discipline and faith, and recalls how his mother taught him to '
+                             'temper his intensity with patience.',
+                  'point': 'God shapes us through our gifts and through the people who correct us, so that we can '
+                           'serve others.',
+                  'offering': 'Thirteenth Sabbath: the offering will help the church in the UK set up small Safe '
+                              'Space2Be mental-health hubs for at-risk children in community schools in England.',
+                  'note': 'Adventist Mission’s site dates this story 26 December, the same as “Dedicated to Serve”, '
+                          'and lists no story for 19 December. It is placed on 19 December here because it is the 12th '
+                          'of the quarter’s 13 stories.'}},
  13: {'lesson': {'title': 'Blessings From the Prophetic Word',
                  'memory': '2 Timothy 3:16-17',
                  'texts': ['1 Corinthians 2:2',
@@ -348,17 +360,18 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                   'slug': 'dedicated-to-serve',
                   'title': 'Dedicated to Serve',
                   'country': 'United Kingdom',
-                  'summary': 'Yeron, a business student in London, began the violin at the East London School of '
-                             'Classical Music about seven years ago and later added trumpet and music theory. The '
-                             'training built discipline, confidence and a deeper faith. He and his brother now lead '
-                             'music regularly at their home church in Tottenham, and he plays in London churches and '
-                             'orchestras, seeing his music as a way to serve God.',
+                  'summary': 'Yeron, now a business student at a London university, joined the East London School of '
+                             'Classical Music nearly seven years ago to learn the violin. He studies music theory '
+                             'alongside performance and took up the trumpet last year. The training built discipline, '
+                             'perseverance, confidence and faith. He and his brother, a pianist, regularly lead '
+                             'worship music at their home church in Tottenham, and he has performed in churches across '
+                             'London and in orchestra concerts.',
                   'point': 'Discipline learned in one area of life carries into all of it, and every gift can be '
                            'dedicated to God.',
-                  'offering': 'Thirteenth Sabbath: the main project is SafeSpace2Be, hubs in English community schools '
-                              'for children who feel worried, lonely or afraid. The offering also supports a church '
-                              'plant in Helsinki, Finland, the expansion of the KOMPAS Adventist school in Poland, and '
-                              'rebuilding a church in Zagreb, Croatia.'}}}
+                  'offering': 'Thirteenth Sabbath: the main project is a SafeSpace2Be for children in community '
+                              'schools in England who feel worried, lonely or afraid. The offering also supports the '
+                              'OIKOS church plant in Helsinki, Finland, the expansion of the KOMPAS school in Poland, '
+                              'and rebuilding the church in Zagreb, Croatia.'}}}
 
 # Mission stories: Sabbath date (YYYY-MM-DD) -> [slug on adventistmission.org youth-and-adult articles, title, country]
 MISSION = {'2026-10-03': ['finding-family-on-the-streets-of-helsinki', 'Finding Family on the Streets of Helsinki', 'Finland'],

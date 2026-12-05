@@ -40,6 +40,7 @@ Sabbath project mentioned.
 - `W[n]['lesson']`: title, memory (label), texts (labels like "1 Kings 18:38-39"; split non-contiguous verses),
   brief (3–5 sentences), days (5 × [day, official day title, one-sentence summary]), takeaway, discuss (3 questions).
 - `W[n]['mission']`: sabbath (date it is read = Sabbath after the study week), slug, title, country, summary, point, offering ("" if none).
+  Optional `note` (shown in small print) for anything uncertain, e.g. a date conflict on the source site.
   Lesson n is studied Sabbath–Friday and discussed on the following Sabbath; that Sabbath's story goes with lesson n.
 - `MISSION`: every Sabbath date of the quarter → [slug, title, country].
 - `L[n]`: title, memory, days {2..6: 2–3 dicts(q, refs, a)}; answers 60–150 words, Scripture-based, Adventist
