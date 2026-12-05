@@ -48,6 +48,9 @@ Sabbath project mentioned.
 Order of work: MISSION + W first (build, test, publish, push), then L (build, test, publish, push again).
 
 ## Release steps
+0. Verify before building: re-fetch each lesson page and each story page and check every summary sentence
+   (names, numbers, dates, which texts and people each day covers) against it. Fix anything unsupported; use `note`
+   for genuine conflicts on the source site. Do not rely on one WebFetch answer for a date; confirm it on the story page.
 1. `python3 -I maintenance/build_ss.py maintenance/quarters/YYYY-QQ.py .` (must not print UNRESOLVED).
 2. `python3 maintenance/check_app.py . <a date inside the new quarter>` and a date in the last week of the old quarter.
 3. In `sw.js`, bump `const V='bible-study-vN'` by one.
