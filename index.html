@@ -315,6 +315,12 @@ aside .card,.card{background:var(--panel);border:0;border-radius:14px}
 #ss-prev,#sum-prev{margin-right:auto}.bar:has(#ss-prev) .btn,.bar:has(#sum-prev) .btn{min-width:7.5em}
 @media(max-width:640px){.bar:has(#ss-prev),.bar:has(#sum-prev){flex-wrap:nowrap}.bar:has(#ss-prev) .btn,.bar:has(#sum-prev) .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:14.5px}}
 body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:none!important}
+.stabs{display:flex;width:100%;max-width:520px;margin:4px 0 14px}.stabs button{flex:1}
+.egg{border-top:1px solid var(--line);padding:14px 0 6px}
+.egh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:2px}.egh b{font-size:18px}.egh b{flex:1}.egh span{flex:none;color:var(--mute);font-size:14px;white-space:nowrap}
+.egg .res{border-top:0;padding:8px 0}.egg .res div{font-size:16px;line-height:1.55}
+.eall{margin:2px 0 6px;min-height:40px}
+#segw{max-width:100%}
 @media(prefers-reduced-motion:reduce){#tabs{transition:none}}
 </style>
 </head>
@@ -377,10 +383,13 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
     <input type="search" id="q" placeholder="Word or phrase, e.g. Sabbath, Sabato, living water" aria-label="Search" style="flex:1 1 260px">
     <select id="slang" aria-label="Search in"><option value="kjv">KJV</option><option value="sw">Kiswahili (Neno)</option></select>
     <select id="scope" aria-label="Scope"><option value="all">Whole Bible</option><option value="ot">Old Testament</option><option value="nt">New Testament</option><option value="book">Current book</option></select>
+    <select id="segw" aria-label="Ellen G. White writings"><option value="main">+ Ellen G. White, main books</option><option value="all">+ Ellen G. White, all 99 books</option><option value="none">Bible only</option></select>
     <button class="btn pri">Search</button>
   </form>
-  <p class="muted" id="scount">Search all 31,102 verses in the KJV or in Kiswahili. A reference such as “Daniel 8:14” or “Yohana 3:16” takes you straight there.</p>
+  <p class="muted" id="scount">Search all 31,102 verses in the KJV or in Kiswahili, together with Ellen G. White’s writings (in English). A reference such as “Daniel 8:14” or “Yohana 3:16” takes you straight there.</p>
+  <div class="seg stabs" id="stabs" hidden><button type="button" data-st="bible" aria-pressed="true">Bible</button><button type="button" data-st="egw" aria-pressed="false">Ellen G. White</button></div>
   <div id="sres"></div>
+  <div id="eres" hidden></div>
 </section>
 
 <section class="view" id="v-journal" hidden>
@@ -816,7 +825,7 @@ $('#st-jour').onclick=()=>{const{b,c,v}=st;closeStudy();startJournal({ref:`${B[b
 $('#st-copy').onclick=()=>{const{b,c,v}=st;navigator.clipboard.writeText(`${B[b][0]} ${c}:${v} (${vlabel()})\n${vtext(b,c,v)}`).then(()=>flashBtn($('#st-copy'),'Copied','Copy'),()=>flashBtn($('#st-copy'),'Copy blocked','Copy'))};
 
 /* ---------- search ---------- */
-async function search(){const q=$('#q').value.trim(),out=$('#sres');if(!B)return;
+async function search(){const q=$('#q').value.trim(),out=$('#sres');if(!B)return;ESQ++;
   const lang=$('#slang').value;if(lang==='sw'){try{await swLoad()}catch(e){$('#scount').textContent='The Kiswahili text could not load.';return}}const T=lang==='sw'?SW:B;
   const r=parseRef(q);if(r){go(r.b,r.c,r.v);return}
   if(q.length<2){$('#scount').textContent='Type at least two letters.';out.innerHTML='';return}
@@ -824,8 +833,40 @@ async function search(){const q=$('#q').value.trim(),out=$('#sres');if(!B)return
   const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');const hits=[];
   for(let b=lo;b<=hi;b++)T[b][1].forEach((ch,ci)=>ch.forEach((t,vi)=>{re.lastIndex=0;if(re.test(t))hits.push([b,ci+1,vi+1,t])}));
   $('#scount').textContent=`${hits.length.toLocaleString()} verse${hits.length===1?'':'s'} contain “${q}”${hits.length>300?' — showing the first 300':''}.`;
-  out.innerHTML=hits.slice(0,300).map(([b,c,v,t])=>`<div class="res" tabindex="0" role="button" data-r="${b},${c},${v}"><b>${esc(T[b][0])} ${c}:${v}</b><div>${t.split(new RegExp(`(${re.source})`,'gi')).map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join('')}</div></div>`).join('')||'<p class="empty">No verses found.</p>'}
+  out.innerHTML=hits.slice(0,300).map(([b,c,v,t])=>`<div class="res" tabindex="0" role="button" data-r="${b},${c},${v}"><b>${esc(T[b][0])} ${c}:${v}</b><div>${t.split(new RegExp(`(${re.source})`,'gi')).map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join('')}</div></div>`).join('')||'<p class="empty">No verses found.</p>';egwSearch(q,hits.length)}
 $('#sform').onsubmit=e=>{e.preventDefault();search()};
+
+/* ---------- Ellen G. White results in Search ---------- */
+let ESQ=0,ETAB='bible';
+const reEsc=q=>q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function sTab(t){ETAB=t;document.querySelectorAll('#stabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===t));$('#sres').hidden=t!=='bible';$('#scount').hidden=t!=='bible';$('#eres').hidden=t!=='egw'}
+$('#stabs').onclick=e=>{const b=e.target.closest('[data-st]');if(b)sTab(b.dataset.st)};
+async function egwSearch(q,nb){const tok=++ESQ,mode=$('#segw').value,E=$('#eres');
+  $('#stabs button[data-st=bible]').textContent=`Bible (${nb.toLocaleString()})`;
+  if(mode==='none'||q.length<3){$('#stabs').hidden=true;sTab('bible');E.innerHTML='';if(mode!=='none'&&q.length<3)$('#scount').textContent+=' Type at least three letters to include Ellen G. White.';return}
+  $('#stabs').hidden=false;sTab(ETAB);
+  let L;try{L=LIB=LIB||await getJ('egwlib/index.json')}catch(e){E.innerHTML='<p class="muted">The Ellen G. White library couldn’t load. Check your connection.</p>';return}
+  const books=mode==='all'?L:L.filter(x=>x[3]==='clean'),re=new RegExp(reEsc(q),'i'),groups=[];let total=0,failed=0;
+  const link=`<p class="muted">Not finding it? <a href="${esc(EGWW(q))}" target="_blank" rel="noopener">Search every Ellen G. White book on EGW Writings</a> (needs internet).</p>`;
+  const draw=(k,done)=>{if(tok!==ESQ)return;$('#stabs button[data-st=egw]').textContent=`Ellen G. White (${total.toLocaleString()}${done?'':'…'})`;
+    const head=done?`<p class="muted">${total.toLocaleString()} ${total===1?'passage':'passages'} in ${groups.length} of ${books.length} books contain “${esc(q)}”.${failed?` ${failed} book${failed===1?'':'s'} couldn’t load.`:''}${mode==='main'?' Choose “all 99 books” to search the rest of the library.':''}</p>`:`<p class="muted">Searching Ellen G. White… ${k} of ${books.length} books</p>`;
+    E.innerHTML=head+groups.map(g=>`<div class="egg"><div class="egh"><b>${esc(g.t)}</b><span>${g.n.toLocaleString()} ${g.cl?(g.n===1?'paragraph':'paragraphs'):(g.n===1?'page':'pages')}</span></div>`+
+      g.sn.map(([r,t])=>`<div class="res" tabindex="0" role="button" data-eb="${esc(g.code)}" data-ep="${esc(r)}"><b>${g.cl?esc(g.code)+' '+esc(r):esc(g.code)+', page '+esc(r)}</b><div>${t}</div></div>`).join('')+
+      (g.n>g.sn.length?`<button class="btn ghost eall" type="button" data-eall="${esc(g.code)}">Show all ${g.n.toLocaleString()} in this book</button>`:'')+'</div>').join('')+
+      (done&&!groups.length?'<p class="empty">No passages found.</p>':'')+(done?link:'')};
+  draw(0,false);
+  for(let k=0;k<books.length;k++){if(tok!==ESQ)return;const[code,t,,ql]=books[k],cl=ql==='clean';let bk;
+    try{bk=cl?await getJ(`egwlib/${code}.json`):await fetch(`egwlib/${code}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){failed++;continue}
+    if(tok!==ESQ)return;let n=0;const sn=[];
+    for(const x of bk.p){const m=x[1].search(re);if(m<0)continue;n++;if(sn.length<4){let a=Math.max(0,m-80),z=Math.min(x[1].length,m+q.length+110);if(a){const sp=x[1].indexOf(' ',a);if(sp>=0&&sp<m)a=sp+1}if(z<x[1].length){const sp=x[1].lastIndexOf(' ',z);if(sp>m+q.length)z=sp}const txt=x[1].slice(a,z).replace(/\s+/g,' ').replace(/\*\*/g,'');
+      sn.push([x[0],(a?'… ':'')+esc(txt).replace(new RegExp('('+reEsc(esc(q))+')','i'),'<mark>$1</mark>')+(z<x[1].length?' …':'')])}}
+    if(n){groups.push({code,t,cl,n,sn});total+=n}
+    if(k%3===2||k===books.length-1)draw(k+1,false)}
+  draw(books.length,true);if(!nb&&total&&ETAB==='bible')sTab('egw')}
+$('#eres').onclick=e=>{const a=e.target.closest('[data-eall]');if(a){const q=$('#q').value.trim();openLibBook(a.dataset.eall).then(()=>{$('#lib-q').value=q;$('#lib-sform').requestSubmit()});return}
+  const x=e.target.closest('[data-eb]');if(x)openLibBook(x.dataset.eb,x.dataset.ep,$('#q').value.trim())};
+$('#eres').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('[data-eb]'))e.target.click()};
+$('#segw').onchange=()=>{if($('#q').value.trim())search()};
 $('#sres').onclick=e=>{const x=e.target.closest('[data-r]');if(x){const[b,c,v]=x.dataset.r.split(',').map(Number);go(b,c,v)}};
 $('#sres').onkeydown=e=>{if(e.key==='Enter')e.target.click()};
 
@@ -942,13 +983,13 @@ async function renderLib(){if(!$('#lib-book').hidden)return;
     return vis.length?`<div class="lgrp"><h3>${g}</h3>${vis.map(x=>`<button class="lbk" data-open="${esc(x[0])}"><b>${esc(x[1])}</b><span>${esc(x[2])}${x[3]==='clean'?' · standard refs':' · scan'}</span></button>`).join('')}</div>`:''}).join('')||'<p class="empty">No book matches.</p>'}
 $('#lib-filter').oninput=renderLib;
 document.querySelector('#v-egw').addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-lp]');if(!t)return;if(t.dataset.open)openLibBook(t.dataset.open);if(t.dataset.lp!==undefined){libShow(+t.dataset.lp,lq)}});
-async function openLibBook(code,ref){if(location.hash!=='#egw')location.hash='egw';$('#lib-list').hidden=true;$('#lib-book').hidden=false;$('#lib-text').innerHTML='<p class="muted">Opening the book…</p>';$('#lib-res').innerHTML='';
+async function openLibBook(code,ref,hq){if(location.hash!=='#egw')location.hash='egw';$('#lib-list').hidden=true;$('#lib-book').hidden=false;$('#lib-text').innerHTML='<p class="muted">Opening the book…</p>';$('#lib-res').innerHTML='';
   try{LB=await getJ(`egwlib/${code}.json`);LB.code=code}catch(e){$('#lib-text').innerHTML='<p class="muted">This book couldn’t load. Check your connection.</p>';return}
   $('#lib-title').textContent=LB.t;$('#lib-meta').textContent=`${code} · ${LB.y} · ${LB.q==='clean'?'proofread text, standard references':'scanned edition (OCR)'}`;
   const cl=LB.q==='clean';$('#lib-ch').hidden=!cl;$('#lib-go').placeholder=cl?'Page, e.g. 493':'Page';
   if(cl)$('#lib-ch').innerHTML=LB.ch.map((c,i)=>`<option value="${i}">${i+1}. ${esc(c[0])}</option>`).join('');
   let i=libKey()[code]||0;if(ref){const k=LB.p.findIndex(x=>x[0]===ref||(!cl&&x[0]===String(ref).split('.')[0]));if(k>=0)i=k}
-  lq='';libShow(i,'',ref)}
+  lq=hq||'';libShow(i,lq,ref)}
 function chOf(i){let c=0;LB.ch.forEach((x,k)=>{if(x[1]<=i)c=k});return c}
 function libShow(i,q,mark){const cl=LB.q==='clean';i=Math.max(0,Math.min(i,LB.p.length-1));let a,z;
   if(cl){const c=chOf(i);a=LB.ch[c][1];z=c+1<LB.ch.length?LB.ch[c+1][1]:LB.p.length;$('#lib-ch').value=c}else{a=Math.floor(i/LCH)*LCH;z=Math.min(LB.p.length,a+LCH)}
