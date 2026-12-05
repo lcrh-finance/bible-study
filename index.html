@@ -321,6 +321,28 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
 .egg .res{border-top:0;padding:8px 0}.egg .res div{font-size:16px;line-height:1.55}
 .eall{margin:2px 0 6px;min-height:40px}
 #segw{max-width:100%}
+.nlay{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){.nlay{grid-template-columns:minmax(260px,340px) minmax(0,1fr)}.view#v-notes{max-width:1120px}}
+@media(max-width:899px){#v-notes.editing .nside{display:none}#v-notes .nempty{display:none}}
+@media(min-width:900px){#nback{display:none}}
+.nkinds{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.nkinds button{min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:18px;background:var(--bg);font-size:13.5px;font-weight:600}
+.nkinds button span{color:var(--mute);font-weight:400;margin-left:2px}
+.nkinds button[aria-pressed=true]{background:var(--cover);border-color:var(--cover);color:var(--cover-ink)}.nkinds button[aria-pressed=true] span{color:inherit;opacity:.8}
+.nitem{display:flex;flex-direction:column;gap:3px;width:100%;text-align:start;padding:12px 10px;border:0;border-top:1px solid var(--line);background:none;border-radius:0}
+.nitem:hover{background:var(--panel)}.nitem.on{background:var(--panel);box-shadow:inset 3px 0 0 var(--gilt-d)}
+.nitem b{font-size:16px}.nmeta{font-size:13px;color:var(--mute)}
+.nsn{font-size:14px;color:var(--ink);opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nedbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}.nsp{flex:1}
+.nedbar .btn{min-height:40px;padding:0 12px}
+.ntitle{width:100%;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:6px 0!important;font:700 28px/1.2 Arial,Helvetica,sans-serif!important;background:none!important}
+.ntitle:focus-visible{outline:none;border-bottom-color:var(--gilt-d)!important}
+.ned label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}.ned label .muted{font-weight:400;font-size:13px}
+.ned .fields{margin-top:6px}.ned .fields input,.ned .fields select{width:100%}
+#nchips .rfs{margin-top:8px}
+#ntpl{margin-top:12px}
+#nbody{margin-top:12px;min-height:46vh;font-size:17px;line-height:1.65;padding:12px 14px}
+.nempty{display:grid;place-items:center;min-height:260px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center;padding:20px}
 @media(prefers-reduced-motion:reduce){#tabs{transition:none}}
 </style>
 </head>
@@ -332,7 +354,7 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
     <p class="ng">Bible</p><a href="#read">Read</a><a href="#search">Search</a><a href="#plan">Reading plan</a>
     <p class="ng">Sabbath School</p><a href="#ss">This week’s lesson</a><a href="#sum">Summaries</a><a href="#kids">Children</a>
     <p class="ng">Study</p><a href="#fb">Fundamental Beliefs</a><a href="#egw">EGW Library</a>
-    <p class="ng">My notes</p><a href="#journal">Journal</a><a href="#memory">Memory verses</a>
+    <p class="ng">My notes</p><a href="#notes">Notes</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a>
     <p class="nfoot">King James Version and Kiswahili Neno</p>
   </nav>
 </header>
@@ -390,6 +412,26 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
   <div class="seg stabs" id="stabs" hidden><button type="button" data-st="bible" aria-pressed="true">Bible</button><button type="button" data-st="egw" aria-pressed="false">Ellen G. White</button></div>
   <div id="sres"></div>
   <div id="eres" hidden></div>
+</section>
+
+<section class="view" id="v-notes" hidden>
+  <div class="nlay">
+    <div class="nside">
+      <div class="bar"><button class="btn pri" id="nnew" type="button">New note</button><input type="search" id="nfilter" placeholder="Search your notes" aria-label="Search your notes" style="flex:1 1 160px"></div>
+      <div class="nkinds" id="nkinds"></div>
+      <div id="nlist"></div>
+    </div>
+    <div class="ned" id="ned" hidden>
+      <div class="nedbar"><button class="btn ghost" id="nback" type="button">← All notes</button><span class="muted" id="nstat" aria-live="polite"></span><span class="nsp"></span><button class="btn ghost" id="nshare" type="button" hidden>Share</button><button class="btn ghost" id="ncopy" type="button">Copy</button><button class="btn ghost" id="ndel" type="button">Delete</button></div>
+      <input type="text" id="ntitle" class="ntitle" placeholder="Title" aria-label="Title" autocomplete="off">
+      <div class="fields"><div><label for="nkind">Type</label><select id="nkind"></select></div><div><label for="ndate">Date</label><input type="date" id="ndate"></div></div>
+      <label for="nrefs">Bible references <span class="muted">separate with ; or ,</span></label><input type="text" id="nrefs" placeholder="e.g. John 3:16; Romans 8:28-39" autocomplete="off" style="width:100%">
+      <div id="nchips"></div>
+      <button class="btn ghost" id="ntpl" type="button" hidden></button>
+      <textarea id="nbody" placeholder="Write your note…" aria-label="Note"></textarea>
+    </div>
+    <div class="nempty" id="nempty"><p>Choose a note to read or edit it, or start a new one.</p></div>
+  </div>
 </section>
 
 <section class="view" id="v-journal" hidden>
@@ -543,8 +585,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 let B=null;const TOTAL=1189;
-const KEYS=['hl','notes','progress','memory','journal','prefs'];
-const S={hl:{},notes:{},progress:{},memory:[],journal:[],prefs:{b:42,c:3,lines:false,start:null}};
+const KEYS=['hl','notes','progress','memory','journal','pad','prefs'];
+const S={hl:{},notes:{},progress:{},memory:[],journal:[],pad:[],prefs:{b:42,c:3,lines:false,start:null}};
 const T={};
 for(const k of KEYS){try{const v=localStorage.getItem('bs.'+k);if(v)S[k]=k==='prefs'?{...S.prefs,...JSON.parse(v)}:JSON.parse(v);T[k]=+localStorage.getItem('bs.t.'+k)||0}catch(e){T[k]=0}}
 
@@ -885,6 +927,47 @@ $('#jlist').onclick=async e=>{const t=e.target;const x=S.journal.find(j=>j.id===
   if(t.dataset.jc){try{await navigator.clipboard.writeText(`${x.title||x.ref}\n${x.date} · ${x.ref}\n\nScripture: ${x.s}\n\nObservation: ${x.o}\n\nApplication: ${x.a}\n\nPrayer: ${x.p}`);t.textContent='Copied'}catch(err){t.textContent='Copy blocked'}}
   if(t.dataset.jd){if(t.dataset.arm){S.journal=S.journal.filter(j=>j.id!==x.id);save('journal');renderJournal()}else{t.dataset.arm=1;t.textContent='Tap again to delete'}}};
 
+/* ---------- notes ---------- */
+const NK={general:'General',sermon:'Sermon',ss:'Sabbath School class',study:'Bible study',prayer:'Prayer list',meeting:'Meeting'};
+const NT={sermon:['a sermon outline','Text:\n\nIntroduction:\n\n1. \n\n2. \n\n3. \n\nIllustration:\n\nAppeal:\n'],ss:['a class outline','Lesson:\n\nMemory text:\n\nMain points:\n\nQuestions for the class:\n\nApplication:\n'],study:['a study outline','Passage:\n\nWhat it says:\n\nWhat it means:\n\nHow it applies to me:\n'],prayer:['a prayer list','Praise:\n\nRequests:\n\nAnswered:\n'],meeting:['meeting headings','Present:\n\nAgenda:\n\nDecisions:\n\nAction points:\n']};
+let NF='all',NID=null,nTm=null,nLt=null;
+$('#nkind').innerHTML=Object.entries(NK).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const nFirst=t=>(t||'').split('\n').map(x=>x.trim()).find(Boolean)||'';
+const nDate=d=>d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+function nRefs(txt){const out=[];for(const part of (txt||'').split(/[;,\n]+/)){const t=part.trim();if(!t)continue;const m=t.match(/^(.*?\d+\s*[:.]\s*\d+)\s*[-–]\s*(\d+)$/),r=parseRef(m?m[1]:t);if(!r)continue;
+  const len=B[r.b][1][r.c-1].length,v1=r.v||1,v2=r.v?Math.min(m?+m[2]:r.v,len):len;out.push([t,r.b,r.c,v1,Math.max(v1,v2)])}return out}
+function renderNotes(){if(!B)return;const f=$('#nfilter').value.trim().toLowerCase(),vn=Object.keys(S.notes).length;
+  const kinds=[['all','All',S.pad.length],...Object.entries(NK).map(([k,v])=>[k,v,S.pad.filter(n=>n.kind===k).length]).filter(x=>x[2]||x[0]===NF),['verse','Verse notes',vn]];
+  $('#nkinds').innerHTML=kinds.map(([k,l,n])=>`<button type="button" data-nk="${k}" aria-pressed="${NF===k}">${esc(l)} <span>${n}</span></button>`).join('');
+  if(NF==='verse'){const L=Object.entries(S.notes).map(([id,t])=>{const[b,c,v]=id.split(':').map(Number);return{b,c,v,t}}).filter(x=>B[x.b]).sort((a,z)=>a.b-z.b||a.c-z.c||a.v-z.v).filter(x=>!f||`${B[x.b][0]} ${x.c}:${x.v} ${x.t}`.toLowerCase().includes(f));
+    $('#nlist').innerHTML=L.length?L.map(x=>`<button type="button" class="nitem" data-vn="${x.b},${x.c},${x.v}"><b>${esc(B[x.b][0])} ${x.c}:${x.v}</b><span class="nsn">${esc(x.t)}</span></button>`).join(''):`<p class="empty">${vn?'No verse notes match.':'No verse notes yet. In Read, select a verse and choose Note.'}</p>`;return}
+  const L=S.pad.filter(n=>(NF==='all'||n.kind===NF)&&(!f||[n.title,n.body,n.refs].join(' ').toLowerCase().includes(f))).sort((a,z)=>(z.upd||0)-(a.upd||0));
+  $('#nlist').innerHTML=L.length?L.map(n=>{const t=n.title||nFirst(n.body)||'Untitled note',sn=(n.body||'').replace(/\s+/g,' ').trim();
+    return `<button type="button" class="nitem${n.id===NID?' on':''}" data-nid="${esc(n.id)}"><b>${esc(t)}</b><span class="nmeta">${esc(NK[n.kind]||'General')}${n.date?', '+esc(nDate(n.date)):''}${n.refs?' · '+esc(n.refs):''}</span>${sn&&sn!==t?`<span class="nsn">${esc(sn.slice(0,180))}</span>`:''}</button>`}).join('')
+    :`<p class="empty">${S.pad.length?'No notes match.':'No notes yet. Tap “New note” for sermon notes, Sabbath School class notes, prayer lists or meeting notes.'}</p>`}
+function nShow(on){$('#ned').hidden=!on;$('#nempty').hidden=on;$('#v-notes').classList.toggle('editing',on)}
+function nTpl(){const n=NID&&S.pad.find(x=>x.id===NID),t=n&&NT[n.kind];$('#ntpl').hidden=!t||!!(n.body||'').trim();if(t)$('#ntpl').textContent=`Start from ${t[0]}`}
+function nChips(){const n=S.pad.find(x=>x.id===NID);$('#nchips').innerHTML=n?rfChips(nRefs(n.refs)):''}
+function openNoteEd(id){const n=S.pad.find(x=>x.id===id);if(!n)return;NID=id;$('#ntitle').value=n.title||'';$('#nkind').value=n.kind||'general';$('#ndate').value=n.date||'';$('#nrefs').value=n.refs||'';$('#nbody').value=n.body||'';
+  $('#nstat').textContent=n.upd?`Saved ${new Date(n.upd).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:'';$('#ndel').textContent='Delete';delete $('#ndel').dataset.arm;
+  nShow(true);nChips();nTpl();renderNotes();if(matchMedia('(max-width:899px)').matches)scrollTo(0,0)}
+function closeNoteEd(){const n=S.pad.find(x=>x.id===NID);if(n&&!(n.title||n.body||n.refs).trim()){S.pad=S.pad.filter(x=>x!==n);save('pad')}NID=null;nShow(false);renderNotes()}
+function nInput(){const n=S.pad.find(x=>x.id===NID);if(!n)return;n.title=$('#ntitle').value;n.kind=$('#nkind').value;n.date=$('#ndate').value;n.refs=$('#nrefs').value;n.body=$('#nbody').value;n.upd=Date.now();
+  $('#nstat').textContent='Saving…';clearTimeout(nTm);nTm=setTimeout(()=>{save('pad');$('#nstat').textContent='Saved'},500);clearTimeout(nLt);nLt=setTimeout(()=>{renderNotes();nChips()},400);nTpl()}
+['ntitle','nrefs','nbody','ndate'].forEach(id=>$('#'+id).addEventListener('input',nInput));$('#nkind').addEventListener('change',nInput);
+$('#nnew').onclick=()=>{if(NID)closeNoteEd();const n={id:Date.now().toString(36),title:'',kind:NK[NF]?NF:'general',date:today(),refs:'',body:'',upd:Date.now()};S.pad.unshift(n);save('pad');openNoteEd(n.id);$('#ntitle').focus()};
+$('#nback').onclick=closeNoteEd;
+$('#nfilter').oninput=renderNotes;
+$('#nkinds').onclick=e=>{const b=e.target.closest('[data-nk]');if(!b)return;NF=b.dataset.nk;renderNotes()};
+$('#nlist').onclick=e=>{const a=e.target.closest('[data-nid]');if(a){if(NID&&NID!==a.dataset.nid){const id=a.dataset.nid;closeNoteEd();openNoteEd(id)}else openNoteEd(a.dataset.nid);return}
+  const v=e.target.closest('[data-vn]');if(v){const[b,c,vv]=v.dataset.vn.split(',').map(Number);go(b,c,vv)}};
+$('#ntpl').onclick=()=>{const n=S.pad.find(x=>x.id===NID);if(!n||!NT[n.kind])return;$('#nbody').value=NT[n.kind][1];nInput();$('#nbody').focus()};
+const nText=n=>[n.title||'Untitled note',[NK[n.kind],nDate(n.date),n.refs].filter(Boolean).join(' | '),'',n.body||''].join('\n').trim();
+$('#ncopy').onclick=async()=>{const n=S.pad.find(x=>x.id===NID);if(!n)return;try{await navigator.clipboard.writeText(nText(n));$('#ncopy').textContent='Copied'}catch(e){$('#ncopy').textContent='Copy blocked'}setTimeout(()=>$('#ncopy').textContent='Copy',2000)};
+if(navigator.share){$('#nshare').hidden=false;$('#nshare').onclick=()=>{const n=S.pad.find(x=>x.id===NID);if(n)navigator.share({title:n.title||'Note',text:nText(n)}).catch(()=>{})}}
+$('#ndel').onclick=()=>{const b=$('#ndel');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to delete';setTimeout(()=>{delete b.dataset.arm;b.textContent='Delete'},4000);return}
+  S.pad=S.pad.filter(x=>x.id!==NID);save('pad');NID=null;nShow(false);renderNotes()};
+
 /* ---------- memory verses ---------- */
 const GAP=[0,1,2,4,7,14,30,60];let card=null,shown=0;
 function hint(t){return t.replace(/([A-Za-z])[A-Za-z']*/g,'$1')}
@@ -1081,11 +1164,11 @@ $('#fb-back').onclick=()=>{$('#fb-one').hidden=true;$('#fb-list').hidden=false;r
 $('#fb-prev').onclick=()=>openFB(fbCur-1);$('#fb-next').onclick=()=>openFB(fbCur+1);
 
 /* ---------- routing ---------- */
-const VIEWS=['read','search','journal','memory','plan','ss','sum','kids','fb','egw'];
+const VIEWS=['notes','read','search','journal','memory','plan','ss','sum','kids','fb','egw'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'read';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   $('#vtitle').textContent=VT[v]||'Bible Study';closeMore();$('#bmore').classList.toggle('on',!['read','ss','sum','search'].includes(v));document.querySelectorAll('#tabs a,#bnav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='kids')renderKids();if(v==='sum')renderSum();if(v==='egw')renderLib()}
-const VT={read:'Read',search:'Search',plan:'Reading plan',ss:'Sabbath School',sum:'Summaries',kids:'Children',fb:'Fundamental Beliefs',egw:'EGW Library',journal:'Journal',memory:'Memory verses'};
+  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='notes')renderNotes();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='kids')renderKids();if(v==='sum')renderSum();if(v==='egw')renderLib()}
+const VT={notes:'Notes',read:'Read',search:'Search',plan:'Reading plan',ss:'Sabbath School',sum:'Summaries',kids:'Children',fb:'Fundamental Beliefs',egw:'EGW Library',journal:'Journal',memory:'Memory verses'};
 function openMore(){document.body.classList.add('more');$('#scrim').hidden=false;$('#bmore').setAttribute('aria-expanded','true')}
 function closeMore(){document.body.classList.remove('more');$('#scrim').hidden=true;$('#bmore').setAttribute('aria-expanded','false')}
 $('#bmore').onclick=()=>document.body.classList.contains('more')?closeMore():openMore();$('#scrim').onclick=closeMore;
