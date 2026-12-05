@@ -205,6 +205,7 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 .kl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}.kl .card{margin:0}.kl h3{margin:0 0 2px;font-size:19px}.kl .age{color:var(--mute);font-size:14px;margin:0 0 10px}.kl .lk{display:flex;flex-direction:column;gap:6px}.kl .lk a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;min-height:44px}.kl .lk a:hover{background:var(--bg)}.kl .soon{color:var(--mute);font-size:14px}.kwk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
 .mlk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.mlk a{padding:9px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;background:var(--bg)}
 .sumc h3{margin:0 0 4px;font-size:20px}.sumc .tag2{display:inline-block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--gilt);font-weight:700;margin-bottom:4px}.sumc p{margin:8px 0}.sumd{margin:10px 0 0;padding:0;list-style:none}.sumd li{border-top:1px solid var(--line);padding:9px 0}.sumd b{display:block}.sumd span{color:var(--mute);font-size:13px}.sumk{background:var(--bg);border-left:4px solid var(--gilt);padding:8px 12px;border-radius:6px}.sumq{margin:6px 0 0 1.2em;padding:0}
+.mqi{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}.mqi summary{cursor:pointer;font-weight:700;min-height:28px}.mqi ul{margin:6px 0 4px 1.1em;padding:0}
 .credit{font-size:12px;color:var(--mute);margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr)}.wrow .og,.wrow .num{text-align:start}.st-top h3{font-size:24px}}
 @media(max-width:600px){.page h2{font-size:32px}#text{font-size:19px}details.bk summary{grid-template-columns:7em minmax(0,1fr) 4em}}
@@ -865,13 +866,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-open-ref]'
 let FBD=null,fbCur=0;
 const FBG=['God','Humanity','Salvation','Church','Daily Living','Restoration'];
 let SUM=null,sumOff=null;
+function storyFor(k){if(!SUM||!SUM.quarters)return null;for(const q of Object.values(SUM.quarters))if(q.stories&&q.stories[k])return{st:q.stories[k],info:q.missionInfo};return null}
 async function renderSum(){const now=new Date(),ti=ssInfo(now);if(sumOff===null)sumOff=ti.day===1?-1:0;
   const ref=new Date(dmid(now).getTime()+sumOff*7*864e5),i=ssInfo(ref),wk=new Date(i.start.getTime()+(i.lesson-1)*7*864e5),sab=new Date(wk.getTime()+7*864e5),todaySab=ti.day===1&&sumOff===-1;
   $('#sum-q').textContent=`${['1st','2nd','3rd','4th'][i.q-1]} quarter ${i.y}`;
   $('#sum-title').textContent=`Lesson ${i.lesson} and mission story`;
   $('#sum-sub').textContent=`Studied ${fmtD(wk)} – ${fmtD(new Date(wk.getTime()+6*864e5))} · discussed Sabbath ${fmtD(sab)}${todaySab?' (today)':''}`;
   try{SUM=SUM||await getJ('ss/summaries.json')}catch(e){$('#sum-body').innerHTML='<p class="muted">The summaries couldn’t load. Check your connection.</p>';return}
-  const SQ=qOf(SUM,i),W=SQ?SQ.weeks[String(i.lesson)]:null,L=W&&W.lesson,M=W&&W.mission,ext=(h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
+  const SQ=qOf(SUM,i),W=SQ?SQ.weeks[String(i.lesson)]:null,L=W&&W.lesson,SK=`${sab.getFullYear()}-${pad(sab.getMonth()+1)}-${pad(sab.getDate())}`,SF=storyFor(SK),M=(SF&&SF.st)||(W&&W.mission),MI=SF&&SF.info,ext=(h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
   let h=todaySab?`<div class="kwk" style="margin-bottom:14px"><b>In Sabbath School today:</b> Lesson ${i.lesson}${M?` and the mission story “${esc(M.title)}”`:''}. Tap “Next week” for the lesson you start studying today.</div>`:'';
   if(L)h+=`<div class="card sumc"><span class="tag2">Lesson ${i.lesson}</span><h3>${esc(L.title)}</h3>
     <p>Memory text: <button class="rf" data-rf="${L.memory.slice(1).join('.')}">${esc(L.memory[0])}</button></p>
@@ -882,8 +884,12 @@ async function renderSum(){const now=new Date(),ti=ssInfo(now);if(sumOff===null)
     <p style="margin-bottom:0"><b>For discussion</b></p><ol class="sumq">${L.discuss.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
     <div class="mlk" style="margin-top:12px">${ext(SSURL('en',i,1),'Full lesson')}${ext(SSURL('sw',i,1),'Somo kamili (Kiswahili)')}<a href="#ss">Possible answers</a></div></div>`;
   else h+=`<div class="card sumc"><span class="tag2">Lesson ${i.lesson}</span><p class="muted">No summary for this lesson yet. New quarters are added when the official lessons are published.</p><div class="mlk">${ext(SSURL('en',i,1),'Open the lesson')}</div></div>`;
-  if(M)h+=`<div class="card sumc"><span class="tag2">Mission story · Sabbath ${fmtD(sab)}</span><h3>${esc(M.title)}</h3><p class="muted" style="margin-top:0">${esc(M.country)}</p>
-    <p>${esc(M.summary)}</p><p class="sumk"><b>The point:</b> ${esc(M.point)}</p>${M.offering?`<p>${esc(M.offering)}</p>`:''}${M.note?`<p class="muted" style="font-size:13px">Note: ${esc(M.note)}</p>`:''}
+  if(M)h+=`<div class="card sumc"><span class="tag2">Mission story · Sabbath ${fmtD(sab)}</span><h3>${esc(M.title)}</h3><p class="muted" style="margin-top:0">${esc(M.place||M.country)}</p>
+    <p>${esc(M.summary)}</p><p class="sumk"><b>The point:</b> ${esc(M.point)}</p>
+    ${M.verse?`<p>A verse to go with it: <button class="rf" data-rf="${M.verse.slice(1).join('.')}">${esc(M.verse[0])}</button></p>`:''}
+    ${M.reflect&&M.reflect.length?`<p style="margin-bottom:0"><b>To think about</b></p><ol class="sumq">${M.reflect.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`:''}
+    ${M.offering?`<p><b>Offering:</b> ${esc(M.offering.replace(/^Thirteenth Sabbath: /,''))}</p>`:''}${M.facts?`<p class="muted" style="font-size:13px">${esc(M.facts)}</p>`:''}${M.note?`<p class="muted" style="font-size:13px">Note: ${esc(M.note)}</p>`:''}
+    ${MI?`<details class="mqi"><summary>This quarter’s mission: ${esc(MI.division)}</summary><p>Stories come from ${esc(MI.countries)}. The Thirteenth Sabbath Offering on the last Sabbath of the quarter supports:</p><ul>${MI.projects.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
     <div class="mlk">${ext(MQA+M.slug,'Read the full story')}</div></div>`;
   else{const m=MQ[`${sab.getFullYear()}-${pad(sab.getMonth()+1)}-${pad(sab.getDate())}`];h+=`<div class="card sumc"><span class="tag2">Mission story · Sabbath ${fmtD(sab)}</span>${m?`<h3>${esc(m[1])}</h3><p class="muted" style="margin-top:0">${esc(m[2])}</p>`:''}<p class="muted">No summary for this story yet.</p><div class="mlk">${ext(m?MQA+m[0]:MQP+'youth-and-adult-mission-quarterly',m?'Read the story':'Youth and Adult Mission Quarterly')}</div></div>`}
   $('#sum-body').innerHTML=h}

@@ -76,13 +76,19 @@ for out in outs:
         A['quarters'][Qm.Q] = {'title': Qm.TITLE, 'lessons': lessons}
         json.dump(prune(A), open(pa, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
-    if getattr(Qm, 'W', None):
+    if getattr(Qm, 'W', None) or getattr(Qm, 'STORIES', None):
         S = load(ps, {'quarters': {}})
         weeks = {}
-        for n, w in Qm.W.items():
+        for n, w in (getattr(Qm, 'W', {}) or {}).items():
             L = dict(w['lesson']); L['memory'] = ref(L['memory']); L['texts'] = [x for x in map(ref, L['texts']) if x]
-            weeks[str(n)] = {'lesson': L, 'mission': w.get('mission')}
-        S['quarters'][Qm.Q] = {'title': Qm.TITLE, 'weeks': weeks}
+            weeks[str(n)] = {'lesson': L}
+        stories = {}
+        for k, st in (getattr(Qm, 'STORIES', {}) or {}).items():
+            st = dict(st)
+            if st.get('verse'):
+                st['verse'] = ref(st['verse'])
+            stories[k] = st
+        S['quarters'][Qm.Q] = {'title': Qm.TITLE, 'weeks': weeks, 'stories': stories, 'missionInfo': getattr(Qm, 'MINFO', None)}
         json.dump(prune(S), open(ps, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
     M = load(pm, {}) if os.path.exists(pm) else {}

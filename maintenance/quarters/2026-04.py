@@ -146,7 +146,7 @@ L[13] = dict(title="Blessings From the Prophetic Word", memory="2 Timothy 3:16-1
 })
 
 
-# Weekly summaries: lesson number -> {lesson, mission}. Original wording, never copied from the Study Guide or Mission Quarterly.
+# Weekly lesson summaries: lesson number -> {lesson}. Original wording, never copied from the Study Guide or Mission Quarterly.
 W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                  'memory': 'Hebrews 4:12',
                  'texts': ['Exodus 4:10-16',
@@ -189,21 +189,7 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                  'discuss': ['Why does God so often choose people who feel unqualified to speak for Him?',
                              'How can we tell whether a message truly comes from God?',
                              'Ellen White pointed people to the Bible above her own writings. What does that say about '
-                             'her role?']},
-      'mission': {'sabbath': '2026-12-05',
-                  'slug': 'a-school-that-became-a-refuge',
-                  'title': 'A School That Became a Refuge',
-                  'country': 'Poland',
-                  'summary': 'Zhanna and Victor Chuprun fled the war in Ukraine with their three children and found '
-                             'refuge on a church campus in Poland that includes the young KOMPAS Adventist school. The '
-                             'fees were beyond them, so Zhanna cleaned buildings and Victor helped with maintenance, '
-                             'and Zhanna kept praying. Help came step by step: a request to ASI brought funding for '
-                             'their daughter Sofia’s year at the school, a teacher quietly paid for her swimming '
-                             'lessons, and their eldest son enrolled a few years later.',
-                  'point': 'God often answers prayer through the generosity of His people, and an Adventist school can '
-                           'become a refuge for a displaced family.',
-                  'offering': 'The story closes with an appeal for the Thirteenth Sabbath Offering, one of whose '
-                              'projects this quarter is expanding the KOMPAS school.'}},
+                             'her role?']}},
  11: {'lesson': {'title': 'Prophetic Manifestation in Crucial Moments',
                  'memory': 'Amos 3:7',
                  'texts': ['2 Peter 2:5',
@@ -245,19 +231,7 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                  'discuss': ['Why does God warn before He judges?',
                              'Deborah trusted God when things looked hopeless. Where do you need that kind of faith '
                              'now?',
-                             'We have been given much light. What responsibility comes with it?']},
-      'mission': {'sabbath': '2026-12-12',
-                  'slug': 'music-that-opens-doors',
-                  'title': 'Music That Opens Doors',
-                  'country': 'United Kingdom',
-                  'summary': 'In 2014 Fiona was asked to lead a new music outreach in East London. She hesitated, '
-                             'prayed, then agreed. The East London School of Classical Music opened in 2015 at Clapton '
-                             'Adventist Church in Hackney with a handful of teachers and pupils, and grew into a '
-                             'programme for children, families, refugees and other vulnerable people. It kept going '
-                             'online through the pandemic, gained grants, donated instruments and a royal visit, and '
-                             'now teaches about 150 students while it looks for a bigger home.',
-                  'point': 'A talent offered to God, even reluctantly at first, can open doors into a whole community.',
-                  'offering': ''}},
+                             'We have been given much light. What responsibility comes with it?']}},
  12: {'lesson': {'title': 'End-time Prophetic Revelations',
                  'memory': 'Joel 2:28-29',
                  'texts': ['Joel 2:28-32',
@@ -299,24 +273,7 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                              'still to come?',
                              'Why do people look for natural explanations of the supernatural, even when they make '
                              'little sense?',
-                             'How does the gift of prophecy help the church’s mission today?']},
-      'mission': {'sabbath': '2026-12-19',
-                  'slug': 'more-than-music',
-                  'title': 'More Than Music',
-                  'country': 'United Kingdom',
-                  'summary': 'Kieron was born in London, grew up in Grenada and returned to the UK in 2019. He began '
-                             'the violin at four and was teaching piano and violin by thirteen. Back in London he '
-                             'asked the East London School of Classical Music for work and started as its theory '
-                             'teacher; he is now Assistant Music Director, with about 75 students. He sees music '
-                             'building confidence, discipline and faith, and recalls how his mother taught him to '
-                             'temper his intensity with patience.',
-                  'point': 'God shapes us through our gifts and through the people who correct us, so that we can '
-                           'serve others.',
-                  'offering': 'Thirteenth Sabbath: the offering will help the church in the UK set up small Safe '
-                              'Space2Be mental-health hubs for at-risk children in community schools in England.',
-                  'note': 'Adventist Mission’s site dates this story 26 December, the same as “Dedicated to Serve”, '
-                          'and lists no story for 19 December. It is placed on 19 December here because it is the 12th '
-                          'of the quarter’s 13 stories.'}},
+                             'How does the gift of prophecy help the church’s mission today?']}},
  13: {'lesson': {'title': 'Blessings From the Prophetic Word',
                  'memory': '2 Timothy 3:16-17',
                  'texts': ['1 Corinthians 2:2',
@@ -355,23 +312,7 @@ W = {10: {'lesson': {'title': 'Prophetic Authority and Relevance',
                              'one.',
                  'discuss': ['Why did Jesus point the Emmaus disciples to Scripture before revealing Himself?',
                              'Where do you need comfort today, and how can you pass it on once you receive it?',
-                             'In a church as diverse as ours, what helps us show the unity Jesus prayed for?']},
-      'mission': {'sabbath': '2026-12-26',
-                  'slug': 'dedicated-to-serve',
-                  'title': 'Dedicated to Serve',
-                  'country': 'United Kingdom',
-                  'summary': 'Yeron, now a business student at a London university, joined the East London School of '
-                             'Classical Music nearly seven years ago to learn the violin. He studies music theory '
-                             'alongside performance and took up the trumpet last year. The training built discipline, '
-                             'perseverance, confidence and faith. He and his brother, a pianist, regularly lead '
-                             'worship music at their home church in Tottenham, and he has performed in churches across '
-                             'London and in orchestra concerts.',
-                  'point': 'Discipline learned in one area of life carries into all of it, and every gift can be '
-                           'dedicated to God.',
-                  'offering': 'Thirteenth Sabbath: the main project is a SafeSpace2Be for children in community '
-                              'schools in England who feel worried, lonely or afraid. The offering also supports the '
-                              'OIKOS church plant in Helsinki, Finland, the expansion of the KOMPAS school in Poland, '
-                              'and rebuilding the church in Zagreb, Croatia.'}}}
+                             'In a church as diverse as ours, what helps us show the unity Jesus prayed for?']}}}
 
 # Mission stories: Sabbath date (YYYY-MM-DD) -> [slug on adventistmission.org youth-and-adult articles, title, country]
 MISSION = {'2026-10-03': ['finding-family-on-the-streets-of-helsinki', 'Finding Family on the Streets of Helsinki', 'Finland'],
@@ -387,3 +328,105 @@ MISSION = {'2026-10-03': ['finding-family-on-the-streets-of-helsinki', 'Finding 
  '2026-12-12': ['music-that-opens-doors', 'Music That Opens Doors', 'United Kingdom'],
  '2026-12-19': ['more-than-music', 'More Than Music', 'United Kingdom'],
  '2026-12-26': ['dedicated-to-serve', 'Dedicated to Serve', 'United Kingdom']}
+
+# Mission story summaries, keyed by the Sabbath date the story is read. Original wording.
+STORIES = {
+ '2026-10-03': dict(slug='finding-family-on-the-streets-of-helsinki', title='Finding Family on the Streets of Helsinki', country='Finland', place='Helsinki, Finland',
+  summary="Jenny grew up between two religions, seldom went to church, and as a young adult lived a secular life and ended up in a damaging relationship. A few months after she began seeking God, praying mainly for friends, she was waiting for her mother near a doctor’s appointment when she felt drawn down one particular street. There a volunteer started a conversation, and a small group from OIKOS House, an Adventist church plant, invited her to church. Two weeks later she went, and it felt like family. God set her free from anger and bitterness: she forgave her former boyfriend and even shared the gospel with him. In July 2025 she married Timi, one of the church plant’s founding team, and she now studies early childhood education in Helsinki.",
+  point="God answers a lonely seeker’s prayer through ordinary believers who are willing to start a conversation.",
+  verse='Psalm 68:6',
+  reflect=["Jenny asked God for friends and He gave her a church family. Who around you is praying that same prayer?", "What makes a church feel like family to a newcomer, and how does ours measure up?"],
+  offering="Part of this quarter’s offering will help OIKOS House start a new church plant for families.",
+  facts="Finland: 58 Adventist churches, 9 companies and 4,063 members in a population of about 5.6 million."),
+ '2026-10-10': dict(slug='every-step-a-battle', title='Every Step a Battle', country='Finland', place='Helsinki, Finland',
+  summary="Joe was born in Thailand to a Finnish father and a Thai mother and went to Adventist schools, but God felt distant. When he was 13 his mother died; soon afterwards his youth group fell apart, his questions went unanswered, and he walked away from God. For years he looked for belonging in parties, alcohol and other spiritual paths. In his late twenties, after a painful breakup, he was empty, depressed and anxious, and felt a strong urge to pray. One night he prayed desperately, fell asleep, and woke to find the depression gone. He committed his life fully to God. Invited to OIKOS House, he took fifteen minutes and three prayers to cover the five-minute walk from the station, but the door opened almost as soon as he rang. He found belonging there and is now studying theology to prepare for pastoral ministry; he dreams of helping to plant new churches.",
+  point="No one wanders too far for God to bring them home, and a warm welcome at the door matters more than we think.",
+  verse='Psalm 40:1-2',
+  reflect=["Joe’s faith faded when his questions went unanswered after his mother died. How can we walk with young people through grief and doubt?", "Joe needed three prayers to reach the church door. What can we do to make a first visit easier?"],
+  offering="Part of this quarter’s offering will support OIKOS House as it widens its outreach and prepares to plant new churches.",
+  facts="Finland: 58 Adventist churches, 9 companies and 4,063 members in a population of about 5.6 million."),
+ '2026-10-17': dict(slug='change-my-life', title='“Change My Life”', country='Finland', place='Helsinki, Finland',
+  summary="Mikael is a fourth-generation Adventist on his father’s side; before he was born his mother promised God he would serve Him. At three he played at being a pastor, holding ‘home church’ in the living room, and at eleven he was baptised. After the family moved to rural Finland, where the church was small, he felt alone, and in his early teens he began smoking, drinking and partying; by fifteen it was at its worst. Willpower failed him, and at first he even told God he did not want to change. Then, after a weekend of partying, he prayed, ‘If You exist, change my life,’ and his habits began to change, quietly. Later, mission training in Australia planted the idea of a church in Finland. Planning began in 2019 and the pandemic halted it, but a house became available at short notice and OIKOS House opened in August 2020. Young adults from more than 30 nations now gather there each Sabbath for Bible study, worship and a meal; many have been baptised, and it is outgrowing its space.",
+  point="Lasting change comes by surrender, not willpower, and God can turn a struggling teenager into a church planter.",
+  verse='Zechariah 4:6',
+  reflect=["Mikael found that surrender worked where willpower failed. What would surrender look like in a habit you struggle with?", "His mother dedicated him to God before he was born. How can parents and the church nurture a child’s calling?"],
+  offering="Part of this quarter’s offering will help new church plants grow out of OIKOS House.",
+  facts="Finland: 58 Adventist churches, 9 companies and 4,063 members in a population of about 5.6 million."),
+ '2026-10-24': dict(slug='never-alone', title='Never Alone', country='Croatia', place='Zagreb, Croatia',
+  summary="Pastor Dario led Zagreb 1, the first Adventist congregation in Croatia, whose church dated from 1935, and lived in a flat above the sanctuary. During the COVID-19 pandemic he livestreamed an evangelistic series, but few watched. On 22 March 2020 he woke at five with an urge to sing, then prayed for the series and his members. At 6:34 a strong earthquake struck Zagreb; many buildings were damaged and the old sanctuary was later declared beyond repair. Sensing he should go to his office, Dario found the streaming studio untouched. That evening the team went live, and viewers jumped to thousands. The online ministry kept growing: several pastors started YouTube channels that produced hundreds of Bible study interests. The historic sanctuary has since been demolished, and the congregation meets in temporary spaces while it plans to build again. Dario now directs media ministries for the Adriatic Union.",
+  point="God is present in disaster, and He can use loss to carry His message further.",
+  verse='Psalm 46:1-2',
+  reflect=["Dario’s morning of prayer came just before the earthquake. How does prayer prepare us for what we cannot see coming?", "The church lost its building but reached thousands more people. What is a church, if not its building?"],
+  offering="This quarter’s offering will help build a new sanctuary for the Zagreb 1 church family.",
+  facts=""),
+ '2026-10-31': dict(slug='show-me-the-truth', title='“Show Me the Truth”', country='Croatia', place='Zagreb, Croatia',
+  summary="Nika was raised in Croatia’s traditional religion, explored New Age teaching, and travelled to India, where rituals tied to reincarnation left her empty. Back home and feeling lost, she was invited to church by an older woman who gave her a Bible. When she asked a pastor why he did not go to church on Saturday, he told her it was only a day. Later Mileta, a church librarian, invited her to join the Discovery Bible correspondence course and studied with her for hours at a time. Convinced of the Sabbath from Scripture, Nika left her job for night security work so she could keep it, and was baptised on 16 December 2023 in another church, because Zagreb 1’s building had been severely damaged by the 2020 earthquake. Her stepfather, who had called himself an atheist, encouraged her and died weeks later. She now tutors children at the Prilaz after-school programme, and keeps copies of Steps to Christ and health magazines in the taxi she drives part-time.",
+  point="God answers honest seekers, often through one patient believer who takes their questions seriously.",
+  verse='Jeremiah 29:13',
+  reflect=["A pastor brushed off Nika’s question, but Mileta gave her hours. How do we respond to people’s honest questions?", "Nika changed jobs to keep the Sabbath. What has faithfulness cost you, and what has it given you?"],
+  offering="The offering will help Zagreb 1, now meeting in temporary rooms, build a new church.",
+  facts=""),
+ '2026-11-07': dict(slug='finding-the-missing-piece', title='Finding the Missing Piece', country='Croatia', place='Zagreb, Croatia',
+  summary="From the age of twelve Goran dreamed of professional basketball. A scholarship took him to the University of Maine at Fort Kent, where he earned a business degree, but in his final year he saw that the professional leagues were out of reach. Back in Croatia he did well as a tax consultant in Zagreb, yet felt empty. His mother, who had become an Adventist, had given him an English Bible; now he turned to it and to prayer in earnest. The Sabbath troubled him until Isaiah 58, which calls it a delight, settled the question. He decided to visit Zagreb 1 and invited his mother to come. There he met Daniela, who asked him to watch one video on the Bible’s marks of a true prophet; it helped him accept Ellen G. White’s ministry. Goran was baptised and, six months later, married Daniela. Together they began Giveaway Books, which has handed out more than 10,000 Christian books across Croatia, and he helped create an online Bible course that thousands have joined.",
+  point="Success cannot fill the place in us that only God fits, and the Sabbath becomes a delight when we meet Him in it.",
+  verse='Isaiah 58:13-14',
+  reflect=["Goran had success but felt empty. What ‘missing piece’ do people around you try to fill with other things?", "Giveaway Books began with a simple idea. What outreach could our church start with what we already have?"],
+  offering="The offering will help rebuild a sanctuary in central Zagreb.",
+  facts=""),
+ '2026-11-14': dict(slug='space-to-grow', title='Space to Grow', country='Croatia', place='Maruševec and Zagreb, Croatia',
+  summary="Leon first went to the Adventist Bible camp at Maruševec at the age of seven; his parents had gone to the same camp as children. Running since 1972, the camp is a summer tradition; Leon remembers 50 to 100 children there for Bible school, workshops, worship and evening games. In 2018 Leon began high school at Maruševec, training in physical therapy, just as a new boys’ dormitory opened, built with help from the Thirteenth Sabbath Offering of early 2017. In his final year the call to ministry he had felt as a boy returned; after prayer and counsel he studied theology. Over the years he returned to the camp as a counsellor, then Bible teacher and lecturer. Now 24, newly married and a pastoral intern in Zagreb, he helped start Teen Connect, weekend retreats for teenagers in Croatia and Slovenia. Three young people were baptised at the camp last year.",
+  point="Mission offerings bear fruit years later, and investing in young people grows the church’s future leaders.",
+  verse='Proverbs 22:6',
+  reflect=["An offering given in 2017 helped shape a pastor in 2026. How does that change how you see your giving?", "Leon first came to camp at seven. What are we doing to give our children space to grow in faith?"],
+  offering="The 2017 Thirteenth Sabbath Offering helped build the Maruševec dormitory. The story also appeals for help for the Zagreb church family, displaced by earthquake damage, to rebuild a place of worship.",
+  facts=""),
+ '2026-11-21': dict(slug='when-a-school-becomes-a-mission-field', title='When a School Becomes a Mission Field', country='Poland', place='near Warsaw, Poland',
+  summary="Agata taught Polish language and literature in public schools for nearly 20 years but felt crowded classes left little time to know her pupils. In 2018 a few Adventist parents, who were running English classes for young children on a church campus, asked her to help start a school. Saying yes meant leaving a secure job while paying a mortgage and living mostly on her husband’s income. She prayed hard, and her husband urged her to try. KOMPAS opened with one classroom and enough money for three months; more came after that, and they never ran out. It now teaches grades 1 to 8 and a preschool, with 50 primary pupils and 32 preschoolers, using outdoor learning, Montessori-based methods, Bible study linked to nature, a campfire that often ends the week, and service such as visiting elderly neighbours. Once, on a rainy outing, two eight-year-olds prayed and the rain stopped.",
+  point="God provides for those who step out in faith, and a school can be a mission field for the families it serves.",
+  verse='Philippians 4:19',
+  reflect=["Agata left a secure job for a school with three months’ funding. When has God asked you to step out before you could see the way?", "How could our church school or Sabbath School become a mission field for the families around it?"],
+  offering="Part of the offering will add a new level of classrooms and facilities at KOMPAS.",
+  facts="Poland: 117 Adventist churches, 33 companies and 6,032 members; more than 70 percent of Poles are Catholic."),
+ '2026-11-28': dict(slug='opening-the-bible-opening-hearts', title='Opening the Bible—Opening Hearts', country='Poland', place='near Warsaw, Poland',
+  summary="Monika was raised by an atheist father and, as a teenager, thought faith was an illusion. At sixteen, alone at her desk and wondering how the world worked, she prayed for an almighty Power to show itself to her. She bought a Bible but left it on the shelf; later, through friends and meetings in the last years of communism in Poland, she began to study it for herself. After Adventist evangelistic meetings in Warsaw she was baptised one June, just after her final school exams. In 2022, at a wedding, she was asked to teach history at KOMPAS, and agreed to try. Her pupils come from many faiths and none, and many have special learning needs. She began Bible time by asking why the Bible claims authority, and the class tries never to let a day pass without opening it. On her first day a boy asked whether you can believe in God without believing in the church; she said yes, and told him she had been like that herself for many years.",
+  point="God reveals Himself to those who sincerely ask, and an honest answer can open a closed heart.",
+  verse='Jeremiah 33:3',
+  reflect=["Monika once prayed to a God she was not sure existed. How would you help someone where she was at sixteen?", "She answered the boy honestly from her own story. Why does honesty open hearts?"],
+  offering="The offering will allow KOMPAS to expand by 200 square metres.",
+  facts="Poland: 117 Adventist churches, 33 companies and 6,032 members; more than 70 percent of Poles are Catholic."),
+ '2026-12-05': dict(slug='a-school-that-became-a-refuge', title='A School That Became a Refuge', country='Poland', place='near Warsaw, Poland',
+  summary="Zhanna and Victor Chuprun fled the war in Ukraine with their three children, Nahum, Sofia and Natan, and found refuge on a church campus in Poland that includes the young KOMPAS Adventist school. The fees were beyond them, so Zhanna cleaned buildings and Victor helped with maintenance and building work, and Zhanna kept praying. Help came step by step: a request to ASI brought funding for Sofia’s year at the school, a teacher quietly paid for her swimming lessons for the whole year, and a few years later their eldest son enrolled too.",
+  point="God often answers prayer through the quiet generosity of His people, and an Adventist school can become a refuge for a displaced family.",
+  verse='Matthew 25:35',
+  reflect=["The Chupruns were helped one step at a time. Who are the strangers near us: refugees, newcomers, students far from home?", "A teacher quietly paid for Sofia’s lessons. What small, unseen kindness could you do this week?"],
+  offering="The story closes with an appeal for the Thirteenth Sabbath Offering, one of whose projects this quarter is expanding the KOMPAS school.",
+  facts="Poland: 117 Adventist churches, 33 companies and 6,032 members; more than 70 percent of Poles are Catholic."),
+ '2026-12-12': dict(slug='music-that-opens-doors', title='Music That Opens Doors', country='United Kingdom', place='Hackney, London, England',
+  summary="In 2014 Fiona was asked to lead a new music outreach in East London. She hesitated, prayed, then agreed. The East London School of Classical Music opened in April 2015 at Clapton Adventist Church in Hackney with four teachers and about ten pupils, and grew into a programme for children, families, refugees and other vulnerable people. It kept going online through the pandemic, then won an Arts Council grant and other funding, received more than thirty donated instruments, and was visited by the Duchess of Gloucester. With about 150 students, it is now looking for a bigger home.",
+  point="A talent offered to God, even hesitantly at first, can open doors into a whole community.",
+  verse='1 Peter 4:10',
+  reflect=["Fiona hesitated before saying yes. What gift might God be asking you to offer?", "How could music, through choirs, lessons or concerts, open doors in our community?"],
+  offering="", facts=""),
+ '2026-12-19': dict(slug='more-than-music', title='More Than Music', country='United Kingdom', place='London, England',
+  summary="Kieron was born in London, grew up in Grenada and returned to the UK in 2019. He began the violin at four and was teaching piano and violin by thirteen. Back in London he asked the East London School of Classical Music for work and started as its theory teacher; he is now Assistant Music Director, with about 75 students. He sees music building confidence, discipline and faith, and recalls how his mother taught him to temper his intensity with patience.",
+  point="God shapes us through our gifts and through the people who correct us, so that we can serve others.",
+  verse='Proverbs 16:32',
+  reflect=["Kieron’s mother helped him learn patience. Who helped shape your character, and have you thanked them?", "How can teaching young people a skill also build their faith?"],
+  offering="Thirteenth Sabbath: the offering will help the church in the UK set up small Safe Space2Be mental-health hubs for at-risk children in community schools in England.",
+  note="Adventist Mission’s site dates this story 26 December, the same as “Dedicated to Serve”, and lists no story for 19 December. It is placed on 19 December here because it is the 12th of the quarter’s 13 stories.",
+  facts=""),
+ '2026-12-26': dict(slug='dedicated-to-serve', title='Dedicated to Serve', country='United Kingdom', place='London, England',
+  summary="Yeron, now a business student at a London university, joined the East London School of Classical Music nearly seven years ago to learn the violin. He studies music theory alongside performance and took up the trumpet last year. The training built discipline, perseverance, confidence and faith. He and his brother, a pianist, regularly lead worship music at their home church in Tottenham, and he has performed in churches across London and in orchestra concerts.",
+  point="Discipline learned in one part of life carries into all of it, and every gift can be dedicated to God.",
+  verse='Colossians 3:23',
+  reflect=["Yeron and his brother lead worship music. How can our church give young people a real part in leading?", "What would it mean to dedicate your daily work or studies to God?"],
+  offering="Thirteenth Sabbath: the main project is a SafeSpace2Be for children in community schools in England who feel worried, lonely or afraid. The offering also supports the OIKOS church plant in Helsinki, Finland, the expansion of the KOMPAS school in Poland, and rebuilding the church in Zagreb, Croatia.",
+  facts=""),
+}
+
+# Quarter overview shown under each story
+MINFO = dict(division='Trans-European Division', countries='Finland, Croatia, Poland and the United Kingdom',
+  projects=["Helsinki, Finland: a new OIKOS House church plant for families",
+            "Zagreb, Croatia: a new sanctuary for the Zagreb 1 church, whose historic building was damaged beyond repair in the 2020 earthquake and demolished",
+            "Near Warsaw, Poland: a new level of classrooms (about 200 square metres) for the KOMPAS Adventist school",
+            "England, United Kingdom: SafeSpace2Be hubs for children who feel worried, lonely or afraid in community schools"])

@@ -17,7 +17,7 @@ the claude.ai artifact) without anyone asking.
 ## Which quarter
 Quarters start on the Sabbath on or before 1 Jan / 1 Apr / 1 Jul / 1 Oct. Target = the next quarter if it starts
 within 40 days, otherwise the current one. A quarter is complete when its module has all lessons (usually 13) in
-`W` with a `mission` for each, every Sabbath of the quarter in `MISSION`, and answers in `L` for every lesson.
+`W`, a `STORIES` entry for every Sabbath, every Sabbath of the quarter in `MISSION`, and answers in `L` for every lesson.
 If complete: change nothing, report "nothing to do", stop.
 
 ## Sources (read with WebFetch; the shell cannot reach these sites)
@@ -39,13 +39,17 @@ Sabbath project mentioned.
 ## Content standard (match 2026-04.py)
 - `W[n]['lesson']`: title, memory (label), texts (labels like "1 Kings 18:38-39"; split non-contiguous verses),
   brief (3–5 sentences), days (5 × [day, official day title, one-sentence summary]), takeaway, discuss (3 questions).
-- `W[n]['mission']`: sabbath (date it is read = Sabbath after the study week), slug, title, country, summary, point, offering ("" if none).
+- `STORIES[date]` (date = the Sabbath the story is read): slug, title, country, place, summary (90–170 words: background,
+  turning point, outcome), point, verse (a fitting KJV reference you choose), reflect (2 questions), offering ("" if none),
+  facts (country statistics from the story page's sidebar, or ""), optional note. Write it, then check it sentence by
+  sentence against the story page and fix every overstatement before building.
+- `MINFO`: division, countries, projects (one line per Thirteenth Sabbath project).
   Optional `note` (shown in small print) for anything uncertain, e.g. a date conflict on the source site.
   Lesson n is studied Sabbath–Friday and discussed on the following Sabbath; that Sabbath's story goes with lesson n.
 - `MISSION`: every Sabbath date of the quarter → [slug, title, country].
 - `L[n]`: title, memory, days {2..6: 2–3 dicts(q, refs, a)}; answers 60–150 words, Scripture-based, Adventist
   in doctrine, citing texts; mark reflection questions "Possible response:".
-Order of work: MISSION + W first (build, test, publish, push), then L (build, test, publish, push again).
+Order of work: MISSION + STORIES + W first (build, test, publish, push), then L (build, test, publish, push again).
 
 ## Release steps
 0. Verify before building: re-fetch each lesson page and each story page and check every summary sentence
