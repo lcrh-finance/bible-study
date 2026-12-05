@@ -787,7 +787,7 @@ const SSNET=i=>`https://ssnet.org/lessons/${String(i.y).slice(2)}${'abcd'[i.q-1]
 const DAYS=['Sabbath','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],SWD=['Sabato','Jumapili','Jumatatu','Jumanne','Jumatano','Alhamisi','Ijumaa'];
 const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const MQP='https://adventistmission.org/mission-plus/mission-promotion/for-sabbath-school/',MQA='https://adventistmission.org/mission-awareness/mission-quarterlies/youth-and-adult/articles/';
-const MQ={'2026-10-03':['finding-family-on-the-streets-of-helsinki','Finding Family on the Streets of Helsinki','Finland'],'2026-10-10':['every-step-a-battle','Every Step a Battle','Finland'],'2026-10-17':['change-my-life','“Change My Life”','Finland'],'2026-10-24':['never-alone','Never Alone','Croatia'],'2026-10-31':['show-me-the-truth','“Show Me the Truth”','Croatia'],'2026-11-07':['finding-the-missing-piece','Finding the Missing Piece','Croatia'],'2026-11-14':['space-to-grow','Space to Grow','Croatia'],'2026-11-21':['when-a-school-becomes-a-mission-field','When a School Becomes a Mission Field','Poland'],'2026-11-28':['opening-the-bible-opening-hearts','Opening the Bible—Opening Hearts','Poland'],'2026-12-05':['a-school-that-became-a-refuge','A School That Became a Refuge','Poland'],'2026-12-12':['music-that-opens-doors','Music That Opens Doors','United Kingdom'],'2026-12-19':['more-than-music','More Than Music','United Kingdom'],'2026-12-26':['dedicated-to-serve','Dedicated to Serve','United Kingdom']};
+let MQ={};getJ('ss/mission.json').then(d=>{MQ=d;if(location.hash==='#ss')renderSS();if(location.hash==='#sum')renderSum()}).catch(()=>{});
 function renderMission(sab){const k=`${sab.getFullYear()}-${String(sab.getMonth()+1).padStart(2,'0')}-${String(sab.getDate()).padStart(2,'0')}`,m=MQ[k],L=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
   $('#ss-mission').innerHTML=`<h4 style="margin:0 0 6px">Mission story for Sabbath ${fmtD(sab)}</h4>`+(m?`<p style="margin:0 0 8px"><b>${esc(m[1])}</b> · ${esc(m[2])}</p><div class="mlk">${L(MQA+m[0],'Read the mission story')}</div>`:`<p class="muted" style="margin:0 0 8px">Open the Youth and Adult Mission Quarterly and choose this Sabbath’s story.</p>`)+
   `<div class="mlk">${L(MQP+'youth-and-adult-mission-quarterly','Youth and Adult Mission Quarterly')}${L(MQP+'mission-spotlight','Mission Spotlight videos')}${L(MQP+'childrens-mission-quarterly','Children’s Mission Quarterly')}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Also in <a href="https://adventistmission.org/fr/mission-plus/mission-promotion/for-sabbath-school/youth-and-adult-mission-quarterly" target="_blank" rel="noopener">French</a>, <a href="https://adventistmission.org/pt/mission-plus/mission-promotion/for-sabbath-school/youth-and-adult-mission-quarterly" target="_blank" rel="noopener">Portuguese</a> and <a href="https://adventistmission.org/es/mission-plus/mission-promotion/for-sabbath-school/youth-and-adult-mission-quarterly" target="_blank" rel="noopener">Spanish</a>. Stories © Adventist Mission, General Conference; opened on its site.</p>`}
@@ -807,7 +807,8 @@ function renderSS(){const now=new Date(),ref=new Date(dmid(now).getTime()+ssOff*
     (!L?`<p class="muted" style="margin-top:14px">Possible answers are in the app for lessons 10–13 of the 4th quarter 2026 (The Gift of Prophecy). Answers for other weeks can be added on request${sample?'; meanwhile use “Ask about a lesson question” below':''}.</p>`:'');
   $('#ss-ask').hidden=!sample}
 let SSA=null;getJ('ss/answers.json').then(d=>{SSA=d;if(location.hash==='#ss')renderSS()}).catch(()=>{});
-function lessonData(i){return SSA&&SSA.quarter===`${i.y}-${pad(i.q)}`?SSA.lessons[String(i.lesson)]:null}
+function qOf(D,i){const k=`${i.y}-${pad(i.q)}`;return D?(D.quarters?D.quarters[k]:(D.quarter===k?D:null))||null:null}
+function lessonData(i){const Q=qOf(SSA,i);return Q?Q.lessons[String(i.lesson)]:null}
 function ansFor(i,day){const L=lessonData(i);return L&&L.days[String(day)]||null}
 function ansHTML(qa){return qa.map(x=>`<div class="ans"><p class="qq">${x.x?'<span>Also from today’s texts · </span>':''}${esc(x.q)}</p>${rfChips(x.r)}<p class="aa">${esc(x.a)}</p></div>`).join('')+'<p class="credit">Questions are summarised in our own words; answers are study suggestions written for this app, not part of the official lesson.</p>'}
 document.querySelector('#v-ss').addEventListener('click',e=>{const t=e.target.closest('[data-ans]');if(!t)return;const b=$('#ans'+t.dataset.ans);b.hidden=!b.hidden;t.textContent=(b.hidden?'Possible answers':'Hide answers')+` (${b.querySelectorAll('.ans').length})`});
@@ -882,7 +883,7 @@ async function renderSum(){const now=new Date(),ti=ssInfo(now);if(sumOff===null)
   $('#sum-title').textContent=`Lesson ${i.lesson} and mission story`;
   $('#sum-sub').textContent=`Studied ${fmtD(wk)} – ${fmtD(new Date(wk.getTime()+6*864e5))} · discussed Sabbath ${fmtD(sab)}${todaySab?' (today)':''}`;
   try{SUM=SUM||await getJ('ss/summaries.json')}catch(e){$('#sum-body').innerHTML='<p class="muted">The summaries couldn’t load. Check your connection.</p>';return}
-  const W=SUM.quarter===`${i.y}-${pad(i.q)}`?SUM.weeks[String(i.lesson)]:null,L=W&&W.lesson,M=W&&W.mission,ext=(h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
+  const SQ=qOf(SUM,i),W=SQ?SQ.weeks[String(i.lesson)]:null,L=W&&W.lesson,M=W&&W.mission,ext=(h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
   let h=todaySab?`<div class="kwk" style="margin-bottom:14px"><b>In Sabbath School today:</b> Lesson ${i.lesson}${M?` and the mission story “${esc(M.title)}”`:''}. Tap “Next week” for the lesson you start studying today.</div>`:'';
   if(L)h+=`<div class="card sumc"><span class="tag2">Lesson ${i.lesson}</span><h3>${esc(L.title)}</h3>
     <p>Memory text: <button class="rf" data-rf="${L.memory.slice(1).join('.')}">${esc(L.memory[0])}</button></p>
@@ -892,7 +893,7 @@ async function renderSum(){const now=new Date(),ti=ssInfo(now);if(sumOff===null)
     <p class="sumk"><b>Takeaway:</b> ${esc(L.takeaway)}</p>
     <p style="margin-bottom:0"><b>For discussion</b></p><ol class="sumq">${L.discuss.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
     <div class="mlk" style="margin-top:12px">${ext(SSURL('en',i,1),'Full lesson')}${ext(SSURL('sw',i,1),'Somo kamili (Kiswahili)')}<a href="#ss">Possible answers</a></div></div>`;
-  else h+=`<div class="card sumc"><span class="tag2">Lesson ${i.lesson}</span><p class="muted">No summary for this lesson yet. Summaries are ready for lessons 10 to 13 of the 4th quarter of 2026.</p><div class="mlk">${ext(SSURL('en',i,1),'Open the lesson')}</div></div>`;
+  else h+=`<div class="card sumc"><span class="tag2">Lesson ${i.lesson}</span><p class="muted">No summary for this lesson yet. New quarters are added when the official lessons are published.</p><div class="mlk">${ext(SSURL('en',i,1),'Open the lesson')}</div></div>`;
   if(M)h+=`<div class="card sumc"><span class="tag2">Mission story · Sabbath ${fmtD(sab)}</span><h3>${esc(M.title)}</h3><p class="muted" style="margin-top:0">${esc(M.country)}</p>
     <p>${esc(M.summary)}</p><p class="sumk"><b>The point:</b> ${esc(M.point)}</p>${M.offering?`<p>${esc(M.offering)}</p>`:''}
     <div class="mlk">${ext(MQA+M.slug,'Read the full story')}</div></div>`;

@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bible Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;600&display=swap">
+<style>
+/* VOICE: quiet, reverent study desk; few hues, fine detail, air.
+   IDEA: a leather-bound study Bible — oxblood cover band, white page, gilt ribbon marker, margin notes.
+   PICTURE: the open chapter itself, set in a reading column, with notes and helper in the margin.
+   COLOUR and TYPE: oxblood #6e1f2b cover, white page, gilt #b8892d accent; EB Garamond scripture, Source Sans 3 UI.
+   LAYOUT: cover band with tabs; reader column + margin panel above 980px; stacked on phones; selection bar at the foot. */
+:root{color-scheme:light;--bg:#ffffff;--panel:#f5f1f0;--line:#e4dcda;--ink:#1d1819;--mute:#6b6062;--cover:#6e1f2b;--gilt:#9c7322;--h1:#fde68a;--h2:#bfdbfe;--h3:#fbcfe8;--h4:#c7f0d2;--cover-ink:#f7ece6;}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+.cover{background:var(--cover);color:var(--cover-ink);padding:18px max(5vw,16px) 0;position:relative}
+.cover h1{font:600 30px/1.05 Arial,Helvetica,sans-serif;margin:0 0 4px;letter-spacing:.01em;padding-right:40px}
+.cover>p{padding-right:40px}
+.cover p{margin:0 0 14px;opacity:.82;font-size:15px}
+.ribbon{position:absolute;right:max(5vw,16px);top:0;width:22px;height:64px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--cover-ink);text-decoration:none;padding:11px 16px;border-radius:8px 8px 0 0;font-weight:600;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 120px}
+.view[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+select,input[type=text],input[type=search],input[type=date],textarea{font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 11px;min-height:44px}
+textarea{width:100%;min-height:90px;resize:vertical;line-height:1.5}
+.btn{min-height:44px;padding:0 15px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.btn.pri{background:var(--cover);border-color:var(--cover);color:var(--cover-ink)}
+.btn.ghost{background:none}
+.btn[aria-pressed=true]{background:var(--gilt);border-color:var(--gilt);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 340px}}
+.page h2{font:600 40px/1.05 Arial,Helvetica,sans-serif;margin:0 0 4px;text-wrap:balance}
+.page .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+#text{font:21px/1.75 Arial,Helvetica,sans-serif;max-width:68ch}
+#text.lines .v{display:block;margin-bottom:6px}
+.v{cursor:pointer;border-radius:3px;padding:1px 0;transition:background .15s}
+.v:hover{background:var(--panel)}
+.v sup{font:700 11px Arial,Helvetica,sans-serif;color:var(--gilt);margin:0 3px 0 2px;vertical-align:4px}
+.v.h-1{background:var(--h1)}.v.h-2{background:var(--h2)}.v.h-3{background:var(--h3)}.v.h-4{background:var(--h4)}
+.v.sel{outline:2px dashed var(--gilt);outline-offset:1px}
+.nm{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cover);margin-left:3px;vertical-align:2px}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:28px;max-width:68ch}
+aside .card,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font:600 22px/1.1 Arial,Helvetica,sans-serif}
+.muted{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips .btn{min-height:38px;padding:0 11px;font-size:14px}
+.out{font-size:15px;line-height:1.55;max-height:520px;overflow:auto}
+.out h4{margin:12px 0 4px;font-size:15px}.out ul,.out ol{padding-left:20px;margin:4px 0}.out p{margin:6px 0}
+.notelist button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;min-height:44px}
+.notelist b{color:var(--gilt);font-size:13px}
+#selbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:5}
+#selbar[hidden]{display:none}
+#selbar .lab{font-weight:700;margin-right:auto;padding:0 6px}
+#selbar button{min-height:40px;border:0;border-radius:8px;padding:0 11px;background:rgba(127,127,127,.25);color:inherit;font-weight:600;font-size:14px}
+#selbar .sw{width:40px;padding:0}
+.sw1{background:#fde68a!important;color:#000!important}.sw2{background:#bfdbfe!important;color:#000!important}.sw3{background:#fbcfe8!important;color:#000!important}.sw4{background:#c7f0d2!important;color:#000!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}
+.modal[hidden]{display:none}
+.modal .box{background:var(--bg);border-radius:14px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 6px;font:600 24px Arial,Helvetica,sans-serif}
+.modal .q{font:17px/1.55 Arial,Helvetica,sans-serif;color:var(--mute);margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.res{border-top:1px solid var(--line);padding:12px 0;cursor:pointer}
+.res b{color:var(--gilt);font-size:14px}.res div{font:18px/1.55 Arial,Helvetica,sans-serif}
+mark{background:var(--h1);color:inherit;border-radius:2px}
+.soap label{display:block;font-weight:700;margin:12px 0 4px}
+.soap label span{color:var(--mute);font-weight:400;font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fields input{width:100%}
+.entry{border-top:1px solid var(--line);padding:14px 0}
+.entry h4{margin:0;font:600 21px Arial,Helvetica,sans-serif}
+.entry dl{margin:6px 0 0}.entry dt{font-weight:700;font-size:13px;color:var(--gilt);margin-top:6px}.entry dd{margin:0;white-space:pre-wrap}
+.flash{min-height:260px;display:grid;place-items:center;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:14px}
+.flash .ref{font:600 34px/1.1 Arial,Helvetica,sans-serif}
+.flash .txt{font:21px/1.6 Arial,Helvetica,sans-serif;max-width:60ch;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font:600 clamp(28px,4vw,38px)/1.05 Arial,Helvetica,sans-serif}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--gilt)}
+details.bk{border-top:1px solid var(--line)}
+details.bk summary{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:10px 0;cursor:pointer;min-height:44px}
+details.bk summary span:last-child{text-align:right;font-size:14px;color:var(--mute);white-space:nowrap}
+.chs{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 14px}
+.chs button{width:40px;height:40px;border-radius:7px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.chs button.done{background:var(--cover);border-color:var(--cover);color:var(--cover-ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.empty{color:var(--mute);padding:20px 0}
+#sync{font-size:13px;opacity:.8}
+#study{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-14px 0 40px rgba(0,0,0,.18);z-index:8;display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateX(0);transition:transform .2s}
+#study[hidden]{display:none}
+.st-head{background:var(--cover);color:var(--cover-ink);padding:14px 16px 0}
+.st-top{display:flex;align-items:center;gap:6px}
+.st-top h3{margin:0 auto 0 0;font:600 28px/1.1 Arial,Helvetica,sans-serif}
+.st-top button{min-width:44px;min-height:44px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:inherit;font-weight:700}
+.st-verse{font:20px/1.55 Arial,Helvetica,sans-serif;margin:10px 0 12px}
+.st-acts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.st-acts button{min-height:36px;border:0;border-radius:7px;padding:0 10px;background:rgba(255,255,255,.14);color:inherit;font-weight:600;font-size:13px}
+.st-acts .sw{width:36px;padding:0}
+.st-tabs{display:flex;gap:2px;position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--cover);color:var(--cover-ink);padding:0 16px;box-shadow:0 1px 0 var(--line)}
+.st-tabs button{flex:1;min-height:44px;font-size:14px;padding:0 4px;border:0;background:none;color:inherit;font-weight:700;opacity:.8;border-radius:8px 8px 0 0}
+.st-tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+#st-body{padding:16px 16px calc(60px + env(safe-area-inset-bottom));min-height:100vh}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.seg button{min-height:38px;border:0;background:var(--bg);padding:0 12px;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--cover);color:var(--cover-ink)}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2px 12px;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;min-height:44px}
+.wrow:hover,.wrow[aria-expanded=true]{background:var(--panel)}
+.wrow .en{font:600 18px/1.3 Arial,Helvetica,sans-serif}
+.wrow .og{font:22px/1.3 "Noto Serif Hebrew",Arial,Helvetica,sans-serif;text-align:end}
+.wrow .tr{color:var(--mute);font-size:13px}
+.wrow .num{color:var(--gilt);font-size:13px;font-weight:700;text-align:end}
+.wrow .df{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.wrow.dim .en{font-weight:400;color:var(--mute)}
+.og,.ilw b,[lang=he]{font-family:"Noto Serif Hebrew",Arial,Helvetica,sans-serif}
+.wdet{background:var(--panel);border-radius:0 0 10px 10px;padding:4px 14px 14px;font-size:15px;margin-bottom:6px}
+.wdet h4{margin:12px 0 2px;font-size:13px;color:var(--gilt)}
+.wdet p{margin:2px 0}.wdet ul{margin:2px 0;padding-left:20px}
+.wdet .big{font:30px/1.2 "Noto Serif Hebrew",Arial,Helvetica,sans-serif;margin-top:10px}
+.occ{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.occ button{min-height:34px;border:1px solid var(--line);background:var(--bg);border-radius:7px;font-size:13px;padding:0 9px}
+.il{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.il.rtl{direction:rtl}
+.ilw{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ilw b{font:400 24px/1.2 "Noto Serif Hebrew",Arial,Helvetica,sans-serif}
+.ilw span{font-size:13px;direction:ltr}.ilw i{font-style:normal;color:var(--gilt);font-size:12px;font-weight:700;direction:ltr}
+.ilw[aria-pressed=true]{border-color:var(--gilt);background:var(--panel)}
+.cm{border-top:1px solid var(--line);padding:10px 0}
+.cmb{font:17px/1.6 Arial,Helvetica,sans-serif}
+.cmb p{margin:0 0 10px}.cmb h5{font:700 15px Arial,Helvetica,sans-serif;margin:12px 0 6px}
+.cmb a{color:var(--cover);text-decoration:underline;cursor:pointer}
+.cmb.clip{max-height:460px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent)}
+details.intro{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}
+details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
+.studying main{margin-right:0}@media(min-width:1100px){.studying main{margin-right:600px;margin-left:0}.studying .grid{grid-template-columns:minmax(0,1fr)}.studying aside{display:none}}
+.eg{border-top:1px solid var(--line);padding:12px 0}
+.eg h4{margin:0 0 6px;font:600 16px/1.3 Arial,Helvetica,sans-serif;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.eg h4 a{font-weight:600;font-size:13px;color:var(--gilt)}
+.eg .tag{font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.egt{font:17px/1.6 Arial,Helvetica,sans-serif}
+.egt mark{background:var(--h1)}
+.pm{font:600 11px Arial,Helvetica,sans-serif;color:var(--mute)}
+.swv{display:block;color:var(--mute);font-style:italic;font-size:.93em;margin:2px 0 6px}
+.vlinks{font-size:14px;color:var(--mute);margin:-10px 0 18px}.vlinks a{color:var(--gilt);font-weight:600}
+.st-sw{font:italic 17px/1.5 Arial,Helvetica,sans-serif;opacity:.88;margin:-6px 0 10px}
+.st-links{font-size:13px;margin:0 0 12px;opacity:.92}.st-links a{color:inherit;font-weight:600}
+.ss-card{background:var(--cover);color:var(--cover-ink);border-radius:16px;padding:22px}
+.ss-card .muted{color:var(--cover-ink);opacity:.8}
+.ss-h{font:600 clamp(26px,4vw,36px)/1.1 Arial,Helvetica,sans-serif;margin:4px 0 6px;text-wrap:balance}
+.ss-card .btn{display:inline-flex;align-items:center;text-decoration:none}
+.ss-card .btn:not(.pri){background:rgba(255,255,255,.14);border-color:transparent;color:inherit}
+.ss-card .btn.pri{background:var(--gilt);border-color:var(--gilt);color:#fff}
+.ssd{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.ssd.today{background:var(--panel);border-radius:10px;padding:10px}
+.ssd b{font-weight:700}.ssd span{color:var(--mute);font-size:14px}
+.ssd .lk{display:flex;gap:10px;font-size:14px;font-weight:600}.ssd .lk a{color:var(--gilt)}
+.lgrp h3{font:600 22px Arial,Helvetica,sans-serif;margin:22px 0 4px}
+.lbk{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;min-height:44px}
+.lbk:hover{background:var(--panel)}.lbk span{color:var(--mute);font-size:13px;white-space:nowrap}
+#lib-text{font:19px/1.65 Arial,Helvetica,sans-serif;max-width:70ch}
+#lib-text p{margin:0 0 14px}
+#lib-text .ref{font:700 12px Arial,Helvetica,sans-serif;color:var(--gilt);margin-right:6px}
+#lib-text h4{font:600 24px Arial,Helvetica,sans-serif;margin:26px 0 10px}
+.lpg{border-top:1px solid var(--line);padding-top:6px;margin-top:18px;font:600 13px Arial,Helvetica,sans-serif;color:var(--mute);display:flex;gap:12px}
+.lpg a{color:var(--gilt)}
+#lib-text mark,#lib-res mark{background:var(--h1);color:inherit}
+#lib-res .res div{font-size:16px}
+#lib-cont .btn{margin-bottom:8px}
+@media(max-width:600px){.ssd{grid-template-columns:minmax(0,1fr) auto}.ssd span{grid-column:1}}
+.rfs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.rf{min-height:34px;border:1px solid var(--line);background:var(--bg);border-radius:7px;font-size:13px;font-weight:700;color:var(--gilt);padding:0 9px;cursor:pointer}
+.rf[aria-expanded=true]{background:var(--panel);border-color:var(--gilt)}
+.vbox{background:var(--panel);border-radius:10px;padding:10px 12px;margin:4px 0 10px;font-size:16px;line-height:1.55}
+.vbox p{margin:0 0 6px}.vbox sup{color:var(--gilt);font-weight:700;margin-right:3px}.vbox .sw{color:var(--mute);font-style:italic}
+.ans{border-top:1px solid var(--line);padding:12px 0}
+.ans .qq{font-weight:700;margin:0 0 4px}.ans .qq span{font-weight:400;color:var(--mute);font-size:13px}
+.ans .aa{margin:6px 0 0;line-height:1.6}
+.ansbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px;margin:8px 0 14px}
+.ansbox h4{margin:10px 0 2px;font-size:15px}
+.ssd .abtn{grid-column:1/-1;justify-self:start;min-height:36px;font-size:14px}
+.ssd .ansbox{grid-column:1/-1;width:100%}
+.fbg h3{font-size:20px;margin:22px 0 4px}
+.fbi{display:flex;gap:12px;align-items:baseline;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:12px 4px;min-height:44px}
+.fbi:hover{background:var(--panel)}.fbi b{color:var(--gilt);min-width:2.2em}.fbi span{flex:1}.fbi i{font-style:normal;color:var(--mute);font-size:13px}
+#fb-body h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:6px 0 10px}
+#fb-body h3{font-size:19px;margin:22px 0 6px}
+#fb-body .sum{font-size:18px;line-height:1.6;background:var(--panel);border-radius:12px;padding:14px 16px}
+#fb-body p{line-height:1.65}
+#fb-body details{border-top:1px solid var(--line);padding:10px 0}
+#fb-body summary{font-weight:700;cursor:pointer;min-height:32px}
+#fb-body .eg-r a{display:block;padding:8px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+#fb-body .eg-r a b{color:var(--gilt)}
+.kl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}.kl .card{margin:0}.kl h3{margin:0 0 2px;font-size:19px}.kl .age{color:var(--mute);font-size:14px;margin:0 0 10px}.kl .lk{display:flex;flex-direction:column;gap:6px}.kl .lk a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;min-height:44px}.kl .lk a:hover{background:var(--bg)}.kl .soon{color:var(--mute);font-size:14px}.kwk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+.mlk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.mlk a{padding:9px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;background:var(--bg)}
+.sumc h3{margin:0 0 4px;font-size:20px}.sumc .tag2{display:inline-block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--gilt);font-weight:700;margin-bottom:4px}.sumc p{margin:8px 0}.sumd{margin:10px 0 0;padding:0;list-style:none}.sumd li{border-top:1px solid var(--line);padding:9px 0}.sumd b{display:block}.sumd span{color:var(--mute);font-size:13px}.sumk{background:var(--bg);border-left:4px solid var(--gilt);padding:8px 12px;border-radius:6px}.sumq{margin:6px 0 0 1.2em;padding:0}
+.credit{font-size:12px;color:var(--mute);margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr)}.wrow .og,.wrow .num{text-align:start}.st-top h3{font-size:24px}}
+@media(max-width:600px){.page h2{font-size:32px}#text{font-size:19px}details.bk summary{grid-template-columns:7em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:reduce){.v,#study{transition:none}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <svg class="ribbon" viewBox="0 0 22 64" aria-hidden="true"><path d="M0 0h22v64l-11-9-11 9z" fill="#b8892d"/><path d="M0 0h4v60l-4 4z" fill="#000" opacity=".15"/></svg>
+  <h1>Bible Study</h1>
+  <p>King James Version · notes, highlights, SOAP journal, memory verses, reading plan · <span id="sync">Saved on this device</span></p>
+  <nav id="tabs">
+    <a href="#read">Read</a><a href="#search">Search</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a><a href="#plan">Reading plan</a><a href="#ss">Sabbath School</a><a href="#sum">Summaries</a><a href="#kids">Children</a><a href="#fb">Beliefs</a><a href="#egw">EGW Library</a>
+  </nav>
+</header>
+<main>
+<section class="view" id="v-read">
+  <div class="bar">
+    <select id="ver" aria-label="Bible version"><option value="kjv">KJV</option><option value="sw">Kiswahili (Neno)</option><option value="par">KJV + Kiswahili</option></select>
+    <select id="book" aria-label="Book"></select>
+    <select id="chap" aria-label="Chapter"></select>
+    <form id="goform" style="display:flex;gap:8px"><input type="text" id="go" placeholder="Go to, e.g. Rom 8:28" aria-label="Go to reference" style="width:13em"><button class="btn">Go</button></form>
+    <button class="btn ghost" id="lines" aria-pressed="false">Verse per line</button>
+    <button class="btn ghost" id="multi" aria-pressed="false">Select several</button>
+    <button class="btn" id="markread" aria-pressed="false">Mark chapter read</button>
+  </div>
+  <div class="grid">
+    <article class="page">
+      <h2 id="title">Loading the Bible…</h2>
+      <p class="sub" id="subt">Tap a verse to study it word by word with commentary.</p>
+      <p class="vlinks" id="vlinks"></p>
+      <div id="text"></div>
+      <div class="pager"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button></div>
+      <p class="credit" id="swcredit" hidden>Kiswahili: Biblica® Toleo Wazi Neno: Bibilia Takatifu™ (Open Kiswahili Contemporary Version) © 2015 Biblica, Inc., used under the CC BY-SA 4.0 licence.</p>
+    </article>
+    <aside>
+      <div class="card" id="helper">
+        <h3>Study helper</h3>
+        <p class="muted" id="hscope">Works on the selected verses, or the whole chapter.</p>
+        <div class="chips" id="hchips"></div>
+        <form id="askform" style="display:flex;gap:6px;margin-bottom:10px"><input type="text" id="askq" placeholder="Ask about this passage" aria-label="Question" style="flex:1"><button class="btn pri">Ask</button></form>
+        <div class="out" id="hout"><p class="muted">Answers draw on the passage text shown here. Check every reference before you teach from it.</p></div>
+        <div class="row" id="hact" hidden><button class="btn ghost" id="hcopy">Copy</button><button class="btn" id="hjournal">Save to journal</button></div>
+      </div>
+      <div class="card"><h3>Notes in this chapter</h3><div class="notelist" id="notelist"></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="view" id="v-search" hidden>
+  <form class="bar" id="sform">
+    <input type="search" id="q" placeholder="Word or phrase, e.g. Sabbath, Sabato, living water" aria-label="Search" style="flex:1 1 260px">
+    <select id="slang" aria-label="Search in"><option value="kjv">KJV</option><option value="sw">Kiswahili (Neno)</option></select>
+    <select id="scope" aria-label="Scope"><option value="all">Whole Bible</option><option value="ot">Old Testament</option><option value="nt">New Testament</option><option value="book">Current book</option></select>
+    <button class="btn pri">Search</button>
+  </form>
+  <p class="muted" id="scount">Search all 31,102 verses in the KJV or in Kiswahili. A reference such as “Daniel 8:14” or “Yohana 3:16” takes you straight there.</p>
+  <div id="sres"></div>
+</section>
+
+<section class="view" id="v-journal" hidden>
+  <div class="cols">
+    <form class="soap card" id="jform">
+      <h3 id="jhead">New SOAP entry</h3>
+      <div class="fields"><div><label for="jdate">Date</label><input type="date" id="jdate" required></div><div><label for="jref">Passage</label><input type="text" id="jref" placeholder="e.g. Psalm 23" required></div></div>
+      <label for="jtitle">Title <span>optional</span></label><input type="text" id="jtitle" style="width:100%">
+      <label for="js">Scripture <span>the verse that spoke to you</span></label><textarea id="js"></textarea>
+      <label for="jo">Observation <span>what does it say and mean?</span></label><textarea id="jo"></textarea>
+      <label for="ja">Application <span>what will I do?</span></label><textarea id="ja"></textarea>
+      <label for="jp">Prayer</label><textarea id="jp"></textarea>
+      <div class="row"><button type="button" class="btn ghost" id="jcancel" hidden>Cancel edit</button><button class="btn pri">Save entry</button></div>
+    </form>
+    <div>
+      <div class="bar"><input type="search" id="jfilter" placeholder="Filter entries" aria-label="Filter entries" style="flex:1"></div>
+      <div id="jlist"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-memory" hidden>
+  <div class="cols">
+    <div>
+      <div class="flash" id="flash"></div>
+      <div class="row" style="justify-content:center" id="fbtns"></div>
+    </div>
+    <div class="card"><h3>Your verses</h3><p class="muted">Add verses from the reader. Spaced review: each “Got it” waits longer before it returns.</p><div class="notelist" id="mlist"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-plan" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="bar"><button class="btn pri" id="cont">Continue reading</button><label class="muted" for="pstart">One-year plan started</label><input type="date" id="pstart"></div>
+  <div class="cols"><div><h3 style="font:600 24px Arial,Helvetica,sans-serif">Old Testament</h3><div id="ot"></div></div><div><h3 style="font:600 24px Arial,Helvetica,sans-serif">New Testament</h3><div id="nt"></div></div></div>
+  <div class="card" style="margin-top:28px"><h3>Backup</h3><p class="muted">Copy everything (notes, highlights, journal, verses, progress) as text, or paste a backup to restore it.</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="bcopy">Copy backup</button></div>
+    <textarea id="bpaste" placeholder="Paste a backup here" aria-label="Paste backup"></textarea>
+    <div class="row"><button class="btn" id="brestore">Restore from pasted backup</button></div></div>
+</section>
+<section class="view" id="v-ss" hidden>
+  <div class="ss-card">
+    <p class="muted" id="ss-q" style="margin:0"></p>
+    <h2 id="ss-title" class="ss-h"></h2>
+    <p id="ss-sub" class="muted" style="margin:0 0 14px"></p>
+    <div class="row" style="justify-content:flex-start">
+      <a class="btn pri ss-a" id="ss-en" target="_blank" rel="noopener">Read today’s lesson</a>
+      <a class="btn ss-a" id="ss-sw" target="_blank" rel="noopener">Soma somo la leo (Kiswahili)</a>
+      <a class="btn ghost ss-a" id="ss-net" target="_blank" rel="noopener">Whole week on Sabbath School Net</a>
+    </div>
+  </div>
+  <div class="bar" style="margin-top:18px"><button class="btn" id="ss-prev">← Previous week</button><button class="btn" id="ss-today">This week</button><button class="btn" id="ss-next">Next week →</button></div>
+  <div id="ss-today-ans"></div>
+  <div class="kwk" id="ss-mission"></div>
+  <div id="ss-days"></div>
+  <div class="card" id="ss-ask" hidden style="margin-top:20px"><h3>Ask about a lesson question</h3><p class="muted">Paste a question from the lesson (or type your own). Claude answers from the Bible texts.</p>
+    <textarea id="ss-askq" placeholder="e.g. Read Joel 2:28-32. What does God promise to do in the last days?"></textarea>
+    <div class="row"><button class="btn pri" id="ss-askgo">Answer</button></div><div class="out" id="ss-askout" style="max-height:none"></div></div>
+  <p class="muted" style="margin-top:18px">Teaching the children’s or youth class? See the <a href="#kids">Children</a> tab for the Alive in Jesus lessons.</p>
+  <p class="credit">The Adult Sabbath School Bible Study Guide is © General Conference of Seventh-day Adventists and may not be reproduced, so it opens in the official Sabbath School reader (Adventech, the General Conference’s app partner), which includes the Ellen G. White notes for each day, and on Sabbath School Net. Lesson numbers are worked out from the date: quarters begin on the Sabbath on or before 1 January, April, July and October.</p>
+</section>
+
+<section class="view" id="v-sum" hidden>
+  <p class="muted" id="sum-q" style="margin:0"></p>
+  <h2 class="ss-h" id="sum-title"></h2>
+  <p class="muted" id="sum-sub" style="margin-top:0"></p>
+  <div class="bar"><button class="btn ghost" id="sum-prev">← Previous week</button><button class="btn ghost" id="sum-now">This week</button><button class="btn ghost" id="sum-next">Next week →</button></div>
+  <div id="sum-body"></div>
+  <p class="credit">These summaries are written for this app in plain words. They are not the official Study Guide or Mission Quarterly text, which are © General Conference of Seventh-day Adventists; read the full lesson and story at the links. Each lesson is studied Saturday to Friday and discussed on the Sabbath that follows, when that Sabbath’s mission story is read.</p>
+</section>
+
+<section class="view" id="v-kids" hidden>
+  <h2 class="ss-h">Alive in Jesus: children’s and youth Sabbath School</h2>
+  <p class="muted">The church’s Sabbath School curriculum for babies through youth. Children and parents read the Bible story a little each day at home, and teachers build Sabbath’s programme on it. Lessons open on the official Alive in Jesus sites.</p>
+  <div class="kwk" id="kids-wk"></div>
+  <div class="kl">
+    <div class="card"><h3>Babies</h3><p class="age">Birth to 12 months</p><div class="lk"><a href="https://babies.aliveinjesus.info/#/parents" target="_blank" rel="noopener">For parents</a><a href="https://babies.aliveinjesus.info/#/teachers" target="_blank" rel="noopener">For teachers</a></div></div>
+    <div class="card"><h3>Beginner</h3><p class="age">1 to 3 years</p><div class="lk"><a href="https://beginner.aliveinjesus.info/students" target="_blank" rel="noopener">For children and parents</a><a href="https://beginner.aliveinjesus.info/teachers" target="_blank" rel="noopener">For teachers</a></div></div>
+    <div class="card"><h3>Kindergarten</h3><p class="age">4 to 6 years</p><div class="lk"><a href="https://kindergarten.aliveinjesus.info/students" target="_blank" rel="noopener">For children and parents</a><a href="https://kindergarten.aliveinjesus.info/teachers" target="_blank" rel="noopener">For teachers</a></div></div>
+    <div class="card"><h3>Primary</h3><p class="age">7 to 9 years</p><div class="lk"><a href="https://primary.aliveinjesus.info/students" target="_blank" rel="noopener">For children and parents</a><a href="https://primary.aliveinjesus.info/teachers" target="_blank" rel="noopener">For teachers</a></div></div>
+    <div class="card"><h3>Junior, Teen and Youth</h3><p class="age">10 to 18 years</p><p class="soon">These levels are still being rolled out. Until they arrive, use the guides your church already has for these classes.</p><div class="lk"><a href="https://aliveinjesus.info/" target="_blank" rel="noopener">Alive in Jesus home and release news</a><a href="https://www.gracelink.net/" target="_blank" rel="noopener">GraceLink (the earlier children’s lessons, still online)</a></div></div>
+    <div class="card"><h3>Mission stories</h3><p class="age">For the children’s mission time</p><div class="lk"><a href="https://adventistmission.org/mission-plus/mission-promotion/for-sabbath-school/childrens-mission-quarterly" target="_blank" rel="noopener">Children’s Mission Quarterly</a><a href="https://adventistmission.org/mission-plus/mission-promotion/for-sabbath-school/youth-and-adult-mission-quarterly" target="_blank" rel="noopener">Youth and Adult Mission Quarterly</a></div></div>
+  </div>
+  <p class="credit">Alive in Jesus is © General Conference of Seventh-day Adventists and may not be reproduced, so this tab links to the official sites rather than copying lessons. The lesson-week count assumes the children’s quarter follows the same calendar as the adult quarter; if a quarterly’s dates differ, follow the quarterly. On the site, open your level, then Students (or Teachers), the quarter, and the week; tap “Read” to see Days 1 to 7.</p>
+</section>
+
+<section class="view" id="v-fb" hidden>
+  <div id="fb-list"></div>
+  <div id="fb-one" hidden>
+    <div class="bar"><button class="btn" id="fb-back">← All beliefs</button><button class="btn ghost" id="fb-prev">← Previous</button><button class="btn ghost" id="fb-next">Next →</button></div>
+    <div id="fb-body"></div>
+  </div>
+</section>
+
+<section class="view" id="v-egw" hidden>
+  <div id="lib-list">
+    <div class="bar"><input type="search" id="lib-filter" placeholder="Find a book, e.g. Desire of Ages, Testimonies" aria-label="Find a book" style="flex:1 1 260px"></div>
+    <div id="lib-cont"></div>
+    <div id="lib-books"></div>
+    <p class="credit">Ellen G. White’s works published before 1931 (public domain). The nine main books (marked “standard references”) are proofread texts with the page.paragraph references used in Adventist citation. The rest are OCR text from scans of the original editions on Internet Archive and Project Gutenberg and may contain recognition errors; each page links to its scan. Works first published after her death (Selected Messages, Evangelism, Last Day Events, the SDA Bible Commentary comments and others) are still under copyright: open them on <a href="https://egwwritings.org/" target="_blank" rel="noopener">EGW Writings</a>.</p>
+  </div>
+  <div id="lib-book" hidden>
+    <div class="bar"><button class="btn" id="lib-back">← All books</button><span class="muted" id="lib-meta"></span></div>
+    <h2 class="ss-h" id="lib-title"></h2>
+    <div class="bar">
+      <select id="lib-ch" aria-label="Chapter"></select>
+      <form id="lib-goform" style="display:flex;gap:8px"><input type="text" id="lib-go" placeholder="Page" aria-label="Go to page" style="width:7em"><button class="btn">Go</button></form>
+      <form id="lib-sform" style="display:flex;gap:8px;flex:1 1 220px"><input type="search" id="lib-q" placeholder="Search in this book" aria-label="Search in this book" style="flex:1"><button class="btn">Search</button></form>
+    </div>
+    <div id="lib-res"></div>
+    <div id="lib-text"></div>
+    <div class="pager" style="max-width:none"><button class="btn" id="lib-prev">← Previous</button><button class="btn" id="lib-next">Next →</button></div>
+  </div>
+</section>
+</main>
+
+<div id="selbar" hidden>
+  <span class="lab" id="sellab"></span>
+  <button class="sw sw1" data-h="1" aria-label="Yellow highlight">A</button><button class="sw sw2" data-h="2" aria-label="Blue highlight">A</button><button class="sw sw3" data-h="3" aria-label="Pink highlight">A</button><button class="sw sw4" data-h="4" aria-label="Green highlight">A</button><button data-h="0">Clear</button>
+  <button id="snote">Note</button><button id="smem">Memorise</button><button id="sjour">Journal</button><button id="scopy">Copy</button><button id="sx" aria-label="Clear selection">Done</button>
+</div>
+
+<aside id="study" hidden aria-label="Verse study">
+  <div class="st-head">
+    <div class="st-top"><h3 id="st-ref"></h3><button id="st-prev" aria-label="Previous verse">‹</button><button id="st-next" aria-label="Next verse">›</button><button id="st-close" aria-label="Close study">✕</button></div>
+    <p class="st-verse" id="st-verse"></p>
+    <p class="st-sw" id="st-sw" hidden></p>
+    <p class="st-links" id="st-links"></p>
+    <div class="st-acts"><button class="sw sw1" data-sh="1" aria-label="Yellow highlight">A</button><button class="sw sw2" data-sh="2" aria-label="Blue highlight">A</button><button class="sw sw3" data-sh="3" aria-label="Pink highlight">A</button><button class="sw sw4" data-sh="4" aria-label="Green highlight">A</button><button data-sh="0">Clear</button><button id="st-note">Note</button><button id="st-mem">Memorise</button><button id="st-jour">Journal</button><button id="st-copy">Copy</button></div>
+
+  </div>
+  <div class="st-tabs" role="tablist"><button role="tab" data-tab="words">Word by word</button><button role="tab" data-tab="comm">Commentary</button><button role="tab" data-tab="egw">Ellen G. White</button><button role="tab" data-tab="ai">Study notes</button><button id="st-close2" aria-label="Close study" style="flex:0 0 44px">✕</button></div>
+  <div id="st-body"></div>
+</aside>
+
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <h3 id="mtitle"></h3><p class="q" id="mq"></p><textarea id="mtext" style="min-height:140px"></textarea>
+  <div class="row"><button class="btn ghost" id="mdel">Delete note</button><button class="btn ghost" id="mcancel">Cancel</button><button class="btn pri" id="msave">Save</button></div>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let B=null;const TOTAL=1189;
+const KEYS=['hl','notes','progress','memory','journal','prefs'];
+const S={hl:{},notes:{},progress:{},memory:[],journal:[],prefs:{b:42,c:3,lines:false,start:null}};
+const T={};
+for(const k of KEYS){try{const v=localStorage.getItem('bs.'+k);if(v)S[k]=k==='prefs'?{...S.prefs,...JSON.parse(v)}:JSON.parse(v);T[k]=+localStorage.getItem('bs.t.'+k)||0}catch(e){T[k]=0}}
+
+/* ---------- storage: this device + account sync ---------- */
+let db=null,uid=null;const pend={},chain={};
+const setSync=t=>$('#sync').textContent=t;
+function local(k){try{localStorage.setItem('bs.'+k,JSON.stringify(S[k]));localStorage.setItem('bs.t.'+k,String(T[k]))}catch(e){}}
+function save(k){T[k]=Date.now();local(k);if(!db)return;clearTimeout(pend[k]);
+  pend[k]=setTimeout(()=>{chain[k]=(chain[k]||Promise.resolve()).then(()=>db.doc(`data/users/${uid}/${k}`).set({v:S[k],t:T[k]})).then(()=>setSync('Synced to your account')).catch(e=>setSync(e&&e.code==='quota_exceeded'?'Account storage full; saved on this device':'Saved on this device; sync paused'))},900)}
+(async()=>{try{if(!window.claude||!claude.use)return;const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;
+  db=d;uid=id;setSync('Syncing…');const timer=setTimeout(()=>setSync('Account not reachable yet; saved on this device'),10000);
+  for(const k of KEYS){const snap=await db.doc(`data/users/${uid}/${k}`).get();const r=snap.exists?snap.data():null;
+    if(r&&r.v!==undefined&&(r.t||0)>=T[k]){S[k]=k==='prefs'?{...S.prefs,...r.v}:JSON.parse(JSON.stringify(r.v));T[k]=r.t||0;local(k)}
+    else if(T[k]>0){T[k]--;save(k)}}
+  clearTimeout(timer);setSync('Synced to your account');if(B)renderAll()}catch(e){db=null;setSync('Saved on this device')}})();
+
+/* ---------- references ---------- */
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const ALIAS={psalm:'Psalms',ps:'Psalms',song:'Song of Solomon',sos:'Song of Solomon',canticles:'Song of Solomon',jn:'John',jhn:'John',mk:'Mark',mt:'Matthew',lk:'Luke',rev:'Revelation',revelations:'Revelation',phil:'Philippians',php:'Philippians',jud:'Jude',judg:'Judges',jas:'James'};
+function findBook(n){const k=norm(n);if(!k)return -1;if(ALIAS[k])return B.findIndex(b=>b[0]===ALIAS[k]);
+  let i=B.findIndex(b=>norm(b[0])===k);if(i<0&&SW)i=SW.findIndex(b=>norm(b[0])===k);if(i<0)i=B.findIndex(b=>norm(b[0]).startsWith(k));if(i<0&&SW)i=SW.findIndex(b=>norm(b[0]).startsWith(k));return i}
+function parseRef(s){const m=s.trim().match(/^((?:[1-3]\s*)?[a-z][a-z .]*?)\s*(\d+)(?:\s*[:.]\s*(\d+))?\s*$/i);if(!m)return null;
+  const b=findBook(m[1]);if(b<0)return null;const c=+m[2];if(c<1||c>B[b][1].length)return null;const v=m[3]?+m[3]:0;if(v>B[b][1][c-1].length)return null;return{b,c,v}}
+function rangeRef(b,c,vs){vs=[...vs].sort((a,z)=>a-z);const parts=[];let st=vs[0],pr=vs[0];
+  for(const v of vs.slice(1).concat([null])){if(v===pr+1){pr=v;continue}parts.push(st===pr?st:`${st}–${pr}`);st=pr=v}
+  return `${B[b][0]} ${c}:${parts.join(', ')}`}
+
+/* ---------- reader ---------- */
+let sel=new Set();
+let SW=null;const swLoad=()=>SW?Promise.resolve(SW):getJ('sw/neno.json').then(d=>SW=d);
+const VER=()=>(S.prefs.ver!=='kjv'&&SW)?S.prefs.ver||'kjv':'kjv';
+const USFM='GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
+const BG=(b,c,v,ver)=>`https://www.biblegateway.com/passage/?search=${encodeURIComponent(`${B[b][0]} ${c}${v?':'+v:''}`)}&version=${ver}`;
+const YV=(id,ab,b,c,v)=>`https://www.bible.com/bible/${id}/${USFM[b]}.${c}${v?'.'+v:''}.${ab}`;
+const OTHER=[['NKJV',(b,c,v)=>BG(b,c,v,'NKJV')],['Good News',(b,c,v)=>BG(b,c,v,'GNT')],['Swahili Union (SUV)',(b,c,v)=>YV(164,'SUV',b,c,v)],['Habari Njema',(b,c,v)=>YV(74,'BHN',b,c,v)],['Revised Union (SRUV)',(b,c,v)=>YV(1818,'SRUV',b,c,v)]];
+const linkRow=(b,c,v)=>OTHER.map(([n,f])=>`<a href="${esc(f(b,c,v))}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
+const bname=b=>{const v=VER();return v==='sw'?SW[b][0]:v==='par'?`${B[b][0]} · ${SW[b][0]}`:B[b][0]};
+function vtext(b,c,v){const m=VER(),k=B[b][1][c-1][v-1],w=SW?SW[b][1][c-1][v-1]:'';return m==='sw'?w:m==='par'?`${k}\n${w}`:k}
+const vlabel=()=>({kjv:'KJV',sw:'Neno',par:'KJV / Neno'})[VER()];
+function fillSelects(){$('#book').innerHTML=B.map((b,i)=>`<option value="${i}">${esc(bname(i))}</option>`).join('');}
+function go(b,c,v){S.prefs.b=b;S.prefs.c=c;sel.clear();save('prefs');if(location.hash!=='#read')location.hash='read';route();
+  if(v){sel.add(v);renderRead();setTimeout(()=>{const el=document.querySelector(`.v[data-v="${v}"]`);if(el)el.scrollIntoView({block:'center'})},30)}else scrollTo(0,0)}
+function renderRead(){if(!B)return;if(S.prefs.ver&&S.prefs.ver!=='kjv'&&!SW){swLoad().then(()=>{fillSelects();renderRead()}).catch(()=>{S.prefs.ver='kjv';renderRead()})}
+  const{b,c}=S.prefs,ch=B[b][1][c-1],mode=VER();$('#ver').value=S.prefs.ver||'kjv';if($('#book').options.length&&$('#book').options[b].textContent!==bname(b))fillSelects();
+  $('#book').value=b;$('#chap').innerHTML=B[b][1].map((_,i)=>`<option value="${i+1}">Chapter ${i+1}</option>`).join('');$('#chap').value=c;
+  $('#title').textContent=mode==='sw'?`${SW[b][0]} ${c}`:mode==='par'?`${B[b][0]} ${c} · ${SW[b][0]} ${c}`:`${B[b][0]} ${c}`;$('#vlinks').innerHTML=`Read ${esc(B[b][0])} ${c} in ${linkRow(b,c,0)}`;$('#swcredit').hidden=mode==='kjv';$('#subt').textContent=`${ch.length} verses · ${b<39?'Old':'New'} Testament`;
+  const t=$('#text');t.className=S.prefs.lines||mode==='par'?'lines':'';$('#lines').setAttribute('aria-pressed',!!S.prefs.lines);
+  t.innerHTML=ch.map((x,i)=>{const id=`${b}:${c}:${i+1}`,h=S.hl[id];return `<span class="v${h?' h-'+h:''}${sel.has(i+1)?' sel':''}" data-v="${i+1}" tabindex="0" role="button" aria-pressed="${sel.has(i+1)}"><sup>${i+1}</sup>${mode==='sw'?esc(SW[b][1][c-1][i]):esc(x)}${mode==='par'?`<span class="swv">${esc(SW[b][1][c-1][i])}</span>`:''}${S.notes[id]?'<i class="nm" title="Has a note"></i>':''} </span>`}).join('');
+  const rd=!!S.progress[`${b}:${c}`];$('#markread').setAttribute('aria-pressed',rd);$('#markread').textContent=rd?'Chapter read':'Mark chapter read';
+  $('#prev').disabled=b===0&&c===1;$('#next').disabled=b===65&&c===22;
+  const ns=ch.map((_,i)=>i+1).filter(v=>S.notes[`${b}:${c}:${v}`]);
+  $('#notelist').innerHTML=ns.length?ns.map(v=>`<button data-nv="${v}"><b>Verse ${v}</b><br>${esc(S.notes[`${b}:${c}:${v}`])}</button>`).join(''):'<p class="muted">No notes yet. Select a verse and choose Note.</p>';
+  const n=sel.size;$('#selbar').hidden=!n||!$('#study').hidden;if(n)$('#sellab').textContent=rangeRef(b,c,sel);
+  $('#hscope').textContent=n?`Working on ${rangeRef(b,c,sel)}.`:`Working on the whole of ${B[b][0]} ${c}. Select verses to narrow it.`}
+function step(d){let{b,c}=S.prefs;c+=d;if(c<1){if(!b)return;b--;c=B[b][1].length}else if(c>B[b][1].length){if(b===65)return;b++;c=1}go(b,c)}
+const selText=()=>{const{b,c}=S.prefs;return[...sel].sort((a,z)=>a-z).map(v=>`${v} ${vtext(b,c,v)}`).join(VER()==='par'?'\n':' ')};
+$('#ver').onchange=e=>{S.prefs.ver=e.target.value;save('prefs');if(e.target.value!=='kjv')swLoad().then(()=>{fillSelects();renderRead()},()=>{$('#subt').textContent='The Kiswahili text could not load. Check your connection.'});else{fillSelects();renderRead()}};
+
+let multi=false;
+$('#text').addEventListener('click',e=>{const el=e.target.closest('.v');if(!el)return;const v=+el.dataset.v;
+  if(multi||e.shiftKey||e.ctrlKey||e.metaKey){if(!multi){multi=true;$('#multi').setAttribute('aria-pressed','true')}sel.has(v)?sel.delete(v):sel.add(v);renderRead();return}
+  openStudy(S.prefs.b,S.prefs.c,v)});
+$('#multi').onclick=()=>{multi=!multi;$('#multi').setAttribute('aria-pressed',multi);if(!multi)sel.clear();closeStudy(true);renderRead()};
+$('#text').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.v')){e.preventDefault();e.target.click()}});
+$('#book').onchange=e=>go(+e.target.value,1);$('#chap').onchange=e=>go(S.prefs.b,+e.target.value);
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#lines').onclick=()=>{S.prefs.lines=!S.prefs.lines;save('prefs');renderRead()};
+$('#markread').onclick=()=>{const k=`${S.prefs.b}:${S.prefs.c}`;S.progress[k]?delete S.progress[k]:S.progress[k]=today();save('progress');renderRead()};
+$('#goform').onsubmit=e=>{e.preventDefault();const r=parseRef($('#go').value);if(!r){$('#go').setCustomValidity('Try a form like John 3:16');$('#go').reportValidity();return}$('#go').setCustomValidity('');$('#go').value='';go(r.b,r.c,r.v)};
+$('#go').oninput=()=>$('#go').setCustomValidity('');
+document.addEventListener('keydown',e=>{if(location.hash.replace('#','')!=='read'&&location.hash)return;if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||!$('#modal').hidden)return;
+  if(!$('#study').hidden){if(e.key==='Escape')closeStudy();if(e.key==='ArrowLeft')stepVerse(-1);if(e.key==='ArrowRight')stepVerse(1);return}if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);if(e.key==='Escape'){sel.clear();renderRead()}});
+
+/* selection actions */
+document.querySelectorAll('#selbar [data-h]').forEach(btn=>btn.onclick=()=>{const{b,c}=S.prefs,h=btn.dataset.h;for(const v of sel){const id=`${b}:${c}:${v}`;h==='0'?delete S.hl[id]:S.hl[id]=h}save('hl');sel.clear();renderRead()});
+$('#sx').onclick=()=>{sel.clear();renderRead()};
+$('#scopy').onclick=async()=>{const{b,c}=S.prefs;try{await navigator.clipboard.writeText(`${rangeRef(b,c,sel)} (${vlabel()})\n${selText()}`);$('#scopy').textContent='Copied'}catch(e){$('#scopy').textContent='Copy blocked'}setTimeout(()=>$('#scopy').textContent='Copy',1500)};
+function addMemory(b,c,vs){vs=[...vs].sort((a,z)=>a-z);const key=`${b}:${c}:${vs.join(',')}`;
+  if(!S.memory.some(m=>m.key===key)){S.memory.push({key,ref:rangeRef(b,c,vs)+(VER()==='kjv'?'':` (${vlabel()})`),text:vs.map(v=>vtext(b,c,v)).join(' '),box:0,due:today()});save('memory')}}
+const flashBtn=(el,t,back)=>{el.textContent=t;setTimeout(()=>el.textContent=back,1500)};
+$('#smem').onclick=()=>{addMemory(S.prefs.b,S.prefs.c,sel);flashBtn($('#smem'),'Added','Memorise')};
+$('#sjour').onclick=()=>{const{b,c}=S.prefs;startJournal({ref:rangeRef(b,c,sel),s:selText()});sel.clear()};
+let noteV=null;
+function openNote(v){const{b,c}=S.prefs;noteV=v;$('#mtitle').textContent=`Note on ${B[b][0]} ${c}:${v}`;$('#mq').textContent=B[b][1][c-1][v-1];$('#mtext').value=S.notes[`${b}:${c}:${v}`]||'';$('#mdel').hidden=!S.notes[`${b}:${c}:${v}`];$('#modal').hidden=false;$('#mtext').focus()}
+$('#snote').onclick=()=>openNote(Math.min(...sel));
+$('#notelist').onclick=e=>{const x=e.target.closest('[data-nv]');if(x)openNote(+x.dataset.nv)};
+const closeM=()=>{$('#modal').hidden=true};
+$('#mcancel').onclick=closeM;$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+$('#modal').addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+$('#msave').onclick=()=>{const{b,c}=S.prefs,id=`${b}:${c}:${noteV}`,t=$('#mtext').value.trim();t?S.notes[id]=t:delete S.notes[id];save('notes');closeM();sel.clear();renderRead()};
+$('#mdel').onclick=()=>{if($('#mdel').dataset.arm){const{b,c}=S.prefs;delete S.notes[`${b}:${c}:${noteV}`];save('notes');delete $('#mdel').dataset.arm;$('#mdel').textContent='Delete note';closeM();renderRead()}else{$('#mdel').dataset.arm=1;$('#mdel').textContent='Tap again to delete';setTimeout(()=>{delete $('#mdel').dataset.arm;$('#mdel').textContent='Delete note'},3000)}};
+
+/* ---------- study helper ---------- */
+const TASKS=[['Background','Give the historical, cultural and literary background: author, audience, setting, and where this sits in the book’s flow.'],
+ ['Key words','Pick 4–6 key words and explain the underlying Hebrew or Greek word (transliterated, with Strong’s number if you are confident), its range of meaning, and how it is used elsewhere.'],
+ ['Cross-references','List 8–12 cross-references (book chapter:verse) that illuminate this passage, each with one line on the connection.'],
+ ['Discussion questions','Write 8 Sabbath School discussion questions moving from observation to interpretation to personal application.'],
+ ['Sermon outline','Draft a sermon outline: title, central idea, three main points each with supporting texts, an illustration idea and an appeal.'],
+ ['Summary','Summarise the passage in 5 bullet points, then state its central truth in one sentence.']];
+$('#hchips').innerHTML=TASKS.map((t,i)=>`<button class="btn" data-t="${i}">${t[0]}</button>`).join('');
+let sample=null,ctrl=null,lastAns='',lastRef='';
+(async()=>{try{if(window.claude&&claude.use)sample=await claude.use('sample')}catch(e){}if(!sample){$('#hout').innerHTML='<p class="muted">The study helper isn’t available in this view. Everything else works as normal.</p>';$('#hchips').hidden=true;$('#askform').hidden=true}})();
+function md(s){const L=esc(s).split('\n');let h='',list='';const close=()=>{if(list){h+=`</${list}>`;list=''}};
+  for(let l of L){l=l.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)(.+?)\*/g,'$1<em>$2</em>');
+    let m;if(m=l.match(/^#{1,6}\s+(.*)/)){close();h+=`<h4>${m[1]}</h4>`}
+    else if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${m[1]}</li>`}
+    else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=='ol'){close();h+='<ol>';list='ol'}h+=`<li>${m[1]}</li>`}
+    else if(l.trim()){close();h+=`<p>${l}</p>`}}close();return h}
+async function ask(task){if(!sample)return;const{b,c}=S.prefs,ch=B[b][1][c-1];
+  const ref=sel.size?rangeRef(b,c,sel):`${B[b][0]} ${c}`,text=(sel.size?selText():ch.map((x,i)=>`${i+1} ${x}`).join(' ')).slice(0,9000);
+  const prompt=`You are a careful Bible study assistant helping a Seventh-day Adventist church elder prepare personal study, Sabbath School teaching and sermons.
+
+Task: ${task}
+
+Passage (King James Version) — ${ref}:
+${text}
+
+Rules:
+- Ground everything in the passage and in Scripture; quote Scripture only from the KJV and give book chapter:verse for every reference.
+- Where Seventh-day Adventist understanding is relevant (e.g. Sabbath, sanctuary, prophecy, state of the dead), state it fairly and note where other Christians differ.
+- Do not quote Ellen G. White verbatim and do not invent page numbers. If a Spirit of Prophecy reading would help, name the book and chapter only and add “verify at egwwritings.org”.
+- If you are unsure of a fact (dates, word meanings, Strong’s numbers), say so rather than guess.
+- Plain Markdown: short headings, bullet or numbered lists, under 450 words.`;
+  if(ctrl)ctrl.abort();ctrl=new AbortController();const out=$('#hout');out.innerHTML='<p class="muted">Thinking…</p>';$('#hact').hidden=true;lastRef=ref;
+  try{const r=await sample(prompt,{signal:ctrl.signal,modelTier:'default',onText:({text})=>{out.innerHTML=md(text)}});lastAns=r.text;out.innerHTML=md(r.text)+(r.truncated?'<p class="muted">Answer was cut short.</p>':'');$('#hact').hidden=false}
+  catch(e){if(e&&e.name==='AbortError')return;const code=e&&e.code;out.innerHTML=`<p class="muted">${code==='rate_limited'?'Too many requests just now. Wait a minute and try again.':code==='not_granted'?'The study helper isn’t permitted in this view.':'The helper couldn’t answer this time. Try again.'}</p>`;if(code==='not_granted'){$('#hchips').hidden=true;$('#askform').hidden=true}}}
+$('#hchips').onclick=e=>{const x=e.target.closest('[data-t]');if(x)ask(TASKS[+x.dataset.t][1])};
+$('#askform').onsubmit=e=>{e.preventDefault();const q=$('#askq').value.trim();if(q)ask('Answer this question about the passage: '+q)};
+$('#hcopy').onclick=async()=>{try{await navigator.clipboard.writeText(`${lastRef}\n\n${lastAns}`);$('#hcopy').textContent='Copied'}catch(e){$('#hcopy').textContent='Copy blocked'}setTimeout(()=>$('#hcopy').textContent='Copy',1500)};
+$('#hjournal').onclick=()=>startJournal({ref:lastRef,o:lastAns});
+
+/* ---------- verse study ---------- */
+const JC={};const getJ=u=>JC[u]||(JC[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()}).catch(e=>{delete JC[u];throw e}));
+const st={b:0,c:1,v:1,tab:'words',il:false,open:null};
+let VB=null,VC=null,VV=null;
+function vindex(){if(VB)return;let n=0;B.forEach(bk=>bk[1].forEach(ch=>n+=ch.length));VB=new Uint8Array(n);VC=new Uint8Array(n);VV=new Uint8Array(n);let i=0;
+  B.forEach((bk,b)=>bk[1].forEach((ch,c)=>ch.forEach((_,v)=>{VB[i]=b;VC[i]=c+1;VV[i]=v+1;i++})))}
+const COMM=[['jfb','Jamieson-Fausset-Brown'],['clarke','Adam Clarke'],['mhc','Matthew Henry']];
+function openStudy(b,c,v,tab){if(S.prefs.b!==b||S.prefs.c!==c){S.prefs.b=b;S.prefs.c=c;save('prefs');if(location.hash!=='#read')location.hash='read'}
+  v=Math.max(1,Math.min(v||1,B[b][1][c-1].length));Object.assign(st,{b,c,v});if(tab)st.tab=tab;st.open=null;
+  sel=new Set([v]);$('#study').hidden=false;document.body.classList.add('studying');renderRead();
+  const el=document.querySelector(`.v[data-v="${v}"]`);if(el&&innerWidth>=1240)el.scrollIntoView({block:'nearest'});else if(el)el.scrollIntoView({block:'center'});
+  renderStudy()}
+function closeStudy(keep){if($('#study').hidden)return;$('#study').hidden=true;document.body.classList.remove('studying');if(!keep){sel.clear();renderRead()}}
+function stepVerse(d){let{b,c,v}=st;v+=d;if(v<1){if(c>1){c--}else if(b>0){b--;c=B[b][1].length}else return;v=B[b][1][c-1].length}
+  else if(v>B[b][1][c-1].length){if(c<B[b][1].length){c++}else if(b<65){b++;c=1}else return;v=1}openStudy(b,c,v)}
+function renderStudy(){const{b,c,v}=st;$('#st-ref').textContent=`${B[b][0]} ${c}:${v}`;$('#st-verse').textContent=B[b][1][c-1][v-1];$('#st-links').innerHTML='Compare: '+linkRow(b,c,v);$('#st-sw').hidden=true;swLoad().then(()=>{if(st.b===b&&st.c===c&&st.v===v){$('#st-sw').textContent='Kiswahili (Neno): '+SW[b][1][c-1][v-1];$('#st-sw').hidden=false}},()=>{});
+  document.querySelectorAll('.st-tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===st.tab));
+  {const sp=$('#study'),tb=document.querySelector('.st-tabs');if(st.open==='tab'){if(sp.scrollTop>tb.offsetTop)sp.scrollTop=tb.offsetTop}else sp.scrollTop=0;st.open=null}({words:renderWords,comm:renderComm,egw:renderEGW,ai:renderAI})[st.tab]()}
+const fail=e=>{$('#st-body').innerHTML='<p class="muted">This study data couldn’t load. Check your connection and try again.</p>'};
+const lexOf=(n,LH,LG)=>(n[0]==='H'?LH:LG)[n];
+function outline(a){return '<ul>'+a.map(x=>Array.isArray(x)?outline(x):`<li>${esc(x)}</li>`).join('')+'</ul>'}
+async function renderWords(){const{b,c,v}=st,body=$('#st-body');body.innerHTML='<p class="muted">Loading words…</p>';
+  try{const[W,LH,LG]=await Promise.all([getJ(`w/${b}.json`),getJ('lexH.json'),getJ('lexG.json')]);if(st.b!==b||st.c!==c||st.v!==v||st.tab!=='words')return;
+  const toks=W.k[c-1][v-1]||[],il=W.i[c-1][v-1],used=new Set(),heb=b<39;
+  const formOf=n=>{if(!il)return'';const i=il.findIndex((w,j)=>w[2]===n&&!used.has(j));if(i<0)return'';used.add(i);return il[i][0]};
+  let h=`<div class="seg" role="group" aria-label="Word order"><button data-il="0" aria-pressed="${!st.il}">KJV order</button><button data-il="1" aria-pressed="${st.il}">${heb?'Hebrew':'Greek'} order</button></div>`;
+  if(!st.il){h+=toks.filter(t=>Array.isArray(t)).map((t,i)=>{const n=t[1][0],L=lexOf(n,LH,LG)||[],f=formOf(n),dim=/^(H853|G3588)$/.test(n);
+      return `<button class="wrow${dim?' dim':''}" data-n="${esc(n)}" data-f="${esc(f)}" aria-expanded="false"><span class="en">${esc(t[0]||'(untranslated)')}</span><span class="og" lang="${heb?'he':'grc'}">${esc(f||L[0]||'')}</span><span class="tr">${esc(L[0]||'')}${L[1]?' · '+esc(L[1]):''}</span><span class="num">${esc(t[1].join(' + '))}</span><span class="df">${esc((L[4]||'').slice(0,160))}</span></button><div class="wdet" hidden></div>`}).join('')||'<p class="muted">No word data for this verse.</p>'}
+  else if(il){h+=`<div class="il${heb?' rtl':''}">${il.map((w,i)=>`<button class="ilw" data-n="${esc(w[2])}" data-f="${esc(w[0])}" data-i="${i}" aria-pressed="false"><b lang="${heb?'he':'grc'}">${esc(w[0])}</b><span>${esc(w[1]||'—')}</span><i>${esc(w[2])}</i></button>`).join('')}</div><div class="wdet" id="ildet" hidden></div>`}
+  else h+=`<p class="muted">The ${heb?'Hebrew':'Greek'} word order isn’t available for this verse. Use KJV order.</p>`;
+  h+=`<p class="credit">Tap a word for its full entry and every verse where it appears. Lexicon: Strong’s Hebrew and Greek dictionaries (Open Scriptures, CC BY-SA) with expanded definitions; KJV Strong’s tagging and interlinear: public domain / CC0.</p>`;
+  body.innerHTML=h}catch(e){fail(e)}}
+async function wordDetail(box,n,f){box.hidden=false;box.innerHTML='<p class="muted">Loading…</p>';
+  try{const[LH,LG,CO]=await Promise.all([getJ('lexH.json'),getJ('lexG.json'),getJ('conc.json')]);const L=lexOf(n,LH,LG)||[];vindex();
+  let p=0;const occ=(CO[n]||'').split(',').filter(Boolean).map(x=>p+=parseInt(x,16));
+  box.innerHTML=`<div class="big" lang="${n[0]==='H'?'he':'grc'}">${esc(L[0]||f||n)}</div><p class="muted">${esc(n)}${L[1]?' · '+esc(L[1]):''}${L[2]?' · pronounced '+esc(L[2]):''}</p>
+   ${f&&f!==L[0]?`<h4>Form in this verse</h4><p lang="${n[0]==='H'?'he':'grc'}" style="font-size:20px">${esc(f)}</p>`:''}
+   ${L[4]?`<h4>Strong’s definition</h4><p>${esc(L[4])}</p>`:''}${L[6]&&L[6].length?`<h4>Range of meaning</h4>${outline(L[6])}`:''}
+   ${L[3]?`<h4>Derivation</h4><p>${esc(L[3])}</p>`:''}${L[5]?`<h4>How the KJV translates it</h4><p>${esc(L[5])}</p>`:''}
+   <h4>Appears in ${occ.length.toLocaleString()} verse${occ.length===1?'':'s'}</h4><div class="occ" data-occ="${esc(n)}"></div>`;
+  const ob=box.querySelector('.occ');let shown=0;const more=()=>{const sl=occ.slice(shown,shown+40);shown+=sl.length;
+    ob.querySelector('.om')?.remove();ob.insertAdjacentHTML('beforeend',sl.map(i=>`<button data-go="${VB[i]}.${VC[i]}.${VV[i]}"${VB[i]===st.b&&VC[i]===st.c&&VV[i]===st.v?' disabled':''}>${esc(B[VB[i]][0])} ${VC[i]}:${VV[i]}</button>`).join('')+(shown<occ.length?`<button class="om">Show ${Math.min(40,occ.length-shown)} more</button>`:''));
+    const om=ob.querySelector('.om');if(om)om.onclick=more};more()}catch(e){box.innerHTML='<p class="muted">Couldn’t load this entry.</p>'}}
+async function renderComm(){const{b,c,v}=st,body=$('#st-body'),a=S.prefs.comm||'jfb';body.innerHTML='<p class="muted">Loading commentary…</p>';
+  try{const d=await getJ(`c/${a}/${b}.json`);if(st.b!==b||st.c!==c||st.v!==v||st.tab!=='comm')return;
+  const ch=d.ch[c]||{e:[],in:''},es=ch.e.filter(x=>x[0]<=v&&v<=x[1]),name=COMM.find(x=>x[0]===a)[1];
+  let h=`<div class="seg" role="group" aria-label="Commentary">${COMM.map(([k,n])=>`<button data-cm="${k}" aria-pressed="${k===a}">${n}</button>`).join('')}</div>`;
+  if(es.length)h+=es.map(([s0,e0,x])=>`<div class="cm"><p class="muted" style="margin:0 0 6px">${name} on ${s0===e0?`verse ${s0}`:`verses ${s0}–${e0}`}</p><div class="cmb${x.length>3000?' clip':''}">${x}</div>${x.length>3000?'<button class="btn ghost cmore">Show the full note</button>':''}</div>`).join('');
+  else{const near=ch.e.filter(x=>x[1]<v).slice(-1).concat(ch.e.filter(x=>x[0]>v).slice(0,1));
+    h+=`<p>${name} has no separate note on verse ${v}.</p>${near.length?`<div class="occ">${near.map(x=>`<button data-go="${b}.${c}.${x[0]}">Note on ${x[0]===x[1]?'v. '+x[0]:'vv. '+x[0]+'–'+x[1]}</button>`).join('')}</div>`:''}<p class="muted">Try another commentator above.</p>`}
+  if(ch.in)h+=`<details class="intro"><summary>${name}: introduction to chapter ${c}</summary><div class="cmb">${ch.in}</div></details>`;
+  if(c===1&&d.bi)h+=`<details class="intro"><summary>${name}: introduction to ${esc(B[b][0])}</summary><div class="cmb">${d.bi}</div></details>`;
+  h+=`<p class="credit">Public-domain commentaries from the CrossWire SWORD modules: Jamieson, Fausset &amp; Brown (1871), Adam Clarke (1810–1826), Matthew Henry’s Complete Commentary (1706–1721). Read them as historic Protestant voices; they are not Adventist sources.</p>`;
+  body.innerHTML=h}catch(e){fail(e)}}
+
+/* Ellen G. White */
+const ntok=s=>s.toLowerCase().replace(/[’']/g,'');
+function egwHTML(t,verse){const marks=[];t.replace(/⟨p\. [^⟩]+⟩/g,(m,o)=>{marks.push([o,o+m.length]);return m});
+  const toks=[];const re=/[A-Za-z’']+/g;let m;while(m=re.exec(t)){const o=m.index;if(marks.some(([a,z])=>o>=a&&o<z))continue;toks.push([o,o+m[0].length,ntok(m[0])])}
+  const vw=(ntok(verse).match(/[a-z]+/g)||[]),N=5,set=new Set();for(let i=0;i+N<=vw.length;i++)set.add(vw.slice(i,i+N).join(' '));
+  const hit=new Array(toks.length).fill(false);
+  if(vw.length<N){const k=vw.join(' ');for(let i=0;i+vw.length<=toks.length;i++)if(toks.slice(i,i+vw.length).map(x=>x[2]).join(' ')===k)for(let j=i;j<i+vw.length;j++)hit[j]=true}
+  else for(let i=0;i+N<=toks.length;i++)if(set.has(toks.slice(i,i+N).map(x=>x[2]).join(' ')))for(let j=i;j<i+N;j++)hit[j]=true;
+  const rng=[];hit.forEach((h,i)=>{if(!h)return;const l=rng[rng.length-1];if(l&&l[1]===i-1)l[1]=i;else rng.push([i,i])});
+  const fmt=(a,z)=>esc(t.slice(a,z)).replace(/⟨p\. ([^⟩]+)⟩/g,'<span class="pm">[p. $1]</span>');
+  const build=(a,z)=>{let h='',pos=a;for(const[i,j]of rng){const s0=toks[i][0],e0=toks[j][1];if(e0<=a||s0>=z)continue;const s1=Math.max(s0,a),e1=Math.min(e0,z);h+=fmt(pos,s1)+'<mark>'+fmt(s1,e1)+'</mark>';pos=e1}return h+fmt(pos,z)};
+  const full=build(0,t.length);if(t.length<=900||!rng.length)return{short:full,full:''};
+  let a=Math.max(0,toks[rng[0][0]][0]-320),z=Math.min(t.length,toks[rng[rng.length-1][1]][1]+380);if(z-a>1400)z=a+1400;
+  a=t.lastIndexOf(' ',a)+1;const zz=t.indexOf(' ',z);z=zz<0?t.length:zz;
+  return{short:(a>0?'… ':'')+build(a,z)+(z<t.length?' …':''),full}}
+const EGWW=q=>`https://egwwritings.org/search?query=${encodeURIComponent(q)}&onlyText=false&langs=en&type=basic&snippet=full&queryType=prefer_exact&order=date&dictionarySearchType=exact`;
+function egwQuery(t,verse){const vn=' '+ntok(verse).replace(/[^a-z]+/g,' ')+' ';const w=t.replace(/⟨p\. [^⟩]+⟩/g,' ').split(/\s+/).filter(Boolean);
+  for(let i=0;i+8<=w.length;i++){const win=w.slice(i,i+8);if(!win.every(x=>/^[A-Za-z][a-z’']*[,;:.!?]?$/.test(x)))continue;const n=' '+ntok(win.join(' ')).replace(/[^a-z]+/g,' ').trim()+' ';if(vn.includes(n))continue;return win.join(' ').replace(/[,;:.!?]$/,'')}
+  return w.slice(0,8).join(' ')}
+const verseQuery=t=>t.replace(/[^A-Za-z’' ]+/g,' ').trim().split(/\s+/).slice(0,10).join(' ');
+const egwCite=(BK,p)=>{const bk=BK[p[0]]||[p[0],'',''];if(bk[2]==='clean')return `${bk[0]}, ${p[0]} ${p[1]}`;return `${bk[0]}${bk[1]?` (${bk[1]})`:''}, ${p[1]===p[2]?'p. '+p[1]:'pp. '+p[1]+'–'+p[2]}`};
+async function renderEGW(){const{b,c,v}=st,body=$('#st-body');body.innerHTML='<p class="muted">Loading Ellen G. White…</p>';
+  try{const[d,BK]=await Promise.all([getJ(`egw/${b}.json`),getJ('egw/books.json')]);if(st.b!==b||st.c!==c||st.v!==v||st.tab!=='egw')return;
+  const k=`${c}:${v}`,ids=d.v[k]||[],n=d.n[k]||0,verse=B[b][1][c-1][v-1];
+  let h=`<p style="margin-top:0"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="${esc(EGWW(verseQuery(verse)))}" target="_blank" rel="noopener">Search all of EGW Writings for this verse ↗</a></p>`;
+  if(!ids.length){const near=Object.keys(d.v).filter(x=>x.startsWith(c+':')).map(x=>+x.split(':')[1]).sort((a,z)=>Math.abs(a-v)-Math.abs(z-v)).slice(0,8).sort((a,z)=>a-z);
+    h+=`<p>No passage was found where Ellen White quotes the words of verse ${v} in the books included here.</p>${near.length?`<p class="muted">Verses in this chapter that she quotes:</p><div class="occ">${near.map(x=>`<button data-go="${b}.${c}.${x}">${esc(B[b][0])} ${c}:${x}</button>`).join('')}</div>`:''}`}
+  else{h+=`<p class="muted" style="margin-top:0">Ellen White quotes this verse in ${n} passage${n===1?'':'s'}${n>ids.length?`; the ${ids.length} most relevant are shown, main books first`:''}. Her quotation of the verse is highlighted.</p>`;
+    EGWFULL.length=0;
+    h+=ids.map((id,i)=>{const p=d.p[id];if(!p)return'';const x=egwHTML(p[3],verse);EGWFULL[i]=x.full;const bk=BK[p[0]]||[];
+      return `<div class="eg"><h4><span>${esc(egwCite(BK,p))}</span>${bk[2]==='ocr'?'<span class="tag">OCR</span>':''}<a href="#egw" data-lib="${esc(p[0])}|${esc(p[1])}">Read in library</a>${/^https:\/\//.test(p[4]||'')?`<a href="${esc(p[4])}" target="_blank" rel="noopener">View page scan</a>`:''}<a href="${esc(EGWW(egwQuery(p[3],verse)))}" target="_blank" rel="noopener">Find on EGW Writings</a></h4><div class="egt" data-i="${i}">${x.short}</div>${x.full?`<button class="btn ghost egmore" data-i="${i}">Show the whole paragraph</button>`:''}</div>`}).join('')}
+  h+=`<p class="credit">Ellen G. White’s works published before 1931 (public domain), from scans of the original editions on Internet Archive and Project Gutenberg. OCR text can contain recognition errors; check quotes against the page scan, or use “Find on EGW Writings” to see the passage there with its standard reference and context, before citing. Page numbers are those of the edition shown, which can differ from standard references (notably The Desire of Ages, 1898). Passages were found by matching her quotations of the KJV wording. Later compilations and the SDA Bible Commentary’s Ellen G. White Comments are still under copyright and are not included.</p>`;
+  body.innerHTML=h}catch(e){fail(e)}}
+const EGWFULL=[];
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+async function renderAI(){const body=$('#st-body');
+  if(!sample){body.innerHTML='<p class="muted">Study notes need the study helper, which isn’t available in this view. Word by word and Commentary still work.</p>';return}
+  body.innerHTML=`<p>Writes a full study of ${esc(B[st.b][0])} ${st.c}:${st.v}, built from this verse’s Hebrew/Greek word data, the three commentaries and the Ellen G. White passages shown in this app, with Bible cross-references and an application.</p><div class="row" style="justify-content:flex-start"><button class="btn pri" id="ai-go">Write study notes</button></div><div class="out" id="ai-out" style="max-height:none"></div><div class="row" id="ai-act" hidden><button class="btn ghost" id="ai-copy">Copy</button><button class="btn" id="ai-jour">Save to journal</button></div>`}
+let aiText='',aiRef='';
+async function runAI(){const{b,c,v}=st,out=$('#ai-out'),ref=`${B[b][0]} ${c}:${v}`;out.innerHTML='<p class="muted">Gathering word data and commentary…</p>';$('#ai-act').hidden=true;
+  try{const[W,LH,LG,EG,BK,...CS]=await Promise.all([getJ(`w/${b}.json`),getJ('lexH.json'),getJ('lexG.json'),getJ(`egw/${b}.json`),getJ('egw/books.json'),...COMM.map(x=>getJ(`c/${x[0]}/${b}.json`))]);
+  const egw=(EG.v[`${c}:${v}`]||[]).slice(0,5).map(id=>{const p=EG.p[id];const x=egwHTML(p[3],B[b][1][c-1][v-1]);return `[${egwCite(BK,p)}] ${strip(x.short).slice(0,1100)}`}).join('\n\n')||'(no passage found where she quotes this verse)';
+  const words=(W.k[c-1][v-1]||[]).filter(t=>Array.isArray(t)&&!/^(H853|G3588)$/.test(t[1][0])).map(t=>{const L=lexOf(t[1][0],LH,LG)||[];return `- "${t[0]}" = ${t[1][0]} ${L[0]||''} (${L[1]||''}): ${(L[4]||'').slice(0,200)}`}).join('\n');
+  const comm=COMM.map(([k,n],i)=>{const es=(CS[i].ch[c]||{e:[]}).e.filter(x=>x[0]<=v&&v<=x[1]);return es.length?`### ${n}\n${strip(es.map(x=>x[2]).join(' ')).slice(0,k==='mhc'?5000:3500)}`:`### ${n}\n(no note on this verse)`}).join('\n\n');
+  const ctx=B[b][1][c-1].slice(Math.max(0,v-4),v+3).map((x,i)=>`${Math.max(1,v-3)+i} ${x}`).join(' ');
+  const prompt=`You are helping a Seventh-day Adventist church elder do a deep study of one Bible verse for personal study, Sabbath School teaching and preaching.
+
+VERSE (KJV): ${ref} — "${B[b][1][c-1][v-1]}"
+CONTEXT (KJV): ${ctx}
+
+WORD DATA (Strong's numbers and lexicon — use only this data for word meanings):
+${words}
+
+COMMENTARY EXCERPTS (public-domain; may be cut short):
+${comm}
+
+ELLEN G. WHITE EXCERPTS (verbatim OCR text from her published books, with citation; may contain scan errors):
+${egw}
+
+Write the study in Markdown with these headings:
+## The verse in context
+## Word by word — take the key words in order; give the original word, transliteration, meaning and what it adds to the verse. Do not invent Strong's numbers or meanings beyond the word data.
+## What the commentators say — summarise Jamieson-Fausset-Brown, Adam Clarke and Matthew Henry separately, attributing each; note where they differ.
+## Cross-references — 5 to 8 KJV references (book chapter:verse) with one line each.
+## Ellen G. White — what she draws from this verse, based ONLY on the Ellen G. White excerpts above. You may quote short phrases (one sentence at most each) exactly as given, with the citation in brackets as provided. Never quote or cite her from memory, and say plainly if no excerpt was provided.
+## Adventist perspective — only where genuinely relevant; state it fairly and note where other Christians differ.
+## Application and prayer
+Keep it under 700 words. If something is uncertain, say so.`;
+  if(ctrl)ctrl.abort();ctrl=new AbortController();out.innerHTML='<p class="muted">Thinking…</p>';
+  const r=await sample(prompt,{signal:ctrl.signal,modelTier:'complex',onText:({text})=>{out.innerHTML=md(text)}});aiText=r.text;aiRef=ref;out.innerHTML=md(r.text)+(r.truncated?'<p class="muted">Cut short.</p>':'');$('#ai-act').hidden=false}
+  catch(e){if(e&&e.name==='AbortError')return;out.innerHTML=`<p class="muted">${e&&e.code==='rate_limited'?'Too many requests just now. Wait a minute and try again.':e&&e.code==='not_granted'?'The study helper isn’t permitted in this view.':'Couldn’t write the notes this time. Try again.'}</p>`}}
+$('#st-body').addEventListener('click',e=>{const t=e.target.closest('button,a[data-r],a[data-lib]');if(!t)return;
+  if(t.dataset.lib){e.preventDefault();const[cd,rf]=t.dataset.lib.split('|');closeStudy();openLibBook(cd,rf);return}
+  if(t.dataset.il!==undefined){st.il=t.dataset.il==='1';renderWords();return}
+  if(t.classList.contains('wrow')){const box=t.nextElementSibling,open=t.getAttribute('aria-expanded')==='true';document.querySelectorAll('.wrow[aria-expanded=true]').forEach(x=>{x.setAttribute('aria-expanded','false');x.nextElementSibling.hidden=true});
+    if(!open){t.setAttribute('aria-expanded','true');wordDetail(box,t.dataset.n,t.dataset.f)}return}
+  if(t.classList.contains('ilw')){const on=t.getAttribute('aria-pressed')==='true';document.querySelectorAll('.ilw').forEach(x=>x.setAttribute('aria-pressed','false'));const box=$('#ildet');if(on){box.hidden=true;return}t.setAttribute('aria-pressed','true');wordDetail(box,t.dataset.n,t.dataset.f);return}
+  if(t.dataset.go){const[b,c,v]=t.dataset.go.split('.').map(Number);openStudy(b,c,v);return}
+  if(t.dataset.r){e.preventDefault();const[b,c,v]=t.dataset.r.split('.').map(Number);openStudy(b,c,v||1);return}
+  if(t.dataset.cm){S.prefs.comm=t.dataset.cm;save('prefs');renderComm();return}
+  if(t.classList.contains('egmore')){const box=document.querySelector(`.egt[data-i="${t.dataset.i}"]`);if(box&&EGWFULL[+t.dataset.i])box.innerHTML=EGWFULL[+t.dataset.i];t.remove();return}
+  if(t.classList.contains('cmore')){t.previousElementSibling.classList.remove('clip');t.remove();return}
+  if(t.id==='ai-go'){runAI();return}
+  if(t.id==='ai-copy'){navigator.clipboard.writeText(`${aiRef}\n\n${aiText}`).then(()=>flashBtn(t,'Copied','Copy'),()=>flashBtn(t,'Copy blocked','Copy'));return}
+  if(t.id==='ai-jour'){closeStudy();startJournal({ref:aiRef,s:B[st.b][1][st.c-1][st.v-1],o:aiText})}});
+document.querySelectorAll('.st-tabs button').forEach(x=>x.onclick=()=>{st.tab=x.dataset.tab;st.open='tab';renderStudy()});
+$('#st-close').onclick=()=>closeStudy();$('#st-close2').onclick=()=>closeStudy();$('#st-prev').onclick=()=>stepVerse(-1);$('#st-next').onclick=()=>stepVerse(1);
+document.querySelectorAll('[data-sh]').forEach(x=>x.onclick=()=>{const id=`${st.b}:${st.c}:${st.v}`;x.dataset.sh==='0'?delete S.hl[id]:S.hl[id]=x.dataset.sh;save('hl');renderRead()});
+$('#st-note').onclick=()=>openNote(st.v);
+$('#st-mem').onclick=()=>{addMemory(st.b,st.c,[st.v]);flashBtn($('#st-mem'),'Added','Memorise')};
+$('#st-jour').onclick=()=>{const{b,c,v}=st;closeStudy();startJournal({ref:`${B[b][0]} ${c}:${v}`,s:B[b][1][c-1][v-1]})};
+$('#st-copy').onclick=()=>{const{b,c,v}=st;navigator.clipboard.writeText(`${B[b][0]} ${c}:${v} (${vlabel()})\n${vtext(b,c,v)}`).then(()=>flashBtn($('#st-copy'),'Copied','Copy'),()=>flashBtn($('#st-copy'),'Copy blocked','Copy'))};
+
+/* ---------- search ---------- */
+async function search(){const q=$('#q').value.trim(),out=$('#sres');if(!B)return;
+  const lang=$('#slang').value;if(lang==='sw'){try{await swLoad()}catch(e){$('#scount').textContent='The Kiswahili text could not load.';return}}const T=lang==='sw'?SW:B;
+  const r=parseRef(q);if(r){go(r.b,r.c,r.v);return}
+  if(q.length<2){$('#scount').textContent='Type at least two letters.';out.innerHTML='';return}
+  const sc=$('#scope').value,[lo,hi]=sc==='ot'?[0,38]:sc==='nt'?[39,65]:sc==='book'?[S.prefs.b,S.prefs.b]:[0,65];
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');const hits=[];
+  for(let b=lo;b<=hi;b++)T[b][1].forEach((ch,ci)=>ch.forEach((t,vi)=>{re.lastIndex=0;if(re.test(t))hits.push([b,ci+1,vi+1,t])}));
+  $('#scount').textContent=`${hits.length.toLocaleString()} verse${hits.length===1?'':'s'} contain “${q}”${hits.length>300?' — showing the first 300':''}.`;
+  out.innerHTML=hits.slice(0,300).map(([b,c,v,t])=>`<div class="res" tabindex="0" role="button" data-r="${b},${c},${v}"><b>${esc(T[b][0])} ${c}:${v}</b><div>${t.split(new RegExp(`(${re.source})`,'gi')).map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join('')}</div></div>`).join('')||'<p class="empty">No verses found.</p>'}
+$('#sform').onsubmit=e=>{e.preventDefault();search()};
+$('#sres').onclick=e=>{const x=e.target.closest('[data-r]');if(x){const[b,c,v]=x.dataset.r.split(',').map(Number);go(b,c,v)}};
+$('#sres').onkeydown=e=>{if(e.key==='Enter')e.target.click()};
+
+/* ---------- journal ---------- */
+let editId=null;
+function startJournal(p){editId=null;$('#jform').reset();$('#jdate').value=today();$('#jref').value=p.ref||'';$('#js').value=p.s||'';$('#jo').value=p.o||'';$('#jhead').textContent='New SOAP entry';$('#jcancel').hidden=true;location.hash='journal';setTimeout(()=>$('#jtitle').focus(),50)}
+$('#jform').onsubmit=e=>{e.preventDefault();const en={id:editId||Date.now().toString(36),date:$('#jdate').value,ref:$('#jref').value.trim(),title:$('#jtitle').value.trim(),s:$('#js').value.trim(),o:$('#jo').value.trim(),a:$('#ja').value.trim(),p:$('#jp').value.trim()};
+  const i=S.journal.findIndex(x=>x.id===en.id);i>=0?S.journal[i]=en:S.journal.push(en);save('journal');editId=null;$('#jform').reset();$('#jdate').value=today();$('#jhead').textContent='New SOAP entry';$('#jcancel').hidden=true;renderJournal()};
+$('#jcancel').onclick=()=>{editId=null;$('#jform').reset();$('#jdate').value=today();$('#jhead').textContent='New SOAP entry';$('#jcancel').hidden=true};
+function renderJournal(){const f=$('#jfilter').value.toLowerCase();const L=[...S.journal].sort((a,z)=>(z.date||'').localeCompare(a.date||'')).filter(x=>!f||JSON.stringify(x).toLowerCase().includes(f));
+  const F=[['s','Scripture'],['o','Observation'],['a','Application'],['p','Prayer']];
+  $('#jlist').innerHTML=L.length?L.map(x=>`<div class="entry"><p class="muted" style="margin:0">${esc(x.date)} · ${esc(x.ref)}</p><h4>${esc(x.title||x.ref)}</h4><dl>${F.filter(([k])=>x[k]).map(([k,n])=>`<dt>${n}</dt><dd>${esc(x[k])}</dd>`).join('')}</dl><div class="row" style="justify-content:flex-start"><button class="btn ghost" data-je="${esc(x.id)}">Edit</button><button class="btn ghost" data-jc="${esc(x.id)}">Copy</button><button class="btn ghost" data-jd="${esc(x.id)}">Delete</button></div></div>`).join(''):`<p class="empty">${S.journal.length?'No entries match.':'No entries yet. Select verses in the reader and choose Journal, or write one here.'}</p>`}
+$('#jfilter').oninput=renderJournal;
+$('#jlist').onclick=async e=>{const t=e.target;const x=S.journal.find(j=>j.id===(t.dataset.je||t.dataset.jc||t.dataset.jd));if(!x)return;
+  if(t.dataset.je){editId=x.id;$('#jdate').value=x.date;$('#jref').value=x.ref;$('#jtitle').value=x.title;$('#js').value=x.s;$('#jo').value=x.o;$('#ja').value=x.a;$('#jp').value=x.p;$('#jhead').textContent='Edit entry';$('#jcancel').hidden=false;$('#jform').scrollIntoView({block:'start'})}
+  if(t.dataset.jc){try{await navigator.clipboard.writeText(`${x.title||x.ref}\n${x.date} · ${x.ref}\n\nScripture: ${x.s}\n\nObservation: ${x.o}\n\nApplication: ${x.a}\n\nPrayer: ${x.p}`);t.textContent='Copied'}catch(err){t.textContent='Copy blocked'}}
+  if(t.dataset.jd){if(t.dataset.arm){S.journal=S.journal.filter(j=>j.id!==x.id);save('journal');renderJournal()}else{t.dataset.arm=1;t.textContent='Tap again to delete'}}};
+
+/* ---------- memory verses ---------- */
+const GAP=[0,1,2,4,7,14,30,60];let card=null,shown=0;
+function hint(t){return t.replace(/([A-Za-z])[A-Za-z']*/g,'$1')}
+function renderMemory(){const due=S.memory.filter(m=>m.due<=today());
+  if(!card||!S.memory.includes(card))card=due[0]||null,shown=0;
+  const fl=$('#flash'),fb=$('#fbtns');
+  if(!S.memory.length){fl.innerHTML='<div><div class="ref">No verses yet</div><p class="muted">In the reader, select a verse and choose Memorise.</p></div>';fb.innerHTML=''}
+  else if(!card){fl.innerHTML=`<div><div class="ref">All caught up</div><p class="muted">Nothing due today. ${S.memory.length} verse${S.memory.length>1?'s':''} in review.</p></div>`;fb.innerHTML='<button class="btn" id="fany">Practise anyway</button>'}
+  else{fl.innerHTML=`<div><p class="muted">${due.length} due today</p><div class="ref">${esc(card.ref)}</div>${shown===1?`<div class="txt">${esc(hint(card.text))}</div>`:shown===2?`<div class="txt">${esc(card.text)}</div>`:'<p class="muted">Say it aloud, then check.</p>'}</div>`;
+    fb.innerHTML=shown<2?`<button class="btn" id="fhint">First letters</button><button class="btn pri" id="fshow">Show verse</button>`:`<button class="btn" id="fagain">Again</button><button class="btn pri" id="fgot">Got it</button>`}
+  $('#mlist').innerHTML=S.memory.map((m,i)=>`<button data-mi="${i}"><b>${esc(m.ref)}</b> <span class="muted">· next ${m.due<=today()?'today':esc(m.due)}</span><br>${esc(m.text.slice(0,140))}${m.text.length>140?'…':''}</button><span style="display:flex;justify-content:flex-end"><button class="btn ghost" style="width:auto;border:0;padding:0 8px" data-md="${i}">Remove</button></span>`).join('')||'<p class="muted">None yet.</p>'}
+$('#fbtns').onclick=e=>{const id=e.target.id;if(id==='fany'){card=S.memory[Math.floor(Math.random()*S.memory.length)];shown=0}
+  if(id==='fhint')shown=1;if(id==='fshow')shown=2;
+  if(id==='fgot'||id==='fagain'){card.box=id==='fgot'?Math.min((card.box||0)+1,GAP.length-1):0;card.due=id==='fgot'?addDays(today(),GAP[card.box]):today();save('memory');const due=S.memory.filter(m=>m.due<=today()&&m!==card);card=due[0]||null;shown=0}
+  renderMemory()};
+$('#mlist').onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.md!==undefined){if(t.dataset.arm){S.memory.splice(+t.dataset.md,1);save('memory');renderMemory()}else{t.dataset.arm=1;t.textContent='Tap to confirm'}return}
+  if(t.dataset.mi!==undefined){card=S.memory[+t.dataset.mi];shown=0;renderMemory();$('#flash').scrollIntoView({block:'center'})}};
+
+/* ---------- reading plan ---------- */
+function renderPlan(){if(!S.prefs.start){S.prefs.start=today();save('prefs')}const read=Object.keys(S.progress).length,pct=read/TOTAL*100;
+  const st=S.prefs.start||today(),days=Math.max(1,Math.round((new Date(today())-new Date(st))/864e5)+1),exp=Math.min(TOTAL,Math.ceil(TOTAL*days/365)),diff=read-exp;
+  const wk=Object.values(S.progress).filter(d=>d>=addDays(today(),-6)).length;
+  $('#pstart').value=st;
+  $('#stats').innerHTML=`<div class="stat"><span class="muted">Chapters read</span><b>${read.toLocaleString()}</b><div class="meter"><i style="width:${pct.toFixed(1)}%"></i></div><span class="muted">${pct.toFixed(1)}% of ${TOTAL.toLocaleString()}</span></div>
+  <div class="stat"><span class="muted">One-year pace, day ${Math.min(days,365)}</span><b>${diff>=0?diff+' ahead':(-diff)+' behind'}</b><span class="muted">${exp.toLocaleString()} expected by today · about 3–4 a day</span></div>
+  <div class="stat"><span class="muted">Last 7 days</span><b>${wk}</b><span class="muted">chapters marked read</span></div>
+  <div class="stat"><span class="muted">Notes · highlights</span><b>${Object.keys(S.notes).length} · ${Object.keys(S.hl).length}</b><span class="muted">${S.journal.length} journal entries · ${S.memory.length} memory verses</span></div>`;
+  const row=b=>{const n=B[b][1].length,d=B[b][1].filter((_,i)=>S.progress[`${b}:${i+1}`]).length;
+    return `<details class="bk"><summary><span>${esc(B[b][0])}</span><span class="meter"><i style="width:${d/n*100}%"></i></span><span>${d}/${n}</span></summary><div class="chs">${B[b][1].map((_,i)=>`<button class="${S.progress[`${b}:${i+1}`]?'done':''}" data-pc="${b}:${i+1}" aria-label="${esc(B[b][0])} ${i+1}${S.progress[`${b}:${i+1}`]?', read':''}">${i+1}</button>`).join('')}</div><button class="btn ghost" data-open="${b}">Open ${esc(B[b][0])}</button></details>`};
+  const open=[...document.querySelectorAll('details.bk[open] [data-open]')].map(x=>x.dataset.open);
+  $('#ot').innerHTML=B.slice(0,39).map((_,b)=>row(b)).join('');$('#nt').innerHTML=B.slice(39).map((_,i)=>row(i+39)).join('');
+  open.forEach(b=>{const el=document.querySelector(`[data-open="${b}"]`);if(el)el.closest('details').open=true})}
+document.querySelector('#v-plan').addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.pc){S.progress[t.dataset.pc]?delete S.progress[t.dataset.pc]:S.progress[t.dataset.pc]=today();save('progress');renderPlan()}
+  if(t.dataset.open!==undefined)go(+t.dataset.open,1)});
+$('#pstart').onchange=e=>{if(e.target.value){S.prefs.start=e.target.value;save('prefs');renderPlan()}};
+$('#cont').onclick=()=>{let{b,c}=S.prefs;for(let n=0;n<TOTAL;n++){if(!S.progress[`${b}:${c}`])return go(b,c);c++;if(c>B[b][1].length){b=(b+1)%66;c=1}}go(0,1)};
+$('#bcopy').onclick=async()=>{const data={app:'bible-study',v:1,at:new Date().toISOString()};KEYS.forEach(k=>data[k]=S[k]);try{await navigator.clipboard.writeText(JSON.stringify(data));$('#bcopy').textContent='Backup copied'}catch(e){$('#bpaste').value=JSON.stringify(data);$('#bcopy').textContent='Copy blocked: backup is in the box below'}};
+$('#brestore').onclick=()=>{const t=$('#brestore');try{const d=JSON.parse($('#bpaste').value);if(d.app!=='bible-study')throw 0;
+  if(!t.dataset.arm){t.dataset.arm=1;t.textContent='This replaces current data. Tap again to restore';return}
+  KEYS.forEach(k=>{if(d[k]!==undefined){S[k]=k==='prefs'?{...S.prefs,...d[k]}:d[k];save(k)}});delete t.dataset.arm;t.textContent='Restored';$('#bpaste').value='';renderAll()}catch(e){t.textContent='That isn’t a valid backup'}setTimeout(()=>{if(!t.dataset.arm)t.textContent='Restore from pasted backup'},2500)};
+
+/* ---------- Sabbath School ---------- */
+let ssOff=0;
+const dmid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const sabOnBefore=d=>{const x=dmid(d);x.setDate(x.getDate()-((x.getDay()+1)%7));return x};
+function ssInfo(d){d=dmid(d);const qs=[];for(let y=d.getFullYear()-1;y<=d.getFullYear()+1;y++)for(let q=0;q<4;q++)qs.push({y,q:q+1,start:sabOnBefore(new Date(y,q*3,1))});
+  qs.sort((a,z)=>a.start-z.start);let i=qs.findIndex((x,j)=>x.start<=d&&(!qs[j+1]||qs[j+1].start>d));const cur=qs[i],nx=qs[i+1];
+  const days=Math.round((d-cur.start)/864e5);return{y:cur.y,q:cur.q,start:cur.start,lesson:Math.floor(days/7)+1,day:days%7+1,weeks:Math.round((nx.start-cur.start)/(7*864e5))}}
+const pad=n=>String(n).padStart(2,'0');
+const SSURL=(lang,i,day)=>`https://sabbath-school.adventech.io/${lang}/${i.y}-${pad(i.q)}/${pad(i.lesson)}/${pad(day)}`;
+const SSNET=i=>`https://ssnet.org/lessons/${String(i.y).slice(2)}${'abcd'[i.q-1]}/less${pad(i.lesson)}.html`;
+const DAYS=['Sabbath','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],SWD=['Sabato','Jumapili','Jumatatu','Jumanne','Jumatano','Alhamisi','Ijumaa'];
+const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const MQP='https://adventistmission.org/mission-plus/mission-promotion/for-sabbath-school/',MQA='https://adventistmission.org/mission-awareness/mission-quarterlies/youth-and-adult/articles/';
+let MQ={};getJ('ss/mission.json').then(d=>{MQ=d;if(location.hash==='#ss')renderSS();if(location.hash==='#sum')renderSum()}).catch(()=>{});
+function renderMission(sab){const k=`${sab.getFullYear()}-${String(sab.getMonth()+1).padStart(2,'0')}-${String(sab.getDate()).padStart(2,'0')}`,m=MQ[k],L=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+  $('#ss-mission').innerHTML=`<h4 style="margin:0 0 6px">Mission story for Sabbath ${fmtD(sab)}</h4>`+(m?`<p style="margin:0 0 8px"><b>${esc(m[1])}</b> · ${esc(m[2])}</p><div class="mlk">${L(MQA+m[0],'Read the mission story')}</div>`:`<p class="muted" style="margin:0 0 8px">Open the Youth and Adult Mission Quarterly and choose this Sabbath’s story.</p>`)+
+  `<div class="mlk">${L(MQP+'youth-and-adult-mission-quarterly','Youth and Adult Mission Quarterly')}${L(MQP+'mission-spotlight','Mission Spotlight videos')}${L(MQP+'childrens-mission-quarterly','Children’s Mission Quarterly')}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Also in <a href="https://adventistmission.org/fr/mission-plus/mission-promotion/for-sabbath-school/youth-and-adult-mission-quarterly" target="_blank" rel="noopener">French</a>, <a href="https://adventistmission.org/pt/mission-plus/mission-promotion/for-sabbath-school/youth-and-adult-mission-quarterly" target="_blank" rel="noopener">Portuguese</a> and <a href="https://adventistmission.org/es/mission-plus/mission-promotion/for-sabbath-school/youth-and-adult-mission-quarterly" target="_blank" rel="noopener">Spanish</a>. Stories © Adventist Mission, General Conference; opened on its site.</p>`}
+function renderSS(){const now=new Date(),ref=new Date(dmid(now).getTime()+ssOff*7*864e5),i=ssInfo(ref),ti=ssInfo(now);
+  const wk=new Date(i.start.getTime()+(i.lesson-1)*7*864e5),isNow=ssOff===0,day=isNow?ti.day:1;
+  $('#ss-q').textContent=`${['1st','2nd','3rd','4th'][i.q-1]} quarter ${i.y} · ${i.weeks} lessons`;
+  $('#ss-title').textContent=`Lesson ${i.lesson}${isNow?` · ${DAYS[day-1]}`:''}`;
+  $('#ss-sub').textContent=`Week of ${fmtD(wk)} – ${fmtD(new Date(wk.getTime()+6*864e5))}, studied for Sabbath ${fmtD(new Date(wk.getTime()+7*864e5))}`;
+  renderMission(new Date(wk.getTime()+7*864e5));$('#ss-en').href=SSURL('en',i,day);$('#ss-sw').href=SSURL('sw',i,day);$('#ss-net').href=SSNET(i);
+  $('#ss-en').textContent=isNow?'Read today’s lesson':'Read this lesson';$('#ss-sw').textContent=isNow?'Soma somo la leo (Kiswahili)':'Soma somo hili (Kiswahili)';
+  $('#ss-days').innerHTML=DAYS.map((n,k)=>{const dt=new Date(wk.getTime()+k*864e5),today=isNow&&k+1===day;
+    const qa=ansFor(i,k+1);
+    return `<div class="ssd${today?' today':''}"><b>${n}${today?' · today':''}</b><span>${fmtD(dt)} · ${SWD[k]}</span><div class="lk"><a href="${esc(SSURL('en',i,k+1))}" target="_blank" rel="noopener">English</a><a href="${esc(SSURL('sw',i,k+1))}" target="_blank" rel="noopener">Kiswahili</a></div>${qa&&!today?`<button class="btn ghost abtn" data-ans="${k+1}">Possible answers (${qa.length})</button><div class="ansbox" id="ans${k+1}" hidden>${ansHTML(qa)}</div>`:''}</div>`}).join('');
+  const tq=isNow?ansFor(ti,ti.day):null,L=lessonData(i);
+  $('#ss-today-ans').innerHTML=(L?`<p class="muted" style="margin:14px 0 0">Lesson ${i.lesson}: <b>${esc(L.title)}</b>${L.memory?` · Memory text: <button class="rf" data-rf="${L.memory.slice(1).join('.')}">${esc(L.memory[0])}</button>`:''}</p>`:'')+
+    (tq?`<div class="ansbox"><h4>Possible answers for today (${DAYS[ti.day-1]})</h4>${ansHTML(tq)}</div>`:'')+
+    (!L?`<p class="muted" style="margin-top:14px">Possible answers are in the app for lessons 10–13 of the 4th quarter 2026 (The Gift of Prophecy). Answers for other weeks can be added on request${sample?'; meanwhile use “Ask about a lesson question” below':''}.</p>`:'');
+  $('#ss-ask').hidden=!sample}
+let SSA=null;getJ('ss/answers.json').then(d=>{SSA=d;if(location.hash==='#ss')renderSS()}).catch(()=>{});
+function qOf(D,i){const k=`${i.y}-${pad(i.q)}`;return D?(D.quarters?D.quarters[k]:(D.quarter===k?D:null))||null:null}
+function lessonData(i){const Q=qOf(SSA,i);return Q?Q.lessons[String(i.lesson)]:null}
+function ansFor(i,day){const L=lessonData(i);return L&&L.days[String(day)]||null}
+function ansHTML(qa){return qa.map(x=>`<div class="ans"><p class="qq">${x.x?'<span>Also from today’s texts · </span>':''}${esc(x.q)}</p>${rfChips(x.r)}<p class="aa">${esc(x.a)}</p></div>`).join('')+'<p class="credit">Questions are summarised in our own words; answers are study suggestions written for this app, not part of the official lesson.</p>'}
+document.querySelector('#v-ss').addEventListener('click',e=>{const t=e.target.closest('[data-ans]');if(!t)return;const b=$('#ans'+t.dataset.ans);b.hidden=!b.hidden;t.textContent=(b.hidden?'Possible answers':'Hide answers')+` (${b.querySelectorAll('.ans').length})`});
+$('#ss-askgo').onclick=async()=>{const q=$('#ss-askq').value.trim(),out=$('#ss-askout');if(!q||!sample)return;out.innerHTML='<p class="muted">Thinking…</p>';
+  try{if(ctrl)ctrl.abort();ctrl=new AbortController();const r=await sample(`You are helping a Seventh-day Adventist Sabbath School teacher prepare. Give a clear, Bible-based possible answer to this lesson question. Quote only KJV Scripture with references, keep to what the texts say, note where application is personal, and do not quote Ellen G. White or the lesson guide. Under 250 words, plain Markdown.\n\nQuestion: ${q}`,{signal:ctrl.signal,onText:({text})=>{out.innerHTML=md(text)}});out.innerHTML=md(r.text)}
+  catch(e){if(e&&e.name==='AbortError')return;out.innerHTML='<p class="muted">Couldn’t answer just now. Try again.</p>'}};
+$('#ss-prev').onclick=()=>{ssOff--;renderSS()};$('#ss-next').onclick=()=>{ssOff++;renderSS()};$('#ss-today').onclick=()=>{ssOff=0;renderSS()};
+
+/* ---------- EGW library ---------- */
+let LIB=null,LB=null,lpos=0,lq='';const LCH=8;
+const libKey=()=>S.prefs.lib||(S.prefs.lib={});
+const GROUPS=[['Main books, standard references',x=>x[3]==='clean'],['Testimonies, Spirit of Prophecy and Spiritual Gifts',x=>/^(\d?T\d*|T\d+|\d?a?b?SG|\dSP|SpT|TBC|TM|TPh|TMW|TIR|1T55|2T56|T4n|BZR|TEPD)/.test(x[0])],['Periodical articles',x=>/^(RH|HR)/.test(x[0])],['Other books and pamphlets',()=>true]];
+async function renderLib(){if(!$('#lib-book').hidden)return;
+  try{LIB=LIB||await getJ('egwlib/index.json')}catch(e){$('#lib-books').innerHTML='<p class="muted">The library list couldn’t load. Check your connection.</p>';return}
+  const f=$('#lib-filter').value.toLowerCase(),seen=new Set(),pos=libKey();
+  const last=pos._last&&LIB.find(x=>x[0]===pos._last);
+  $('#lib-cont').innerHTML=last?`<button class="btn pri" data-open="${esc(last[0])}">Continue: ${esc(last[1])}</button>`:'';
+  $('#lib-books').innerHTML=GROUPS.map(([g,fn])=>{const items=LIB.filter(x=>!seen.has(x[0])&&fn(x));items.forEach(x=>seen.add(x[0]));const vis=items.filter(x=>!f||(x[1]+' '+x[0]).toLowerCase().includes(f));
+    return vis.length?`<div class="lgrp"><h3>${g}</h3>${vis.map(x=>`<button class="lbk" data-open="${esc(x[0])}"><b>${esc(x[1])}</b><span>${esc(x[2])}${x[3]==='clean'?' · standard refs':' · scan'}</span></button>`).join('')}</div>`:''}).join('')||'<p class="empty">No book matches.</p>'}
+$('#lib-filter').oninput=renderLib;
+document.querySelector('#v-egw').addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-lp]');if(!t)return;if(t.dataset.open)openLibBook(t.dataset.open);if(t.dataset.lp!==undefined){libShow(+t.dataset.lp,lq)}});
+async function openLibBook(code,ref){if(location.hash!=='#egw')location.hash='egw';$('#lib-list').hidden=true;$('#lib-book').hidden=false;$('#lib-text').innerHTML='<p class="muted">Opening the book…</p>';$('#lib-res').innerHTML='';
+  try{LB=await getJ(`egwlib/${code}.json`);LB.code=code}catch(e){$('#lib-text').innerHTML='<p class="muted">This book couldn’t load. Check your connection.</p>';return}
+  $('#lib-title').textContent=LB.t;$('#lib-meta').textContent=`${code} · ${LB.y} · ${LB.q==='clean'?'proofread text, standard references':'scanned edition (OCR)'}`;
+  const cl=LB.q==='clean';$('#lib-ch').hidden=!cl;$('#lib-go').placeholder=cl?'Page, e.g. 493':'Page';
+  if(cl)$('#lib-ch').innerHTML=LB.ch.map((c,i)=>`<option value="${i}">${i+1}. ${esc(c[0])}</option>`).join('');
+  let i=libKey()[code]||0;if(ref){const k=LB.p.findIndex(x=>x[0]===ref||(!cl&&x[0]===String(ref).split('.')[0]));if(k>=0)i=k}
+  lq='';libShow(i,'',ref)}
+function chOf(i){let c=0;LB.ch.forEach((x,k)=>{if(x[1]<=i)c=k});return c}
+function libShow(i,q,mark){const cl=LB.q==='clean';i=Math.max(0,Math.min(i,LB.p.length-1));let a,z;
+  if(cl){const c=chOf(i);a=LB.ch[c][1];z=c+1<LB.ch.length?LB.ch[c+1][1]:LB.p.length;$('#lib-ch').value=c}else{a=Math.floor(i/LCH)*LCH;z=Math.min(LB.p.length,a+LCH)}
+  lpos=a;const pos=libKey();pos[LB.code]=i;pos._last=LB.code;save('prefs');
+  const hl=t=>{let h=esc(t);if(q){const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(re,'<mark>$1</mark>')}return h};
+  if(cl)$('#lib-text').innerHTML=`<h4>${esc(LB.ch[chOf(i)][0])}</h4>`+LB.p.slice(a,z).map((x,k)=>`<p id="lp${a+k}"><span class="ref">${esc(LB.code)} ${esc(x[0])}</span>${hl(x[1])}</p>`).join('');
+  else $('#lib-text').innerHTML=LB.p.slice(a,z).map((x,k)=>`<div class="lpg" id="lp${a+k}"><span>Page ${esc(/^leaf/.test(x[0])?'(front matter)':x[0])}</span>${/^https:\/\//.test(x[2]||'')?`<a href="${esc(x[2])}" target="_blank" rel="noopener">View scan</a>`:''}</div>`+x[1].split(/\n\n+/).map(pp=>`<p>${hl(pp).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('')).join('');
+  $('#lib-prev').disabled=a===0;$('#lib-next').disabled=z>=LB.p.length;
+  const el=document.getElementById('lp'+i);if(el&&(i!==a||mark))el.scrollIntoView({block:'start'});else $('#lib-book').scrollIntoView({block:'start'});
+  if(mark&&el){el.style.background='var(--panel)';el.style.borderRadius='8px'}}
+$('#lib-prev').onclick=()=>{const cl=LB.q==='clean';if(cl){const c=chOf(lpos);if(c>0)libShow(LB.ch[c-1][1],lq)}else libShow(lpos-LCH,lq)};
+$('#lib-next').onclick=()=>{const cl=LB.q==='clean';if(cl){const c=chOf(lpos);if(c+1<LB.ch.length)libShow(LB.ch[c+1][1],lq)}else libShow(lpos+LCH,lq)};
+$('#lib-ch').onchange=e=>libShow(LB.ch[+e.target.value][1],lq);
+$('#lib-back').onclick=()=>{$('#lib-book').hidden=true;$('#lib-list').hidden=false;renderLib()};
+$('#lib-goform').onsubmit=e=>{e.preventDefault();const g=$('#lib-go').value.trim();if(!g||!LB)return;const cl=LB.q==='clean';
+  let k=cl?LB.p.findIndex(x=>x[0]===g||(!g.includes('.')&&x[0].split('.')[0]===g)):LB.p.findIndex(x=>x[0]===g);
+  if(k<0){$('#lib-go').setCustomValidity('That page isn’t in this book');$('#lib-go').reportValidity();return}$('#lib-go').setCustomValidity('');$('#lib-go').value='';libShow(k,lq,true)};
+$('#lib-go').oninput=()=>$('#lib-go').setCustomValidity('');
+$('#lib-sform').onsubmit=e=>{e.preventDefault();const q=$('#lib-q').value.trim();lq=q;if(q.length<3){$('#lib-res').innerHTML='<p class="muted">Type at least three letters.</p>';return}
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),hits=[];LB.p.forEach((x,i)=>{const m=x[1].search(re);if(m>=0)hits.push([i,m])});
+  const cl=LB.q==='clean';
+  $('#lib-res').innerHTML=`<p class="muted">${hits.length} ${cl?'paragraph':'page'}${hits.length===1?'':'s'} contain “${esc(q)}”${hits.length>100?' — showing the first 100':''}.</p>`+hits.slice(0,100).map(([i,m])=>{const x=LB.p[i],s0=Math.max(0,m-90),sn=x[1].slice(s0,m+q.length+120).replace(/\s+/g,' ');
+    return `<div class="res" data-lp="${i}" tabindex="0" role="button"><b>${cl?esc(LB.code)+' '+esc(x[0]):'Page '+esc(x[0])}</b><div>${s0?'… ':''}${esc(sn).replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<mark>$1</mark>')} …</div></div>`}).join('')};
+
+/* ---------- Bible reference chips (work offline) ---------- */
+function rfChips(rs){return rs&&rs.length?`<div class="rfs">${rs.map(r=>`<button class="rf" data-rf="${r.slice(1).join('.')}" aria-expanded="false">${esc(r[0])}</button>`).join('')}</div>`:''}
+document.addEventListener('click',e=>{const t=e.target.closest('.rf');if(!t||!B)return;const[b,c,v,e2]=t.dataset.rf.split('.').map(Number);
+  const grp=t.closest('.rfs')||t.parentElement;let box=grp.nextElementSibling&&grp.nextElementSibling.classList.contains('vbox')?grp.nextElementSibling:null;
+  const open=t.getAttribute('aria-expanded')==='true';grp.querySelectorAll('.rf').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(open){if(box)box.remove();return}
+  t.setAttribute('aria-expanded','true');if(!box){box=document.createElement('div');box.className='vbox';grp.after(box)}
+  const ch=B[b][1][c-1],a=v||1,z=v?Math.min(Math.max(e2||v,v),v+11):Math.min(ch.length,5),sw=SW&&VER()!=='kjv';
+  box.innerHTML=ch.slice(a-1,z).map((x,k)=>`<p><sup>${a+k}</sup>${esc(x)}${sw?`<br><span class="sw">${esc(SW[b][1][c-1][a+k-1])}</span>`:''}</p>`).join('')+(!v&&ch.length>5?'<p class="muted">…</p>':'')+
+   `<button class="btn ghost" data-open-ref="${b}.${c}.${a}">Open ${esc(B[b][0])} ${c} in the Bible</button>`});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open-ref]');if(!t)return;const[b,c,v]=t.dataset.openRef.split('.').map(Number);go(b,c,v)});
+
+/* ---------- Fundamental Beliefs ---------- */
+let FBD=null,fbCur=0;
+const FBG=['God','Humanity','Salvation','Church','Daily Living','Restoration'];
+let SUM=null,sumOff=null;
+async function renderSum(){const now=new Date(),ti=ssInfo(now);if(sumOff===null)sumOff=ti.day===1?-1:0;
+  const ref=new Date(dmid(now).getTime()+sumOff*7*864e5),i=ssInfo(ref),wk=new Date(i.start.getTime()+(i.lesson-1)*7*864e5),sab=new Date(wk.getTime()+7*864e5),todaySab=ti.day===1&&sumOff===-1;
+  $('#sum-q').textContent=`${['1st','2nd','3rd','4th'][i.q-1]} quarter ${i.y}`;
+  $('#sum-title').textContent=`Lesson ${i.lesson} and mission story`;
+  $('#sum-sub').textContent=`Studied ${fmtD(wk)} – ${fmtD(new Date(wk.getTime()+6*864e5))} · discussed Sabbath ${fmtD(sab)}${todaySab?' (today)':''}`;
+  try{SUM=SUM||await getJ('ss/summaries.json')}catch(e){$('#sum-body').innerHTML='<p class="muted">The summaries couldn’t load. Check your connection.</p>';return}
+  const SQ=qOf(SUM,i),W=SQ?SQ.weeks[String(i.lesson)]:null,L=W&&W.lesson,M=W&&W.mission,ext=(h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
+  let h=todaySab?`<div class="kwk" style="margin-bottom:14px"><b>In Sabbath School today:</b> Lesson ${i.lesson}${M?` and the mission story “${esc(M.title)}”`:''}. Tap “Next week” for the lesson you start studying today.</div>`:'';
+  if(L)h+=`<div class="card sumc"><span class="tag2">Lesson ${i.lesson}</span><h3>${esc(L.title)}</h3>
+    <p>Memory text: <button class="rf" data-rf="${L.memory.slice(1).join('.')}">${esc(L.memory[0])}</button></p>
+    <p class="muted" style="margin-bottom:0">Texts for the week:</p>${rfChips(L.texts)}
+    <p>${esc(L.brief)}</p>
+    <ul class="sumd">${L.days.map(d=>`<li><span>${esc(d[0])}</span><b>${esc(d[1])}</b>${esc(d[2])}</li>`).join('')}</ul>
+    <p class="sumk"><b>Takeaway:</b> ${esc(L.takeaway)}</p>
+    <p style="margin-bottom:0"><b>For discussion</b></p><ol class="sumq">${L.discuss.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+    <div class="mlk" style="margin-top:12px">${ext(SSURL('en',i,1),'Full lesson')}${ext(SSURL('sw',i,1),'Somo kamili (Kiswahili)')}<a href="#ss">Possible answers</a></div></div>`;
+  else h+=`<div class="card sumc"><span class="tag2">Lesson ${i.lesson}</span><p class="muted">No summary for this lesson yet. New quarters are added when the official lessons are published.</p><div class="mlk">${ext(SSURL('en',i,1),'Open the lesson')}</div></div>`;
+  if(M)h+=`<div class="card sumc"><span class="tag2">Mission story · Sabbath ${fmtD(sab)}</span><h3>${esc(M.title)}</h3><p class="muted" style="margin-top:0">${esc(M.country)}</p>
+    <p>${esc(M.summary)}</p><p class="sumk"><b>The point:</b> ${esc(M.point)}</p>${M.offering?`<p>${esc(M.offering)}</p>`:''}
+    <div class="mlk">${ext(MQA+M.slug,'Read the full story')}</div></div>`;
+  else{const m=MQ[`${sab.getFullYear()}-${pad(sab.getMonth()+1)}-${pad(sab.getDate())}`];h+=`<div class="card sumc"><span class="tag2">Mission story · Sabbath ${fmtD(sab)}</span>${m?`<h3>${esc(m[1])}</h3><p class="muted" style="margin-top:0">${esc(m[2])}</p>`:''}<p class="muted">No summary for this story yet.</p><div class="mlk">${ext(m?MQA+m[0]:MQP+'youth-and-adult-mission-quarterly',m?'Read the story':'Youth and Adult Mission Quarterly')}</div></div>`}
+  $('#sum-body').innerHTML=h}
+$('#sum-prev').onclick=()=>{sumOff--;renderSum()};$('#sum-next').onclick=()=>{sumOff++;renderSum()};$('#sum-now').onclick=()=>{sumOff=null;renderSum()};
+function renderKids(){const i=ssInfo(new Date());$('#kids-wk').innerHTML=`<b>This week:</b> Quarter ${i.q}, Week ${i.lesson} (${i.y}). Pick the same quarter and week on your child’s level below.`}
+async function renderFB(){if(!$('#fb-one').hidden&&FBD)return;
+  try{FBD=FBD||await getJ('fb/beliefs.json')}catch(e){$('#fb-list').innerHTML='<p class="muted">The beliefs study couldn’t load. Check your connection.</p>';return}
+  const done=S.prefs.fbDone||{};
+  $('#fb-list').innerHTML=`<h2 class="ss-h">The 28 Fundamental Beliefs</h2><p class="muted">A Bible study of each belief: overview, key texts, study points, questions with answers, and Ellen G. White readings. ${Object.keys(done).length} of 28 marked studied. The official statements are at <a href="https://www.adventist.org/beliefs/" target="_blank" rel="noopener">adventist.org/beliefs</a>.</p>`+
+   FBG.map(g=>`<div class="fbg"><h3>${g}</h3>${FBD.filter(x=>x.g===g).map(x=>`<button class="fbi" data-fb="${x.n}"><b>${x.n}</b><span>${esc(x.t)}</span>${done[x.n]?'<i>studied</i>':''}</button>`).join('')}</div>`).join('')}
+function openFB(n){fbCur=n;const x=FBD.find(y=>y.n===n);if(!x)return;$('#fb-list').hidden=true;$('#fb-one').hidden=false;const done=(S.prefs.fbDone||{})[n];
+  $('#fb-body').innerHTML=`<p class="muted" style="margin:0">Belief ${x.n} of 28 · ${esc(x.g)}</p><h2>${esc(x.t)}</h2><p class="sum">${esc(x.s)}</p>
+   <h3>Key texts</h3>${rfChips(x.k)}
+   ${x.sec.map(([h,t,r])=>`<h3>${esc(h)}</h3><p>${esc(t)}</p>${rfChips(r)}`).join('')}
+   <h3>Questions for study</h3>${x.qa.map(([q,a,r])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p>${rfChips(r)}</details>`).join('')}
+   ${x.egw.length?`<h3>Further reading: Ellen G. White</h3><div class="eg-r">${x.egw.map(([c,ref,bt,ct])=>`<a href="#egw" data-lib="${esc(c)}|${esc(ref)}"><b>${esc(c)}</b> ${esc(bt)}${ct?' — '+esc(ct):''}</a>`).join('')}</div>`:''}
+   <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="btn${done?'':' pri'}" id="fb-done">${done?'Studied ✓ (tap to undo)':'Mark as studied'}</button><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="https://www.adventist.org/beliefs/" target="_blank" rel="noopener">Official statement ↗</a></div>
+   <p class="credit">Study written for this app from Scripture. It is not an official publication of the Seventh-day Adventist Church; the church's official wording of each belief is at adventist.org/beliefs.</p>`;
+  $('#fb-prev').disabled=n===1;$('#fb-next').disabled=n===28;scrollTo(0,0)}
+document.querySelector('#v-fb').addEventListener('click',e=>{const t=e.target.closest('[data-fb],[data-lib],#fb-done');if(!t)return;
+  if(t.dataset.fb)openFB(+t.dataset.fb);
+  if(t.dataset.lib){e.preventDefault();const[cd,rf]=t.dataset.lib.split('|');openLibBook(cd,rf)}
+  if(t.id==='fb-done'){const d=S.prefs.fbDone||(S.prefs.fbDone={});d[fbCur]?delete d[fbCur]:d[fbCur]=today();save('prefs');openFB(fbCur)}});
+$('#fb-back').onclick=()=>{$('#fb-one').hidden=true;$('#fb-list').hidden=false;renderFB()};
+$('#fb-prev').onclick=()=>openFB(fbCur-1);$('#fb-next').onclick=()=>openFB(fbCur+1);
+
+/* ---------- routing ---------- */
+const VIEWS=['read','search','journal','memory','plan','ss','sum','kids','fb','egw'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'read';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='kids')renderKids();if(v==='sum')renderSum();if(v==='egw')renderLib()}
+function renderAll(){renderRead();route()}
+addEventListener('hashchange',route);
+$('#jdate').value=today();route();
+fetch('bible.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{B=d;fillSelects();renderAll()}).catch(()=>{$('#title').textContent='The Bible text could not load';$('#subt').textContent='Check your connection and reload the page.'});
+}
+</script>
+</body>
+</html>

@@ -18,6 +18,7 @@ A personal Bible study web app: KJV and Kiswahili text, word-by-word Hebrew/Gree
 | Alive in Jesus children's and youth curriculum | Not included (© General Conference of Seventh-day Adventists); the Children tab links to the official aliveinjesus.info level sites | — |
 | Youth and Adult / Children's Mission Quarterly stories | Not included (© Adventist Mission, General Conference); the app links to adventistmission.org | — |
 | Weekly lesson and mission story summaries | Written for this app in plain words; not the Study Guide or Mission Quarterly text | — |
+| Quarterly updates | `maintenance/` holds the quarter data modules, builder, test and runbook used by the scheduled update | — |
 
 The CC BY-SA licences require that this attribution stays with the content and that adapted versions of those texts are shared under the same licence.
 
