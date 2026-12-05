@@ -336,6 +336,57 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
 @media(max-width:359px){#bnav a,#bnav button{font-size:10.5px}}
 #updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 24px));padding:10px 12px 10px 16px;background:var(--ink);color:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px}#updbar[hidden]{display:none}#updbar span{flex:1}
 @media(min-width:1000px){#updbar{bottom:20px;left:calc(50% + var(--side) / 2)}}
+
+/* verse action sheet */
+#selbar{display:block;width:min(560px,calc(100% - 20px));padding:10px 12px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(31,26,27,.22)}
+#selbar[hidden]{display:none}
+.vs-head{display:flex;align-items:center;gap:10px;padding:2px 2px 8px}
+.vs-head .lab{font-size:17px;margin:0;padding:0;color:var(--cover)}.vs-hint{flex:1;font-size:13px;color:var(--mute)}
+#selbar .vs-x{width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;margin-left:auto;background:var(--panel);color:var(--ink);border-radius:50%}
+.vs-x svg,.sw0 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.vs-hl{display:flex;gap:10px;padding:2px 2px 10px;border-bottom:1px solid var(--line)}
+#selbar .vs-hl .sw,.st-acts .sw{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:2px solid rgba(31,26,27,.08)}
+#selbar .vs-hl .sw0,.st-acts .sw0{display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.vs-acts{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding-top:8px}
+#selbar .vs-acts button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:62px;padding:8px 2px;background:none;color:var(--ink);border-radius:12px;font-size:12.5px;font-weight:600}
+#selbar .vs-acts button:hover{background:var(--panel)}
+#selbar .vs-acts button[hidden]{display:none}
+.vs-acts svg{width:24px;height:24px;fill:none;stroke:var(--cover);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#selbar #sstudy{color:var(--cover)}
+@media(max-width:420px){.vs-acts{grid-template-columns:repeat(3,1fr)}}
+/* study panel */
+.st-head{background:var(--bg);color:var(--ink);padding:max(14px,env(safe-area-inset-top)) 20px 4px;border-bottom:0}
+.st-top{display:grid;grid-template-columns:1fr auto auto auto;align-items:end;gap:6px}
+.st-kicker{grid-column:1/-1;margin:0 0 -2px;font-size:13px;font-weight:700;color:var(--gilt)}
+.st-top h3{margin:0;font:700 28px/1.15 Arial,Helvetica,sans-serif;color:var(--cover);letter-spacing:-.01em}
+.st-top .ic{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-width:44px}
+.st-verse{margin:14px 0 10px;padding-left:14px;border-left:3px solid var(--gilt-d);font:21px/1.6 Arial,Helvetica,sans-serif}
+.st-sw{margin:0 0 12px;padding-left:17px;font:16px/1.55 Arial,Helvetica,sans-serif;font-style:normal;color:var(--mute);opacity:1}
+.st-sw span,.st-links span{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.st-links{font-size:14px;opacity:1;color:var(--mute);margin:0 0 12px}.st-links a{color:var(--cover)}
+.st-acts{gap:8px;align-items:center;padding:10px 0 12px;border-top:1px solid var(--line);margin:0}
+.st-acts button:not(.sw){min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);font-size:13.5px}
+.st-acts button:not(.sw):hover{background:var(--panel)}
+.st-tabs{background:var(--bg);color:var(--ink);padding:0 20px;gap:4px;border-bottom:1px solid var(--line);box-shadow:none}
+.st-tabs button{flex:0 1 auto;padding:0 10px;min-height:46px;border-radius:0;opacity:1;color:var(--mute);font-size:14.5px;border-bottom:3px solid transparent}
+.st-tabs button[aria-selected=true]{background:none;color:var(--cover);border-bottom-color:var(--gilt-d)}
+#st-body{padding:16px 20px 40px}
+.v.sel{outline:none!important;box-shadow:none!important;background:rgba(176,138,62,.14);text-decoration:underline 2px dotted var(--gilt-d);text-underline-offset:5px;border-radius:4px}
+.st-tabs{overflow-x:auto;scrollbar-width:none}.st-tabs button{white-space:nowrap;flex:1 0 auto}
+/* hymnal */
+.hy-seg{display:flex;width:100%;max-width:520px;margin-bottom:12px}.hy-seg button{flex:1}
+.hy-row{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:8px 6px;border:0;border-top:1px solid var(--line);background:none;text-align:start}
+.hy-row:hover{background:var(--panel)}
+.hy-n{flex:0 0 3.2em;text-align:end;font-weight:700;color:var(--gilt);font-variant-numeric:tabular-nums}
+.hy-t{flex:1;font-size:16.5px}.hy-w{flex:none;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:2px 8px}
+.hy-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.hy-h{display:flex;align-items:center;gap:18px;margin:10px 0 18px}.hy-h h2{margin:0;font-size:28px;line-height:1.15}.hy-h p{margin:4px 0 0}
+.hy-big{font:700 64px/.9 Arial,Helvetica,sans-serif;color:var(--gilt-d);letter-spacing:-.04em;min-width:1.2em}
+.hy-st{display:grid;grid-template-columns:2.4em 1fr;gap:6px;margin:0 0 18px;max-width:40em}
+.hy-st p{margin:0;font-size:19px;line-height:1.6}.hy-l{font-weight:700;color:var(--gilt);padding-top:3px}
+.hy-st.ref{grid-template-columns:1fr;padding-left:2.4em}.hy-st.ref .hy-l{font-size:13px}.hy-st.ref p{font-style:italic}
+.hy-none{background:var(--panel);border-radius:14px;padding:16px 18px;max-width:40em}
+.hy-note{font-size:14px;max-width:40em}
 @media(prefers-reduced-motion:reduce){#tabs{transition:none}}
 </style>
 </head>
@@ -346,6 +397,7 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
   <nav id="tabs" aria-label="All sections">
     <p class="ng">Bible</p><a href="#read">Read</a><a href="#search">Search</a><a href="#plan">Reading plan</a>
     <p class="ng">Sabbath School</p><a href="#ss">This week’s lesson</a><a href="#sum">Summaries</a><a href="#kids">Children</a>
+    <p class="ng">Worship</p><a href="#hymns">Hymnal</a>
     <p class="ng">Study</p><a href="#fb">Fundamental Beliefs</a><a href="#egw">EGW Library</a>
     <p class="ng">My notes</p><a href="#notes">Notes</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a>
     <p class="nfoot">King James Version and Kiswahili Neno</p>
@@ -404,6 +456,16 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
   <div class="seg stabs" id="stabs" hidden><button type="button" data-st="bible" aria-pressed="true">Bible</button><button type="button" data-st="egw" aria-pressed="false">Ellen G. White</button></div>
   <div id="sres"></div>
   <div id="eres" hidden></div>
+</section>
+
+<section class="view" id="v-hymns" hidden>
+  <div id="hy-list">
+    <div class="seg hy-seg" role="group" aria-label="Hymnal"><button type="button" data-hb="sdah" aria-pressed="true">SDA Hymnal</button><button type="button" data-hb="nzk" aria-pressed="false">Nyimbo za Kristo</button></div>
+    <form class="bar" id="hy-form" onsubmit="return false"><input type="search" id="hy-q" placeholder="Number, title or words" aria-label="Find a hymn by number, title or words" inputmode="search" style="flex:1"></form>
+    <p class="muted" id="hy-count"></p>
+    <div id="hy-res"></div>
+  </div>
+  <article id="hy-one" hidden></article>
 </section>
 
 <section class="view" id="v-notes" hidden>
@@ -545,22 +607,24 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
   <form id="goform" class="pk-go"><input type="text" id="go" placeholder="Type a reference, e.g. Rom 8:28" aria-label="Go to reference" enterkeyhint="go"><button class="btn pri">Go</button></form>
   <div id="pk-body"></div>
 </div></div>
-<div id="selbar" hidden>
-  <span class="lab" id="sellab"></span>
-  <button class="sw sw1" data-h="1" aria-label="Yellow highlight">A</button><button class="sw sw2" data-h="2" aria-label="Blue highlight">A</button><button class="sw sw3" data-h="3" aria-label="Pink highlight">A</button><button class="sw sw4" data-h="4" aria-label="Green highlight">A</button><button data-h="0">Clear</button>
-  <button id="snote">Note</button><button id="smem">Memorise</button><button id="sjour">Journal</button><button id="scopy">Copy</button><button id="sx" aria-label="Clear selection">Done</button>
+<div id="selbar" hidden role="region" aria-label="Selected verses">
+  <div class="vs-head"><b class="lab" id="sellab"></b><span class="vs-hint" id="selhint"></span><button class="vs-x" id="sx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="vs-hl" role="group" aria-label="Highlight"><button class="sw sw1" data-h="1" type="button" aria-label="Yellow highlight"></button><button class="sw sw2" data-h="2" type="button" aria-label="Blue highlight"></button><button class="sw sw3" data-h="3" type="button" aria-label="Pink highlight"></button><button class="sw sw4" data-h="4" type="button" aria-label="Green highlight"></button><button class="sw sw0" data-h="0" type="button" aria-label="Remove highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg></button></div>
+  <div class="vs-acts">
+    <button id="sstudy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6 4.6 8.6 4.6 12 6.4c3.4-1.8 6-1.8 8 -.9V18c-2-.9-4.6-.9-8 .9-3.4-1.8-6-1.8-8-.9z"/><path d="M12 6.4v12.5"/></svg><span>Study</span></button><button id="snote" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7.5h4M9 12h6.5M9 16h4.5"/></svg><span>Note</span></button><button id="scopy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button><button id="sshare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v12M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5v6.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-6.5"/></svg><span>Share</span></button><button id="smem" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.5-5 3.5z"/></svg><span>Memorise</span></button><button id="sjour" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11.5a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11.5M9 8.5h6"/></svg><span>Journal</span></button>
+  </div>
 </div>
 
 <aside id="study" hidden aria-label="Verse study">
   <div class="st-head">
-    <div class="st-top"><h3 id="st-ref"></h3><button id="st-prev" aria-label="Previous verse">‹</button><button id="st-next" aria-label="Next verse">›</button><button id="st-close" aria-label="Close study">✕</button></div>
+    <div class="st-top"><p class="st-kicker">Verse study</p><h3 id="st-ref"></h3><button id="st-prev" class="ic" aria-label="Previous verse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button id="st-next" class="ic" aria-label="Next verse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button id="st-close" class="ic" aria-label="Close study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <p class="st-verse" id="st-verse"></p>
     <p class="st-sw" id="st-sw" hidden></p>
     <p class="st-links" id="st-links"></p>
-    <div class="st-acts"><button class="sw sw1" data-sh="1" aria-label="Yellow highlight">A</button><button class="sw sw2" data-sh="2" aria-label="Blue highlight">A</button><button class="sw sw3" data-sh="3" aria-label="Pink highlight">A</button><button class="sw sw4" data-sh="4" aria-label="Green highlight">A</button><button data-sh="0">Clear</button><button id="st-note">Note</button><button id="st-mem">Memorise</button><button id="st-jour">Journal</button><button id="st-copy">Copy</button></div>
+    <div class="st-acts"><button class="sw sw1" data-sh="1" type="button" aria-label="Yellow highlight"></button><button class="sw sw2" data-sh="2" type="button" aria-label="Blue highlight"></button><button class="sw sw3" data-sh="3" type="button" aria-label="Pink highlight"></button><button class="sw sw4" data-sh="4" type="button" aria-label="Green highlight"></button><button class="sw sw0" data-sh="0" aria-label="Remove highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg></button><button id="st-note">Note</button><button id="st-mem">Memorise</button><button id="st-jour">Journal</button><button id="st-copy">Copy</button></div>
 
   </div>
-  <div class="st-tabs" role="tablist"><button role="tab" data-tab="words">Word by word</button><button role="tab" data-tab="comm">Commentary</button><button role="tab" data-tab="egw">Ellen G. White</button><button role="tab" data-tab="ai">Study notes</button><button id="st-close2" aria-label="Close study" style="flex:0 0 44px">✕</button></div>
+  <div class="st-tabs" role="tablist"><button role="tab" data-tab="words">Word by word</button><button role="tab" data-tab="comm">Commentary</button><button role="tab" data-tab="egw">Ellen G. White</button><button role="tab" data-tab="ai">Study notes</button></div>
   <div id="st-body"></div>
 </aside>
 
@@ -630,7 +694,7 @@ function renderRead(){if(!B)return;if(S.prefs.ver&&S.prefs.ver!=='kjv'&&!SW){swL
   $('#prev').disabled=b===0&&c===1;$('#next').disabled=b===65&&c===22;$('#cprev').disabled=$('#prev').disabled;$('#cnext').disabled=$('#next').disabled;
   const ns=ch.map((_,i)=>i+1).filter(v=>S.notes[`${b}:${c}:${v}`]);
   $('#notelist').innerHTML=ns.length?ns.map(v=>`<button data-nv="${v}"><b>Verse ${v}</b><br>${esc(S.notes[`${b}:${c}:${v}`])}</button>`).join(''):'<p class="muted">No notes yet. Select a verse and choose Note.</p>';
-  const n=sel.size;$('#selbar').hidden=!n||!$('#study').hidden;if(n)$('#sellab').textContent=rangeRef(b,c,sel);
+  const n=sel.size;$('#selbar').hidden=!n||!$('#study').hidden;if(n){$('#sellab').textContent=rangeRef(b,c,sel);$('#selhint').textContent=multi?'Tap more verses to add them':'';$('#sstudy').hidden=n>1}
   $('#hscope').textContent=n?`Working on ${rangeRef(b,c,sel)}.`:`Working on the whole of ${B[b][0]} ${c}. Select verses to narrow it.`}
 function step(d){let{b,c}=S.prefs;c+=d;if(c<1){if(!b)return;b--;c=B[b][1].length}else if(c>B[b][1].length){if(b===65)return;b++;c=1}go(b,c)}
 const selText=()=>{const{b,c}=S.prefs;return[...sel].sort((a,z)=>a-z).map(v=>`${v} ${vtext(b,c,v)}`).join(VER()==='par'?'\n':' ')};
@@ -639,7 +703,8 @@ $('#ver').onchange=e=>{S.prefs.ver=e.target.value;save('prefs');if(e.target.valu
 let multi=false;
 $('#text').addEventListener('click',e=>{const el=e.target.closest('.v');if(!el)return;const v=+el.dataset.v;
   if(multi||e.shiftKey||e.ctrlKey||e.metaKey){if(!multi){multi=true;$('#multi').setAttribute('aria-pressed','true')}sel.has(v)?sel.delete(v):sel.add(v);renderRead();return}
-  openStudy(S.prefs.b,S.prefs.c,v)});
+  if(!$('#study').hidden){openStudy(S.prefs.b,S.prefs.c,v);return}
+  if(sel.size===1&&sel.has(v))sel.clear();else sel=new Set([v]);renderRead()});
 $('#multi').onclick=()=>{multi=!multi;$('#multi').setAttribute('aria-pressed',multi);if(!multi)sel.clear();closeStudy(true);renderRead()};
 $('#text').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.v')){e.preventDefault();e.target.click()}});
 $('#book').onchange=e=>go(+e.target.value,1);$('#chap').onchange=e=>go(S.prefs.b,+e.target.value);
@@ -654,11 +719,13 @@ document.addEventListener('keydown',e=>{if(location.hash.replace('#','')!=='read
 /* selection actions */
 document.querySelectorAll('#selbar [data-h]').forEach(btn=>btn.onclick=()=>{const{b,c}=S.prefs,h=btn.dataset.h;for(const v of sel){const id=`${b}:${c}:${v}`;h==='0'?delete S.hl[id]:S.hl[id]=h}save('hl');sel.clear();renderRead()});
 $('#sx').onclick=()=>{sel.clear();renderRead()};
-$('#scopy').onclick=async()=>{const{b,c}=S.prefs;try{await navigator.clipboard.writeText(`${rangeRef(b,c,sel)} (${vlabel()})\n${selText()}`);$('#scopy').textContent='Copied'}catch(e){$('#scopy').textContent='Copy blocked'}setTimeout(()=>$('#scopy').textContent='Copy',1500)};
+$('#scopy').onclick=async()=>{const{b,c}=S.prefs,L=$('#scopy span');try{await navigator.clipboard.writeText(`${rangeRef(b,c,sel)} (${vlabel()})\n${selText()}`);L.textContent='Copied'}catch(e){L.textContent='Copy blocked'}setTimeout(()=>L.textContent='Copy',1500)};
+$('#sshare').onclick=async()=>{const{b,c}=S.prefs,t=`${selText()}\n${rangeRef(b,c,sel)} (${vlabel()})`;if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);$('#sshare span').textContent='Copied'}catch(e){}setTimeout(()=>$('#sshare span').textContent='Share',1500)}};
+$('#sstudy').onclick=()=>{const{b,c}=S.prefs;openStudy(b,c,Math.min(...sel))};
 function addMemory(b,c,vs){vs=[...vs].sort((a,z)=>a-z);const key=`${b}:${c}:${vs.join(',')}`;
   if(!S.memory.some(m=>m.key===key)){S.memory.push({key,ref:rangeRef(b,c,vs)+(VER()==='kjv'?'':` (${vlabel()})`),text:vs.map(v=>vtext(b,c,v)).join(' '),box:0,due:today()});save('memory')}}
 const flashBtn=(el,t,back)=>{el.textContent=t;setTimeout(()=>el.textContent=back,1500)};
-$('#smem').onclick=()=>{addMemory(S.prefs.b,S.prefs.c,sel);flashBtn($('#smem'),'Added','Memorise')};
+$('#smem').onclick=()=>{addMemory(S.prefs.b,S.prefs.c,sel);flashBtn($('#smem span'),'Added','Memorise')};
 $('#sjour').onclick=()=>{const{b,c}=S.prefs;startJournal({ref:rangeRef(b,c,sel),s:selText()});sel.clear()};
 let noteV=null;
 function openNote(v){const{b,c}=S.prefs;noteV=v;$('#mtitle').textContent=`Note on ${B[b][0]} ${c}:${v}`;$('#mq').textContent=B[b][1][c-1][v-1];$('#mtext').value=S.notes[`${b}:${c}:${v}`]||'';$('#mdel').hidden=!S.notes[`${b}:${c}:${v}`];$('#modal').hidden=false;$('#mtext').focus()}
@@ -724,7 +791,7 @@ function openStudy(b,c,v,tab){if(S.prefs.b!==b||S.prefs.c!==c){S.prefs.b=b;S.pre
 function closeStudy(keep){if($('#study').hidden)return;$('#study').hidden=true;document.body.classList.remove('studying');if(!keep){sel.clear();renderRead()}}
 function stepVerse(d){let{b,c,v}=st;v+=d;if(v<1){if(c>1){c--}else if(b>0){b--;c=B[b][1].length}else return;v=B[b][1][c-1].length}
   else if(v>B[b][1][c-1].length){if(c<B[b][1].length){c++}else if(b<65){b++;c=1}else return;v=1}openStudy(b,c,v)}
-function renderStudy(){const{b,c,v}=st;$('#st-ref').textContent=`${B[b][0]} ${c}:${v}`;$('#st-verse').textContent=B[b][1][c-1][v-1];$('#st-links').innerHTML='Compare: '+linkRow(b,c,v);$('#st-sw').hidden=true;swLoad().then(()=>{if(st.b===b&&st.c===c&&st.v===v){$('#st-sw').textContent='Kiswahili (Neno): '+SW[b][1][c-1][v-1];$('#st-sw').hidden=false}},()=>{});
+function renderStudy(){const{b,c,v}=st;$('#st-ref').textContent=`${B[b][0]} ${c}:${v}`;$('#st-verse').textContent=B[b][1][c-1][v-1];$('#st-links').innerHTML='<span>Compare</span> '+linkRow(b,c,v);$('#st-sw').hidden=true;swLoad().then(()=>{if(st.b===b&&st.c===c&&st.v===v){$('#st-sw').innerHTML='<span>Kiswahili (Neno)</span>'+esc(SW[b][1][c-1][v-1]);$('#st-sw').hidden=false}},()=>{});
   document.querySelectorAll('.st-tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===st.tab));
   {const sp=$('#study'),tb=document.querySelector('.st-tabs');if(st.open==='tab'){if(sp.scrollTop>tb.offsetTop)sp.scrollTop=tb.offsetTop}else sp.scrollTop=0;st.open=null}({words:renderWords,comm:renderComm,egw:renderEGW,ai:renderAI})[st.tab]()}
 const fail=e=>{$('#st-body').innerHTML='<p class="muted">This study data couldn’t load. Check your connection and try again.</p>'};
@@ -850,7 +917,7 @@ $('#st-body').addEventListener('click',e=>{const t=e.target.closest('button,a[da
   if(t.id==='ai-copy'){navigator.clipboard.writeText(`${aiRef}\n\n${aiText}`).then(()=>flashBtn(t,'Copied','Copy'),()=>flashBtn(t,'Copy blocked','Copy'));return}
   if(t.id==='ai-jour'){closeStudy();startJournal({ref:aiRef,s:B[st.b][1][st.c-1][st.v-1],o:aiText})}});
 document.querySelectorAll('.st-tabs button').forEach(x=>x.onclick=()=>{st.tab=x.dataset.tab;st.open='tab';renderStudy()});
-$('#st-close').onclick=()=>closeStudy();$('#st-close2').onclick=()=>closeStudy();$('#st-prev').onclick=()=>stepVerse(-1);$('#st-next').onclick=()=>stepVerse(1);
+$('#st-close').onclick=()=>closeStudy();$('#st-prev').onclick=()=>stepVerse(-1);$('#st-next').onclick=()=>stepVerse(1);
 document.querySelectorAll('[data-sh]').forEach(x=>x.onclick=()=>{const id=`${st.b}:${st.c}:${st.v}`;x.dataset.sh==='0'?delete S.hl[id]:S.hl[id]=x.dataset.sh;save('hl');renderRead()});
 $('#st-note').onclick=()=>openNote(st.v);
 $('#st-mem').onclick=()=>{addMemory(st.b,st.c,[st.v]);flashBtn($('#st-mem'),'Added','Memorise')};
@@ -917,6 +984,37 @@ $('#jlist').onclick=async e=>{const t=e.target;const x=S.journal.find(j=>j.id===
   if(t.dataset.je){editId=x.id;$('#jdate').value=x.date;$('#jref').value=x.ref;$('#jtitle').value=x.title;$('#js').value=x.s;$('#jo').value=x.o;$('#ja').value=x.a;$('#jp').value=x.p;$('#jhead').textContent='Edit entry';$('#jcancel').hidden=false;$('#jform').scrollIntoView({block:'start'})}
   if(t.dataset.jc){try{await navigator.clipboard.writeText(`${x.title||x.ref}\n${x.date} · ${x.ref}\n\nScripture: ${x.s}\n\nObservation: ${x.o}\n\nApplication: ${x.a}\n\nPrayer: ${x.p}`);t.textContent='Copied'}catch(err){t.textContent='Copy blocked'}}
   if(t.dataset.jd){if(t.dataset.arm){S.journal=S.journal.filter(j=>j.id!==x.id);save('journal');renderJournal()}else{t.dataset.arm=1;t.textContent='Tap again to delete'}}};
+
+/* ---------- hymnal ---------- */
+const HY={sdah:null,nzk:null},HYN={sdah:'SDA Hymnal (1985)',nzk:'Nyimbo za Kristo'},HYU={sdah:'https://adventhymnals.org/seventh-day-adventist-hymnal/',nzk:'https://adventhymnals.org/nyimbo-za-kristo/'};
+let HB='sdah',HO=null;
+async function hyLoad(k){return HY[k]||(HY[k]=await getJ(`hymns/${k}.json`))}
+async function renderHymns(){document.querySelectorAll('.hy-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hb===HB));
+  if(HO){hyShow(HO.k,HO.n);return}$('#hy-one').hidden=true;$('#hy-list').hidden=false;
+  let L;try{L=await hyLoad(HB)}catch(e){$('#hy-res').innerHTML='<p class="muted">The hymnal couldn’t load. Check your connection.</p>';return}
+  const q=$('#hy-q').value.trim().toLowerCase(),qn=q.replace(/^#/,'');
+  let R=L;if(q){const num=L.filter(h=>String(h.n).toLowerCase()===qn),tt=L.filter(h=>h.t.toLowerCase().includes(q)&&!num.includes(h)),ww=q.length>2?L.filter(h=>h.s&&!num.includes(h)&&!tt.includes(h)&&h.s.some(x=>x[1].toLowerCase().includes(q))):[];R=[...num,...tt,...ww]}
+  const nw=L.filter(h=>h.s).length;
+  $('#hy-count').textContent=q?`${R.length} ${R.length===1?'hymn':'hymns'} found`:(HB==='sdah'?`${L.length} hymns. Words are shown for ${nw} hymns whose texts were published before 1929.`:`${L.length} hymns. Words open on Advent Hymnals.`);
+  $('#hy-res').innerHTML=R.length?R.slice(0,q?300:L.length).map(h=>`<button type="button" class="hy-row" data-hn="${esc(String(h.n))}"><span class="hy-n">${esc(String(h.n))}</span><span class="hy-t">${esc(h.t)}</span>${h.s?'<span class="hy-w">Words</span>':''}</button>`).join(''):'<p class="empty">No hymn matches. Try a number, part of the title, or a word from the hymn.</p>'}
+async function hyShow(k,n){const L=await hyLoad(k),h=L.find(x=>String(x.n)===String(n));if(!h){HO=null;return renderHymns()}HO={k,n};HB=k;
+  $('#hy-list').hidden=true;const A=$('#hy-one');A.hidden=false;const ext=HYU[k]+h.u+'/';
+  const stz=h.s?h.s.map(([l,t])=>`<div class="hy-st${l==='Refrain'?' ref':''}"><span class="hy-l">${l==='Refrain'?'Refrain':esc(l)}</span><p>${esc(t).replace(/\n/g,'<br>')}</p></div>`).join(''):'';
+  const miss=h.om&&h.om.length?`<p class="muted hy-note">${h.om[0]==='refrain'?'The refrain':`Stanza${h.om.length>1?'s':''} ${h.om.join(' and ')}`} ${h.om.length>1?'aren’t':'isn’t'} shown, because ${h.om.length>1?'they':'it'} couldn’t be matched to a pre-1929 printing.</p>`:'';
+  const none=k==='nzk'?'<p class="hy-none">The words of Nyimbo za Kristo aren’t included in the app, because the hymnal (1944) may still be under copyright. Open the hymn on Advent Hymnals to sing along.</p>'
+    :'<p class="hy-none">The words aren’t included in the app, because this hymn’s text may still be under copyright. Open it on Advent Hymnals for the words, music and audio.</p>';
+  const L2=L.findIndex(x=>x===h),pv=L[L2-1],nx=L[L2+1];
+  A.innerHTML=`<div class="hy-top"><button class="btn ghost" type="button" id="hy-back">← ${esc(HYN[k])}</button><span class="nsp"></span>${pv?`<button class="ic" type="button" data-hgo="${esc(String(pv.n))}" aria-label="Previous hymn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>`:''}${nx?`<button class="ic" type="button" data-hgo="${esc(String(nx.n))}" aria-label="Next hymn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`:''}</div>
+    <header class="hy-h"><span class="hy-big">${esc(String(h.n))}</span><div><h2>${esc(h.t)}</h2><p class="muted">${esc(HYN[k])}</p></div></header>
+    ${stz||none}${miss}
+    <div class="mlk" style="margin-top:18px"><a href="${esc(ext)}" target="_blank" rel="noopener">${h.s?'Music and audio on Advent Hymnals':'Open on Advent Hymnals'}</a></div>
+    ${h.src?`<p class="credit">Text as sung in the SDA Hymnal; the same hymn appears in ${esc(h.src)}, so its words are in the public domain.</p>`:''}`;
+  window.scrollTo(0,0)}
+document.querySelector('.hy-seg').onclick=e=>{const b=e.target.closest('[data-hb]');if(!b)return;HB=b.dataset.hb;HO=null;$('#hy-q').value='';renderHymns()};
+$('#hy-q').addEventListener('input',()=>{clearTimeout(window.__hq);window.__hq=setTimeout(renderHymns,150)});
+$('#hy-form').addEventListener('submit',()=>{const q=$('#hy-q').value.trim().replace(/^#/,'');const L=HY[HB];if(L&&L.some(h=>String(h.n).toLowerCase()===q.toLowerCase()))hyShow(HB,q)});
+$('#hy-res').onclick=e=>{const b=e.target.closest('[data-hn]');if(b)hyShow(HB,b.dataset.hn)};
+$('#hy-one').onclick=e=>{if(e.target.closest('#hy-back')){HO=null;renderHymns();return}const g=e.target.closest('[data-hgo]');if(g)hyShow(HB,g.dataset.hgo)};
 
 /* ---------- notes ---------- */
 const NK={general:'General',sermon:'Sermon',ss:'Sabbath School class',study:'Bible study',prayer:'Prayer list',meeting:'Meeting'};
@@ -1155,11 +1253,11 @@ $('#fb-back').onclick=()=>{$('#fb-one').hidden=true;$('#fb-list').hidden=false;r
 $('#fb-prev').onclick=()=>openFB(fbCur-1);$('#fb-next').onclick=()=>openFB(fbCur+1);
 
 /* ---------- routing ---------- */
-const VIEWS=['notes','read','search','journal','memory','plan','ss','sum','kids','fb','egw'];
+const VIEWS=['hymns','notes','read','search','journal','memory','plan','ss','sum','kids','fb','egw'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'read';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   $('#vtitle').textContent=VT[v]||'Bible Study';closeMore();$('#bmore').classList.toggle('on',!['read','ss','sum','notes','search'].includes(v));document.querySelectorAll('#tabs a,#bnav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='notes')renderNotes();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='kids')renderKids();if(v==='sum')renderSum();if(v==='egw')renderLib()}
-const VT={notes:'Notes',read:'Read',search:'Search',plan:'Reading plan',ss:'Sabbath School',sum:'Summaries',kids:'Children',fb:'Fundamental Beliefs',egw:'EGW Library',journal:'Journal',memory:'Memory verses'};
+  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='notes')renderNotes();if(v==='hymns')renderHymns();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='kids')renderKids();if(v==='sum')renderSum();if(v==='egw')renderLib()}
+const VT={hymns:'Hymnal',notes:'Notes',read:'Read',search:'Search',plan:'Reading plan',ss:'Sabbath School',sum:'Summaries',kids:'Children',fb:'Fundamental Beliefs',egw:'EGW Library',journal:'Journal',memory:'Memory verses'};
 function openMore(){document.body.classList.add('more');$('#scrim').hidden=false;$('#bmore').setAttribute('aria-expanded','true')}
 function closeMore(){document.body.classList.remove('more');$('#scrim').hidden=true;$('#bmore').setAttribute('aria-expanded','false')}
 $('#bmore').onclick=()=>document.body.classList.contains('more')?closeMore():openMore();$('#scrim').onclick=closeMore;
