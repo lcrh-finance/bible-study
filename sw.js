@@ -1,4 +1,4 @@
-const V='bible-study-v16';
+const V='bible-study-v17';
 const CORE=['./','index.html','bible.json','sw/neno.json','lexH.json','lexG.json','conc.json','egw/books.json','egwlib/index.json','ss/answers.json','ss/summaries.json','ss/mission.json','hymns/sdah.json','hymns/nzk.json','fb/beliefs.json','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

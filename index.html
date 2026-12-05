@@ -26,12 +26,12 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--uif);overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
 .cover{background:var(--cover);color:var(--cover-ink);padding:max(18px,env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 0 max(5vw,16px,env(safe-area-inset-left));position:relative}
-.cover h1{font:600 30px/1.05 Arial,Helvetica,sans-serif;margin:0 0 4px;letter-spacing:.01em;padding-right:40px}
+.cover h1{font:600 30px/1.05 var(--uif);margin:0 0 4px;letter-spacing:.01em;padding-right:40px}
 .cover>p{padding-right:40px}
 .cover p{margin:0 0 14px;opacity:.82;font-size:15px}
 .ribbon{position:absolute;right:max(5vw,16px);top:0;display:none;width:22px;height:64px}
@@ -49,19 +49,19 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.5}
 .btn[aria-pressed=true]{background:var(--gilt);border-color:var(--gilt);color:#fff}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 @media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 340px}}
-.page h2{font:600 40px/1.05 Arial,Helvetica,sans-serif;margin:0 0 4px;text-wrap:balance}
+.page h2{font:600 40px/1.05 var(--uif);margin:0 0 4px;text-wrap:balance}
 .page .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
-#text{font:21px/1.75 Arial,Helvetica,sans-serif;max-width:68ch}
+#text{font:21px/1.75 var(--uif);max-width:68ch}
 #text.lines .v{display:block;margin-bottom:6px}
 .v{cursor:pointer;border-radius:3px;padding:1px 0;transition:background .15s}
 .v:hover{background:var(--panel)}
-.v sup{font:700 11px Arial,Helvetica,sans-serif;color:var(--gilt);margin:0 3px 0 2px;vertical-align:4px}
+.v sup{font:700 11px var(--uif);color:var(--gilt);margin:0 3px 0 2px;vertical-align:4px}
 .v.h-1{background:var(--h1)}.v.h-2{background:var(--h2)}.v.h-3{background:var(--h3)}.v.h-4{background:var(--h4)}
 .v.sel{outline:2px dashed var(--gilt);outline-offset:1px}
 .nm{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cover);margin-left:3px;vertical-align:2px}
 .pager{display:flex;justify-content:space-between;gap:8px;margin-top:28px;max-width:68ch}
 aside .card,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
-.card h3{margin:0 0 10px;font:600 22px/1.1 Arial,Helvetica,sans-serif}
+.card h3{margin:0 0 10px;font:600 22px/1.1 var(--uif)}
 .muted{color:var(--mute);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chips .btn{min-height:38px;padding:0 11px;font-size:14px}
@@ -78,25 +78,25 @@ aside .card,.card{background:var(--panel);border:1px solid var(--line);border-ra
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}
 .modal[hidden]{display:none}
 .modal .box{background:var(--bg);border-radius:14px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}
-.modal h3{margin:0 0 6px;font:600 24px Arial,Helvetica,sans-serif}
-.modal .q{font:17px/1.55 Arial,Helvetica,sans-serif;color:var(--mute);margin:0 0 12px}
+.modal h3{margin:0 0 6px;font:600 24px var(--uif)}
+.modal .q{font:17px/1.55 var(--uif);color:var(--mute);margin:0 0 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
 .res{border-top:1px solid var(--line);padding:12px 0;cursor:pointer}
-.res b{color:var(--gilt);font-size:14px}.res div{font:18px/1.55 Arial,Helvetica,sans-serif}
+.res b{color:var(--gilt);font-size:14px}.res div{font:18px/1.55 var(--uif)}
 mark{background:var(--h1);color:inherit;border-radius:2px}
 .soap label{display:block;font-weight:700;margin:12px 0 4px}
 .soap label span{color:var(--mute);font-weight:400;font-size:14px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .fields input{width:100%}
 .entry{border-top:1px solid var(--line);padding:14px 0}
-.entry h4{margin:0;font:600 21px Arial,Helvetica,sans-serif}
+.entry h4{margin:0;font:600 21px var(--uif)}
 .entry dl{margin:6px 0 0}.entry dt{font-weight:700;font-size:13px;color:var(--gilt);margin-top:6px}.entry dd{margin:0;white-space:pre-wrap}
 .flash{min-height:260px;display:grid;place-items:center;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:14px}
-.flash .ref{font:600 34px/1.1 Arial,Helvetica,sans-serif}
-.flash .txt{font:21px/1.6 Arial,Helvetica,sans-serif;max-width:60ch;margin-top:12px}
+.flash .ref{font:600 34px/1.1 var(--uif)}
+.flash .txt{font:21px/1.6 var(--uif);max-width:60ch;margin-top:12px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.stat b{display:block;font:600 clamp(28px,4vw,38px)/1.05 Arial,Helvetica,sans-serif}
+.stat b{display:block;font:600 clamp(28px,4vw,38px)/1.05 var(--uif)}
 .meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--gilt)}
 details.bk{border-top:1px solid var(--line)}
 details.bk summary{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:10px 0;cursor:pointer;min-height:44px}
@@ -111,9 +111,9 @@ details.bk summary span:last-child{text-align:right;font-size:14px;color:var(--m
 #study[hidden]{display:none}
 .st-head{background:var(--cover);color:var(--cover-ink);padding:max(14px,env(safe-area-inset-top)) 16px 0}
 .st-top{display:flex;align-items:center;gap:6px}
-.st-top h3{margin:0 auto 0 0;font:600 28px/1.1 Arial,Helvetica,sans-serif}
+.st-top h3{margin:0 auto 0 0;font:600 28px/1.1 var(--uif)}
 .st-top button{min-width:44px;min-height:44px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:inherit;font-weight:700}
-.st-verse{font:20px/1.55 Arial,Helvetica,sans-serif;margin:10px 0 12px}
+.st-verse{font:20px/1.55 var(--uif);margin:10px 0 12px}
 .st-acts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .st-acts button{min-height:36px;border:0;border-radius:7px;padding:0 10px;background:rgba(255,255,255,.14);color:inherit;font-weight:600;font-size:13px}
 .st-acts .sw{width:36px;padding:0}
@@ -126,47 +126,47 @@ details.bk summary span:last-child{text-align:right;font-size:14px;color:var(--m
 .seg button[aria-pressed=true]{background:var(--cover);color:var(--cover-ink)}
 .wrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2px 12px;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;min-height:44px}
 .wrow:hover,.wrow[aria-expanded=true]{background:var(--panel)}
-.wrow .en{font:600 18px/1.3 Arial,Helvetica,sans-serif}
-.wrow .og{font:22px/1.3 "Noto Serif Hebrew",Arial,Helvetica,sans-serif;text-align:end}
+.wrow .en{font:600 18px/1.3 var(--uif)}
+.wrow .og{font:22px/1.3 "Noto Serif Hebrew",var(--uif);text-align:end}
 .wrow .tr{color:var(--mute);font-size:13px}
 .wrow .num{color:var(--gilt);font-size:13px;font-weight:700;text-align:end}
 .wrow .df{grid-column:1/-1;font-size:14px;color:var(--mute)}
 .wrow.dim .en{font-weight:400;color:var(--mute)}
-.og,.ilw b,[lang=he]{font-family:"Noto Serif Hebrew",Arial,Helvetica,sans-serif}
+.og,.ilw b,[lang=he]{font-family:"Noto Serif Hebrew",var(--uif)}
 .wdet{background:var(--panel);border-radius:0 0 10px 10px;padding:4px 14px 14px;font-size:15px;margin-bottom:6px}
 .wdet h4{margin:12px 0 2px;font-size:13px;color:var(--gilt)}
 .wdet p{margin:2px 0}.wdet ul{margin:2px 0;padding-left:20px}
-.wdet .big{font:30px/1.2 "Noto Serif Hebrew",Arial,Helvetica,sans-serif;margin-top:10px}
+.wdet .big{font:30px/1.2 "Noto Serif Hebrew",var(--uif);margin-top:10px}
 .occ{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .occ button{min-height:34px;border:1px solid var(--line);background:var(--bg);border-radius:7px;font-size:13px;padding:0 9px}
 .il{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .il.rtl{direction:rtl}
 .ilw{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.ilw b{font:400 24px/1.2 "Noto Serif Hebrew",Arial,Helvetica,sans-serif}
+.ilw b{font:400 24px/1.2 "Noto Serif Hebrew",var(--uif)}
 .ilw span{font-size:13px;direction:ltr}.ilw i{font-style:normal;color:var(--gilt);font-size:12px;font-weight:700;direction:ltr}
 .ilw[aria-pressed=true]{border-color:var(--gilt);background:var(--panel)}
 .cm{border-top:1px solid var(--line);padding:10px 0}
-.cmb{font:17px/1.6 Arial,Helvetica,sans-serif}
-.cmb p{margin:0 0 10px}.cmb h5{font:700 15px Arial,Helvetica,sans-serif;margin:12px 0 6px}
+.cmb{font:17px/1.6 var(--uif)}
+.cmb p{margin:0 0 10px}.cmb h5{font:700 15px var(--uif);margin:12px 0 6px}
 .cmb a{color:var(--cover);text-decoration:underline;cursor:pointer}
 .cmb.clip{max-height:460px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent)}
 details.intro{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}
 details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 .studying main{margin-right:0}@media(min-width:1100px){.studying main{margin-right:600px;margin-left:0}.studying .grid{grid-template-columns:minmax(0,1fr)}.studying aside{display:none}}
 .eg{border-top:1px solid var(--line);padding:12px 0}
-.eg h4{margin:0 0 6px;font:600 16px/1.3 Arial,Helvetica,sans-serif;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.eg h4{margin:0 0 6px;font:600 16px/1.3 var(--uif);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .eg h4 a{font-weight:600;font-size:13px;color:var(--gilt)}
 .eg .tag{font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 5px}
-.egt{font:17px/1.6 Arial,Helvetica,sans-serif}
+.egt{font:17px/1.6 var(--uif)}
 .egt mark{background:var(--h1)}
-.pm{font:600 11px Arial,Helvetica,sans-serif;color:var(--mute)}
+.pm{font:600 11px var(--uif);color:var(--mute)}
 .swv{display:block;color:var(--mute);font-style:italic;font-size:.93em;margin:2px 0 6px}
 .vlinks{font-size:14px;color:var(--mute);margin:-10px 0 18px}.vlinks a{color:var(--gilt);font-weight:600}
-.st-sw{font:italic 17px/1.5 Arial,Helvetica,sans-serif;opacity:.88;margin:-6px 0 10px}
+.st-sw{font:italic 17px/1.5 var(--uif);opacity:.88;margin:-6px 0 10px}
 .st-links{font-size:13px;margin:0 0 12px;opacity:.92}.st-links a{color:inherit;font-weight:600}
 .ss-card{background:var(--cover);color:var(--cover-ink);border-radius:16px;padding:22px}
 .ss-card .muted{color:var(--cover-ink);opacity:.8}
-.ss-h{font:600 clamp(26px,4vw,36px)/1.1 Arial,Helvetica,sans-serif;margin:4px 0 6px;text-wrap:balance}
+.ss-h{font:600 clamp(26px,4vw,36px)/1.1 var(--uif);margin:4px 0 6px;text-wrap:balance}
 .ss-card .btn{display:inline-flex;align-items:center;text-decoration:none}
 .ss-card .btn:not(.pri){background:rgba(255,255,255,.14);border-color:transparent;color:inherit}
 .ss-card .btn.pri{background:var(--gilt);border-color:var(--gilt);color:#fff}
@@ -174,14 +174,14 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 .ssd.today{background:var(--panel);border-radius:10px;padding:10px}
 .ssd b{font-weight:700}.ssd span{color:var(--mute);font-size:14px}
 .ssd .lk{display:flex;gap:10px;font-size:14px;font-weight:600}.ssd .lk a{color:var(--gilt)}
-.lgrp h3{font:600 22px Arial,Helvetica,sans-serif;margin:22px 0 4px}
+.lgrp h3{font:600 22px var(--uif);margin:22px 0 4px}
 .lbk{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;min-height:44px}
 .lbk:hover{background:var(--panel)}.lbk span{color:var(--mute);font-size:13px;white-space:nowrap}
-#lib-text{font:19px/1.65 Arial,Helvetica,sans-serif;max-width:70ch}
+#lib-text{font:19px/1.65 var(--uif);max-width:70ch}
 #lib-text p{margin:0 0 14px}
-#lib-text .ref{font:700 12px Arial,Helvetica,sans-serif;color:var(--gilt);margin-right:6px}
-#lib-text h4{font:600 24px Arial,Helvetica,sans-serif;margin:26px 0 10px}
-.lpg{border-top:1px solid var(--line);padding-top:6px;margin-top:18px;font:600 13px Arial,Helvetica,sans-serif;color:var(--mute);display:flex;gap:12px}
+#lib-text .ref{font:700 12px var(--uif);color:var(--gilt);margin-right:6px}
+#lib-text h4{font:600 24px var(--uif);margin:26px 0 10px}
+.lpg{border-top:1px solid var(--line);padding-top:6px;margin-top:18px;font:600 13px var(--uif);color:var(--mute);display:flex;gap:12px}
 .lpg a{color:var(--gilt)}
 #lib-text mark,#lib-res mark{background:var(--h1);color:inherit}
 #lib-res .res div{font-size:16px}
@@ -224,21 +224,21 @@ details.intro summary{cursor:pointer;font-weight:600;min-height:32px}
 /* REDESIGN (Dec 2026): a leather-bound study Bible. Oxblood binding as the sidebar (wide) or top bar (phone);
    white page; gilt kept for Scripture marks only: chapter numeral, verse numbers, references, ribbon marker on the
    current section. Arial throughout (owner's choice). Scale 12.5/14/16/21/34/92. */
-:root{--bg:#fff;--panel:#f7f3f2;--line:#e7dfdc;--ink:#1f1a1b;--mute:#675d5f;--cover:#5c1a24;--gilt:#7a5a1a;--gilt-d:#b08a3e;--cover-ink:#f8eee9;--side:248px}
+:root{--uif:Arial,Helvetica,sans-serif;--rf:var(--uif);--rs:1;--ral:left;--rlh:1.8;--bg:#fff;--panel:#f7f3f2;--line:#e7dfdc;--ink:#1f1a1b;--mute:#675d5f;--cover:#5c1a24;--gilt:#7a5a1a;--gilt-d:#b08a3e;--cover-ink:#f8eee9;--side:248px}
 a{color:var(--cover)}
 html{scroll-padding-top:70px}
 .cover{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:12px;min-height:calc(54px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .cover .brand{display:none}
-.cover #vtitle{font:700 19px/1.1 Arial,Helvetica,sans-serif;margin:0;padding:0;letter-spacing:0}
+.cover #vtitle{font:700 19px/1.1 var(--uif);margin:0;padding:0;letter-spacing:0}
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;transform:translateY(105%);visibility:hidden;transition:transform .22s,visibility .22s;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(31,26,27,.18);padding:10px 16px calc(86px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;max-height:82vh;overflow-y:auto}
 body.more #tabs{transform:none;visibility:visible}
-#tabs .ng{grid-column:1/-1;margin:12px 0 2px;padding:0 10px;font:700 13px Arial,Helvetica,sans-serif;color:var(--mute);opacity:1}
+#tabs .ng{grid-column:1/-1;margin:12px 0 2px;padding:0 10px;font:700 13px var(--uif);color:var(--mute);opacity:1}
 #tabs a{display:flex;align-items:center;min-height:46px;padding:10px;border-radius:10px;color:var(--ink);font-weight:600;opacity:1;text-decoration:none}
 #tabs a[aria-current=page]{background:var(--panel);color:var(--cover);box-shadow:inset 3px 0 0 var(--gilt-d)}
 #tabs .nfoot{display:none}
 #scrim{position:fixed;inset:0;z-index:6;background:rgba(31,26,27,.35)}
 #bnav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(6,1fr);gap:0;overflow:visible;background:var(--bg);border-top:1px solid var(--line);padding:2px max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left))}
-#bnav a,#bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 2px;border:0;border-radius:0;background:none;color:var(--mute);font:600 11.5px/1.1 Arial,Helvetica,sans-serif;text-decoration:none;opacity:1}
+#bnav a,#bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 2px;border:0;border-radius:0;background:none;color:var(--mute);font:600 11.5px/1.1 var(--uif);text-decoration:none;opacity:1}
 #bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #bnav svg.dots,.ic svg.dots{fill:currentColor;stroke:none}
 #bnav a[aria-current=page],#bnav button.on,#bnav button[aria-expanded=true]{color:var(--cover);background:none}
@@ -257,7 +257,7 @@ aside .card,.card{background:var(--panel);border:0;border-radius:14px}
 /* reading */
 .rhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 2px}
 .ptitle{margin:0;font:inherit}
-#pick{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:0;background:none;padding:2px 6px 2px 0;border-radius:8px;color:var(--ink);text-align:start;font:700 34px/1.12 Arial,Helvetica,sans-serif;letter-spacing:-.015em}
+#pick{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:0;background:none;padding:2px 6px 2px 0;border-radius:8px;color:var(--ink);text-align:start;font:700 34px/1.12 var(--uif);letter-spacing:-.015em}
 #pick .chev{flex:none;width:22px;height:22px;margin-top:5px;fill:none;stroke:var(--gilt-d);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #pick:hover #title{text-decoration:underline 2px var(--gilt-d);text-underline-offset:7px}
 .rtools{display:flex;align-items:center;gap:6px}
@@ -273,7 +273,7 @@ aside .card,.card{background:var(--panel);border:0;border-radius:14px}
 .page .sub{margin:4px 0 4px;font-size:14px}
 .vlinks{margin:0 0 26px}
 #text{font-size:21px;line-height:1.8;max-width:64ch}
-.drop{float:left;margin:9px 14px 0 -3px;font:700 92px/.76 Arial,Helvetica,sans-serif;letter-spacing:-.05em;color:var(--gilt-d);user-select:none}
+.drop{float:left;margin:9px 14px 0 -3px;font:700 92px/.76 var(--uif);letter-spacing:-.05em;color:var(--gilt-d);user-select:none}
 #text.lines .drop{margin-bottom:6px}
 .pager{max-width:64ch}
 /* passage picker */
@@ -296,7 +296,7 @@ aside .card,.card{background:var(--panel);border:0;border-radius:14px}
   body{padding-left:var(--side)}
   .cover{position:fixed;left:0;top:0;bottom:0;width:var(--side);flex-direction:column;align-items:stretch;gap:0;padding:26px 14px 18px;overflow-y:auto}
   .cover .brand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:0 10px 10px}
-  .cover .bn{font:700 22px/1.1 Arial,Helvetica,sans-serif}
+  .cover .bn{font:700 22px/1.1 var(--uif)}
   .ribbon{display:block;position:static;width:14px;height:38px}
   #sync{flex-basis:100%;padding-left:24px;font-size:12.5px;opacity:.7}
   .cover #vtitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -335,7 +335,7 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
 .nsn{font-size:14px;color:var(--ink);opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nedbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}.nsp{flex:1}
 .nedbar .btn{min-height:40px;padding:0 12px}
-.ntitle{width:100%;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:6px 0!important;font:700 28px/1.2 Arial,Helvetica,sans-serif!important;background:none!important}
+.ntitle{width:100%;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:6px 0!important;font:700 28px/1.2 var(--uif)!important;background:none!important}
 .ntitle:focus-visible{outline:none;border-bottom-color:var(--gilt-d)!important}
 .ned label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}.ned label .muted{font-weight:400;font-size:13px}
 .ned .fields{margin-top:6px}.ned .fields input,.ned .fields select{width:100%}
@@ -368,10 +368,10 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
 .st-head{background:var(--bg);color:var(--ink);padding:max(14px,env(safe-area-inset-top)) 20px 4px;border-bottom:0}
 .st-top{display:grid;grid-template-columns:1fr auto auto auto;align-items:end;gap:6px}
 .st-kicker{grid-column:1/-1;margin:0 0 -2px;font-size:13px;font-weight:700;color:var(--gilt)}
-.st-top h3{margin:0;font:700 28px/1.15 Arial,Helvetica,sans-serif;color:var(--cover);letter-spacing:-.01em}
+.st-top h3{margin:0;font:700 28px/1.15 var(--uif);color:var(--cover);letter-spacing:-.01em}
 .st-top .ic{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-width:44px}
-.st-verse{margin:14px 0 10px;padding-left:14px;border-left:3px solid var(--gilt-d);font:21px/1.6 Arial,Helvetica,sans-serif}
-.st-sw{margin:0 0 12px;padding-left:17px;font:16px/1.55 Arial,Helvetica,sans-serif;font-style:normal;color:var(--mute);opacity:1}
+.st-verse{margin:14px 0 10px;padding-left:14px;border-left:3px solid var(--gilt-d);font:21px/1.6 var(--uif)}
+.st-sw{margin:0 0 12px;padding-left:17px;font:16px/1.55 var(--uif);font-style:normal;color:var(--mute);opacity:1}
 .st-sw span,.st-links span{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:2px}
 .st-links{font-size:14px;opacity:1;color:var(--mute);margin:0 0 12px}.st-links a{color:var(--cover)}
 .st-acts{gap:8px;align-items:center;padding:10px 0 12px;border-top:1px solid var(--line);margin:0}
@@ -391,12 +391,41 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
 .hy-t{flex:1;font-size:16.5px}.hy-w{flex:none;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:2px 8px}
 .hy-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .hy-h{display:flex;align-items:center;gap:18px;margin:10px 0 18px}.hy-h h2{margin:0;font-size:28px;line-height:1.15}.hy-h p{margin:4px 0 0}
-.hy-big{font:700 64px/.9 Arial,Helvetica,sans-serif;color:var(--gilt-d);letter-spacing:-.04em;min-width:1.2em}
+.hy-big{font:700 64px/.9 var(--uif);color:var(--gilt-d);letter-spacing:-.04em;min-width:1.2em}
 .hy-st{display:grid;grid-template-columns:2.4em 1fr;gap:6px;margin:0 0 18px;max-width:40em}
 .hy-st p{margin:0;font-size:19px;line-height:1.6}.hy-l{font-weight:700;color:var(--gilt);padding-top:3px}
 .hy-st.ref{grid-template-columns:1fr;padding-left:2.4em}.hy-st.ref .hy-l{font-size:13px}.hy-st.ref p{font-style:italic}
 .hy-none{background:var(--panel);border-radius:14px;padding:16px 18px;max-width:40em}
 .hy-note{font-size:14px;max-width:40em}
+
+/* settings */
+#text{font-family:var(--rf);font-size:calc(21px*var(--rs));line-height:var(--rlh);text-align:var(--ral)}
+.drop{font-size:calc(92px*var(--rs))}
+.st-verse{font-family:var(--rf);font-size:calc(21px*var(--rs));text-align:var(--ral)}
+.st-sw{font-family:var(--rf)}
+#lib-text{font-family:var(--rf);font-size:calc(19px*var(--rs));line-height:var(--rlh)}#lib-text p{text-align:var(--ral)}
+.hy-st p{font-family:var(--rf);font-size:calc(19px*var(--rs));text-align:var(--ral)}
+#nbody{font-family:var(--rf);font-size:calc(17px*var(--rs))}
+.vbox p{font-family:var(--rf)}
+html[data-al=justify] #text,html[data-al=justify] #lib-text p,html[data-al=justify] .st-verse,html[data-al=justify] .set-ptext{hyphens:auto;-webkit-hyphens:auto}
+html[data-al=center] .drop,html[data-al=right] .drop{float:none;display:block;margin:0 0 6px}
+@media(max-width:640px){#text{font-size:calc(19px*var(--rs))}.drop{font-size:calc(70px*var(--rs))}}
+.set-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:900px){.set-grid{grid-template-columns:minmax(300px,400px) minmax(0,1fr)}.view#v-settings{max-width:1100px}}
+.set-card label,.set-l{display:block;margin:16px 0 6px;font-weight:700;font-size:14px}
+.set-card label output{font-weight:400;color:var(--mute);margin-left:6px}
+.set-card select{width:100%}
+.set-size{display:flex;align-items:center;gap:10px}.set-size input{flex:1;accent-color:var(--cover)}
+.set-a{font-weight:700;font-size:14px}.set-a.big{font-size:22px}
+.set-seg{display:flex;width:100%}.set-seg button{flex:1;padding:0 6px}
+.set-chk{display:flex!important;align-items:center;gap:10px;font-weight:400!important;font-size:15px!important}
+.set-chk input{width:20px;height:20px;accent-color:var(--cover)}
+#set-reset{margin-top:16px}
+.set-prev{padding:4px 2px}
+.set-ptext{font-family:var(--rf);font-size:calc(21px*var(--rs));line-height:var(--rlh);text-align:var(--ral);max-width:64ch}
+.set-ptext sup{color:var(--gilt);font-size:.55em;font-weight:700;margin-right:3px}
+.set-h{margin:30px 0 12px}
+#v-settings > .card{margin-bottom:14px}
 @media(prefers-reduced-motion:reduce){#tabs{transition:none}}
 </style>
 </head>
@@ -410,6 +439,7 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
     <p class="ng">Worship</p><a href="#hymns">Hymnal</a>
     <p class="ng">Study</p><a href="#fb">Fundamental Beliefs</a><a href="#egw">EGW Library</a>
     <p class="ng">My notes</p><a href="#notes">Notes</a><a href="#journal">Journal</a><a href="#memory">Memory verses</a>
+    <p class="ng">App</p><a href="#settings">Settings</a>
     <p class="nfoot">King James Version and Kiswahili Neno</p>
   </nav>
 </header>
@@ -430,6 +460,7 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
               <button id="lines" type="button" aria-pressed="false">Verse per line</button>
               <button id="multi" type="button" aria-pressed="false">Select several verses</button>
               <button id="markread" type="button" aria-pressed="false">Mark chapter read</button>
+              <button id="rset" type="button">Text size and font</button>
             </div>
           </div>
         </div>
@@ -531,13 +562,37 @@ body.more .cover{z-index:8}body.more #bnav{z-index:8}body.more #selbar{display:n
 <section class="view" id="v-plan" hidden>
   <div class="stats" id="stats"></div>
   <div class="bar"><button class="btn pri" id="cont">Continue reading</button><label class="muted" for="pstart">One-year plan started</label><input type="date" id="pstart"></div>
-  <div class="cols"><div><h3 style="font:600 24px Arial,Helvetica,sans-serif">Old Testament</h3><div id="ot"></div></div><div><h3 style="font:600 24px Arial,Helvetica,sans-serif">New Testament</h3><div id="nt"></div></div></div>
-  <div class="card" style="margin-top:28px"><h3>Offline use</h3><p class="muted">The Bible text works offline already. Save all word studies, commentaries, Ellen G. White passages and the EGW Library for offline use too (about 160 MB, best on Wi-Fi).</p><div class="row" style="justify-content:flex-start"><button class="btn" id="offall">Save everything for offline</button></div><p class="muted" id="offmsg"></p></div>
+  <div class="cols"><div><h3 style="font:600 24px var(--uif)">Old Testament</h3><div id="ot"></div></div><div><h3 style="font:600 24px var(--uif)">New Testament</h3><div id="nt"></div></div></div>
+</section>
+<section class="view" id="v-settings" hidden>
+  <div class="set-grid">
+    <div class="card set-card">
+      <h3>Reading text</h3>
+      <p class="muted">Changes the Bible, Ellen G. White books, hymns, verse study and your notes.</p>
+      <label for="set-font">Font</label>
+      <select id="set-font"></select>
+      <label for="set-size">Text size <output id="set-size-o" for="set-size">100%</output></label>
+      <div class="set-size"><button class="ic set-a" type="button" id="set-dn" aria-label="Smaller text">A</button><input type="range" id="set-size" min="80" max="170" step="5" aria-label="Text size"><button class="ic set-a big" type="button" id="set-up" aria-label="Larger text">A</button></div>
+      <p class="set-l">Alignment</p>
+      <div class="seg set-seg" id="set-al" role="group" aria-label="Alignment"><button type="button" data-al="left">Left</button><button type="button" data-al="justify">Justified</button><button type="button" data-al="center">Centre</button><button type="button" data-al="right">Right</button></div>
+      <p class="set-l">Line spacing</p>
+      <div class="seg set-seg" id="set-lh" role="group" aria-label="Line spacing"><button type="button" data-lh="1.55">Compact</button><button type="button" data-lh="1.8">Normal</button><button type="button" data-lh="2.1">Relaxed</button></div>
+      <label class="set-chk"><input type="checkbox" id="set-all"> Use this font for menus and buttons too</label>
+      <button class="btn ghost" type="button" id="set-reset">Reset to default</button>
+    </div>
+    <div class="set-prev" aria-live="polite">
+      <p class="set-l">Preview</p>
+      <div class="set-ptext"><span class="drop" aria-hidden="true">3</span><sup>16</sup>For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life. <sup>17</sup>For God sent not his Son into the world to condemn the world; but that the world through him might be saved.</div>
+    </div>
+  </div>
+  <h3 class="set-h">Your data</h3>
+    <div class="card"><h3>Offline use</h3><p class="muted">The Bible text works offline already. Save all word studies, commentaries, Ellen G. White passages and the EGW Library for offline use too (about 160 MB, best on Wi-Fi).</p><div class="row" style="justify-content:flex-start"><button class="btn" id="offall">Save everything for offline</button></div><p class="muted" id="offmsg"></p></div>
   <div class="card"><h3>Backup</h3><p class="muted">Your notes, highlights, journal, verses and progress are kept on this phone. Copy a backup now and then and keep it somewhere safe (e.g. email it to yourself); paste it here to restore.</p>
     <div class="row" style="justify-content:flex-start"><button class="btn" id="bcopy">Copy backup</button></div>
     <textarea id="bpaste" placeholder="Paste a backup here" aria-label="Paste backup"></textarea>
     <div class="row"><button class="btn" id="brestore">Restore from pasted backup</button></div></div>
 </section>
+
 <section class="view" id="v-ss" hidden>
   <div class="ss-card">
     <p class="muted" id="ss-q" style="margin:0"></p>
@@ -998,6 +1053,25 @@ $('#jlist').onclick=async e=>{const t=e.target;const x=S.journal.find(j=>j.id===
   if(t.dataset.jc){try{await navigator.clipboard.writeText(`${x.title||x.ref}\n${x.date} · ${x.ref}\n\nScripture: ${x.s}\n\nObservation: ${x.o}\n\nApplication: ${x.a}\n\nPrayer: ${x.p}`);t.textContent='Copied'}catch(err){t.textContent='Copy blocked'}}
   if(t.dataset.jd){if(t.dataset.arm){S.journal=S.journal.filter(j=>j.id!==x.id);save('journal');renderJournal()}else{t.dataset.arm=1;t.textContent='Tap again to delete'}}};
 
+/* ---------- settings ---------- */
+const FONTS={arial:['Arial','Arial,Helvetica,sans-serif'],helvetica:['Helvetica','"Helvetica Neue",Helvetica,Arial,sans-serif'],verdana:['Verdana','Verdana,Geneva,sans-serif'],trebuchet:['Trebuchet MS','"Trebuchet MS",Tahoma,sans-serif'],georgia:['Georgia','Georgia,"Times New Roman",serif'],times:['Times New Roman','"Times New Roman",Times,serif'],palatino:['Palatino','Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif']};
+function applyLook(){const P=S.prefs,f=FONTS[P.font]||FONTS.arial,r=document.documentElement;r.style.setProperty('--rf',f[1]);r.style.setProperty('--uif',P.fontAll?f[1]:FONTS.arial[1]);
+  r.style.setProperty('--rs',String((P.fs||100)/100));r.style.setProperty('--ral',P.align||'left');r.style.setProperty('--rlh',String(P.lh||1.8));r.dataset.al=P.align||'left'}
+function renderSettings(){const P=S.prefs;$('#set-font').value=P.font||'arial';$('#set-size').value=P.fs||100;$('#set-size-o').textContent=(P.fs||100)+'%';$('#set-all').checked=!!P.fontAll;
+  document.querySelectorAll('#set-al button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.al===(P.align||'left')));
+  document.querySelectorAll('#set-lh button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lh===+(P.lh||1.8)))}
+function setPref(k,v){S.prefs[k]=v;save('prefs');applyLook();renderSettings()}
+$('#set-font').innerHTML=Object.entries(FONTS).map(([k,[n,st]])=>`<option value="${k}" style="font-family:${st.replace(/"/g,'&quot;')}">${n}</option>`).join('');
+$('#set-font').onchange=e=>setPref('font',e.target.value);
+$('#set-size').oninput=e=>setPref('fs',+e.target.value);
+$('#set-dn').onclick=()=>setPref('fs',Math.max(80,(S.prefs.fs||100)-5));$('#set-up').onclick=()=>setPref('fs',Math.min(170,(S.prefs.fs||100)+5));
+$('#set-al').onclick=e=>{const b=e.target.closest('[data-al]');if(b)setPref('align',b.dataset.al)};
+$('#set-lh').onclick=e=>{const b=e.target.closest('[data-lh]');if(b)setPref('lh',+b.dataset.lh)};
+$('#set-all').onchange=e=>setPref('fontAll',e.target.checked);
+$('#set-reset').onclick=()=>{['font','fs','align','lh','fontAll'].forEach(k=>delete S.prefs[k]);save('prefs');applyLook();renderSettings()};
+$('#rset').onclick=()=>{location.hash='settings'};
+applyLook();
+
 /* ---------- hymnal ---------- */
 const HY={sdah:null,nzk:null},HYN={sdah:'SDA Hymnal (1985)',nzk:'Nyimbo za Kristo'},HYU={sdah:'https://adventhymnals.org/seventh-day-adventist-hymnal/',nzk:'https://adventhymnals.org/nyimbo-za-kristo/'};
 let HB='sdah',HO=null;
@@ -1266,11 +1340,11 @@ $('#fb-back').onclick=()=>{$('#fb-one').hidden=true;$('#fb-list').hidden=false;r
 $('#fb-prev').onclick=()=>openFB(fbCur-1);$('#fb-next').onclick=()=>openFB(fbCur+1);
 
 /* ---------- routing ---------- */
-const VIEWS=['hymns','notes','read','search','journal','memory','plan','ss','sum','kids','fb','egw'];
+const VIEWS=['settings','hymns','notes','read','search','journal','memory','plan','ss','sum','kids','fb','egw'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'read';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   $('#vtitle').textContent=VT[v]||'Bible Study';closeMore();$('#bmore').classList.toggle('on',!['read','ss','sum','notes','search'].includes(v));document.querySelectorAll('#tabs a,#bnav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='notes')renderNotes();if(v==='hymns')renderHymns();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='kids')renderKids();if(v==='sum')renderSum();if(v==='egw')renderLib()}
-const VT={hymns:'Hymnal',notes:'Notes',read:'Read',search:'Search',plan:'Reading plan',ss:'Sabbath School',sum:'Summaries',kids:'Children',fb:'Fundamental Beliefs',egw:'EGW Library',journal:'Journal',memory:'Memory verses'};
+  $('#selbar').hidden=v!=='read'||!sel.size||!$('#study').hidden;if(v!=='read')closeStudy();if(!B)return;if(v==='read')renderRead();if(v==='journal')renderJournal();if(v==='notes')renderNotes();if(v==='hymns')renderHymns();if(v==='settings')renderSettings();if(v==='memory')renderMemory();if(v==='plan')renderPlan();if(v==='ss')renderSS();if(v==='fb')renderFB();if(v==='kids')renderKids();if(v==='sum')renderSum();if(v==='egw')renderLib()}
+const VT={settings:'Settings',hymns:'Hymnal',notes:'Notes',read:'Read',search:'Search',plan:'Reading plan',ss:'Sabbath School',sum:'Summaries',kids:'Children',fb:'Fundamental Beliefs',egw:'EGW Library',journal:'Journal',memory:'Memory verses'};
 function openMore(){document.body.classList.add('more');$('#scrim').hidden=false;$('#bmore').setAttribute('aria-expanded','true')}
 function closeMore(){document.body.classList.remove('more');$('#scrim').hidden=true;$('#bmore').setAttribute('aria-expanded','false')}
 $('#bmore').onclick=()=>document.body.classList.contains('more')?closeMore():openMore();$('#scrim').onclick=closeMore;
@@ -1287,7 +1361,7 @@ $('#rmore').onclick=()=>{const m=$('#rmenu');m.hidden=!m.hidden;$('#rmore').setA
 $('#rmenu').addEventListener('click',()=>{$('#rmenu').hidden=true;$('#rmore').setAttribute('aria-expanded','false')});
 document.addEventListener('click',e=>{if(!e.target.closest('.mwrap')&&!$('#rmenu').hidden){$('#rmenu').hidden=true;$('#rmore').setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#picker').hidden){closePicker();$('#pick').focus()}else if(document.body.classList.contains('more'))closeMore();else if(!$('#rmenu').hidden){$('#rmenu').hidden=true;$('#rmore').focus()}});
-function renderAll(){renderRead();route()}
+function renderAll(){applyLook();renderRead();route()}
 addEventListener('hashchange',route);
 $('#jdate').value=today();route();
 let offRun=null;
